@@ -1,63 +1,79 @@
-# AdminDashboardAngular
+# HRM Admin (SmartHRM)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.5.
+Trang quản trị của **SmartHRM**, phân hệ nhân sự trong bộ ERP, dành cho phòng nhân sự, kế toán lương và quản lý. Trang có tiếng Việt và tiếng Anh.
 
-## Development server
+Viết bằng Angular 21 và NG-ZORRO, gọi API của [hrm-api](https://github.com/HoangHoan04/hrm-api). Nhân viên dùng ứng dụng [hrm-mobile](https://github.com/HoangHoan04/hrm-mobile).
 
-To start a local development server, run:
+## Màn hình
 
-```bash
-ng serve
-```
+| Nhóm               | Màn hình                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Tài khoản          | Đăng nhập, xác thực hai bước, quên mật khẩu qua OTP email, đổi mật khẩu                                                  |
+| Tổ chức            | Sơ đồ tổ chức, công ty, chi nhánh, phòng ban, bộ phận, chức vụ                                                           |
+| Nhân sự            | Nhân viên, loại hợp đồng, hợp đồng lao động, đánh giá gia hạn, điều chuyển                                               |
+| Vận hành           | Chuẩn chấm công, bảng chấm công, khiếu nại công, đơn tăng ca, ca làm việc                                                |
+| Nghỉ phép          | Cấu hình nghỉ, ngày lễ, đơn nghỉ, quỹ phép, lịch nghỉ, báo cáo quỹ phép                                                  |
+| Lương & phúc lợi   | Bảng lương, phụ cấp, tạm ứng, điều chỉnh lương, cấu hình lương                                                           |
+| Tuyển dụng         | Định biên, nguồn tuyển, tiêu chí, mô tả công việc, yêu cầu, kế hoạch, quy trình tuyển, thư mời, ứng viên, lịch phỏng vấn |
+| Phát triển nhân sự | Kỷ luật; năng lực, chu kỳ đánh giá, KPI, đánh giá 360; khóa học, tài liệu, trắc nghiệm, ghi danh, kết quả, tiến độ       |
+| Tài sản            | Loại tài sản, danh mục tài sản, phiếu tài sản                                                                            |
+| Quy trình duyệt    | Tổng quan, hộp thư duyệt, định nghĩa quy trình, mẫu biểu mẫu                                                             |
+| Phân quyền         | Vai trò, phân quyền                                                                                                      |
+| Cài đặt hệ thống   | Nhật ký, tỷ lệ bảo hiểm và khấu trừ, trung tâm thông báo, lưu trữ dữ liệu, danh sách IP được phép                        |
+| Báo cáo & tuân thủ | Hợp đồng sắp hết hạn, lịch báo cáo                                                                                       |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Menu ẩn hiện theo quyền. Thông báo đến tức thời qua SignalR. Nhiều danh sách hỗ trợ nhập và xuất Excel. Người dùng chỉnh được giao diện sáng, tối và bố cục.
 
-## Code scaffolding
+## Chạy trên máy
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Cần Node.js, Yarn 1.22 và `hrm-api` đang chạy ở `http://localhost:5036`.
 
 ```bash
-ng build
+yarn install
+yarn start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Trang mở ở <http://localhost:4200>. Tài khoản đầu tiên do máy chủ tạo, xem README của [hrm-api](https://github.com/HoangHoan04/hrm-api).
 
-## Running unit tests
+| Lệnh                                | Việc                        |
+| ----------------------------------- | --------------------------- |
+| `yarn build`                        | Đóng gói vào `dist`         |
+| `yarn format` / `yarn format:check` | Sửa hoặc kiểm tra định dạng |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Đưa lên máy chủ
 
-```bash
-ng test
+Địa chỉ API nằm trong `src/environments`. Tệp `environment.production.ts` hiện vẫn trỏ về `http://localhost:5036/api/v1`, **phải đổi trước khi chạy `yarn build`**. Máy chủ web cần trả `index.html` cho mọi đường dẫn không phải tệp tĩnh, và `hrm-api` phải cho phép tên miền của trang trong cấu hình CORS.
+
+## Đa ngôn ngữ
+
+Bản dịch là tệp JSON trong `public/i18n/vi` và `public/i18n/en`. Lệnh `yarn start` và `yarn build` tự tạo lại `manifest.json` để trang biết cần tải tệp nào. Thêm khóa mới thì thêm ở cả hai ngôn ngữ.
+
+## Cấu trúc
+
+```
+src/app/
+├── core/     # gọi API, đăng nhập, quyền, kiểu dữ liệu, khai báo menu (routes.config.ts)
+├── layout/   # khung trang quản trị và trang đăng nhập
+├── pages/    # auth, main (mỗi nhóm nghiệp vụ một thư mục), other (trang lỗi)
+└── shared/   # bảng, bộ lọc, tải tệp, nhập Excel, nhật ký thao tác
+public/i18n/  # bản dịch
+docs/         # tài liệu
 ```
 
-## Running end-to-end tests
+## Tài liệu
 
-For end-to-end (e2e) testing, run:
+| Tệp                                                                | Nội dung                                              |
+| ------------------------------------------------------------------ | ----------------------------------------------------- |
+| [HDSD.md](docs/HDSD.md) ([PDF](docs/HDSD.pdf))                     | Hướng dẫn sử dụng và công thức tính của toàn hệ thống |
+| [production.md](docs/production.md)                                | Triển khai cả ba thành phần API, web, di động         |
+| [quan-ly-tai-san-hrm.md](docs/quan-ly-tai-san-hrm.md)              | Nghiệp vụ quản lý tài sản                             |
+| [plan.md](docs/plan.md), [plan_v2.md](docs/plan_v2.md)             | Kế hoạch phát triển                                   |
+| [Mau_Import_CongTy.xlsx](docs/excel_import/Mau_Import_CongTy.xlsx) | File mẫu nhập công ty                                 |
 
-```bash
-ng e2e
-```
+Các tài liệu này viết ở nhiều thời điểm. Chỗ nào khác README về phiên bản hay cách chạy thì theo README.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Các phân hệ khác trong bộ ERP
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
-# admin-dashboard-angular
-
-# hrm-admin
+- Core Platform: [coreplatform-api](https://github.com/HoangHoan04/coreplatform-api), [coreplatform-admin](https://github.com/HoangHoan04/coreplatform-admin)
+- CRM: [crm-api](https://github.com/HoangHoan04/crm-api), [crm-admin](https://github.com/HoangHoan04/crm-admin), [crm-mobile](https://github.com/HoangHoan04/crm-mobile)
+- WMS: [wms-api](https://github.com/HoangHoan04/wms-api), [wms-admin](https://github.com/HoangHoan04/wms-admin)
