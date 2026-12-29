@@ -44,7 +44,7 @@
 ### 1.1 Bắt buộc (blocker)
 
 - [ ] **HTTPS** toàn bộ (API + Admin + Mobile chỉ gọi HTTPS)
-- [ ] **Đặt mật khẩu admin riêng** qua `SEED_ADMIN_PASSWORD` khi tạo DB mới, đổi ngay lần đăng nhập đầu
+- [ ] **Đặt mật khẩu admin riêng** qua `Seed__Admin__Password` khi tạo DB mới, đổi ngay lần đăng nhập đầu
 - [ ] **JWT Secret** ≥ 32 ký tự, random, chỉ nằm env/secret store (không commit)
 - [ ] **CORS** cho đúng origin Admin production (hiện code hardcode `localhost:4200` — xem §4.4)
 - [ ] **Swagger tắt** trên production (hiện `IsDevelopment() \|\| true` — xem §4.5)
@@ -92,17 +92,17 @@
 | Zalo / SMS API key | DB (Admin Integrations) |
 | Mobile signing keys | EAS secrets / local keystore (không vào git) |
 
-**Nên commit chỉ:** `appsettings.Example.json`, `.env.example`.  
-**Không commit:** `appsettings.json` thật, `.env`, keystore, `*.p8`, `*.jks`.
+**Nên commit chỉ:** `appsettings.json` và `appsettings.Example.json` không chứa bí mật.  
+**Không commit:** `appsettings.Production.json`, keystore, `*.p8`, `*.jks`.
 
-Sao chép mẫu:
+Máy dev dùng User Secrets của .NET, lưu ngoài thư mục mã nguồn (các khóa cần đặt: xem README của hrm-api):
 
 ```powershell
-cd HrmApi\HrmApi.WebApi
-copy appsettings.Example.json appsettings.Production.json
-copy .env.example .env
-# Điền secret → KHÔNG git add
+cd HrmApi
+dotnet user-secrets set "JwtSettings:Secret" "<chuỗi ngẫu nhiên>" --project HrmApi.WebApi
 ```
+
+Máy chủ dùng biến môi trường (§4.1). User Secrets không được nạp ở `Production`.
 
 ---
 
@@ -167,6 +167,8 @@ Gợi ý RPO ≤ 24h · giữ bản 30 ngày · backup offsite.
 | `ASPNETCORE_URLS` | `http://127.0.0.1:5036` (proxy terminate TLS) |
 | `ConnectionStrings__DefaultConnection` | xem §3 |
 | `JwtSettings__Secret` | random 64+ chars |
+| `AuthSettings__DefaultEmployeePassword` | mật khẩu ban đầu của nhân viên, bắt buộc |
+| `Seed__Admin__Password` | mật khẩu lần đầu của `admin` khi tạo DB mới |
 | `JwtSettings__Issuer` | `HrmApi` |
 | `JwtSettings__Audience` | `HrmAdmin` |
 | `JwtSettings__ExpiryInMinutes` | `120`–`720` (tuỳ chính sách) |
@@ -175,7 +177,7 @@ Gợi ý RPO ≤ 24h · giữ bản 30 ngày · backup offsite.
 | `UploadSettings__Cloudinary__*` hoặc `CLOUDINARY_*` | bắt buộc 1 provider |
 | `Authentication__Google__*` / `Microsoft__*` | nếu bật SSO |
 
-File `.env` cạnh WebApi cũng được load lúc start (dev/ops nhỏ) — production nên dùng secret manager.
+API không đọc tệp `.env`. Đặt biến qua systemd, Docker, Azure hoặc secret manager.
 
 ### 4.2 Build & publish
 
@@ -405,6 +407,8 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=HrmApiDb;Username=hrm_app;Password=${DB_PASSWORD};Encoding=UTF8;Client Encoding=UTF8
       JwtSettings__Secret: ${JWT_SECRET}
+      AuthSettings__DefaultEmployeePassword: ${EMPLOYEE_DEFAULT_PASSWORD}
+      Seed__Admin__Password: ${ADMIN_FIRST_PASSWORD}
     depends_on: [db]
     ports: ["5036:8080"]
 volumes:
@@ -478,7 +482,6 @@ Admin thường build static riêng + Nginx; Mobile không chạy trong compose.
 | **`plan.md`** | CLOSED v1 — phạm vi đã xong |
 | **`plan_v2.md`** | FCM · SSO/SMS thật · offline · Face… |
 | `HrmApi/.../appsettings.Example.json` | Mẫu config API |
-| `HrmApi/.../.env.example` | Mẫu env |
 
 ---
 
