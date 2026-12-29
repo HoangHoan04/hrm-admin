@@ -1,8 +1,13 @@
-# HRM Admin (SmartHRM)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+  <img src=".github/assets/logo.svg" alt="THOHO HRM" height="72">
+</picture>
 
-Trang quản trị của **SmartHRM**, phân hệ nhân sự trong bộ ERP, dành cho phòng nhân sự, kế toán lương và quản lý. Trang có tiếng Việt và tiếng Anh.
+# THOHO HRM Admin
 
-Viết bằng Angular 21 và NG-ZORRO, gọi API của [hrm-api](https://github.com/HoangHoan04/hrm-api). Nhân viên dùng ứng dụng [hrm-mobile](https://github.com/HoangHoan04/hrm-mobile).
+Trang quản trị của **THOHO HRM**, phân hệ nhân sự trong bộ THOHO ERP, dành cho phòng nhân sự, kế toán lương và quản lý. Trang có tiếng Việt và tiếng Anh.
+
+Viết bằng Angular 21 và NG-ZORRO, gọi API của [thoho-hrm-api](https://github.com/HoangHoan04/hrm-api). Nhân viên dùng ứng dụng [thoho-hrm-mobile](https://github.com/HoangHoan04/hrm-mobile).
 
 ## Màn hình
 
@@ -26,14 +31,14 @@ Menu ẩn hiện theo quyền. Thông báo đến tức thời qua SignalR. Nhi�
 
 ## Chạy trên máy
 
-Cần Node.js, Yarn 1.22 và `hrm-api` đang chạy ở `http://localhost:5036`.
+Cần Node.js, Yarn 1.22 và `thoho-hrm-api` đang chạy ở `http://localhost:5036`.
 
 ```bash
 yarn install
 yarn start
 ```
 
-Trang mở ở <http://localhost:4200>. Tài khoản đầu tiên do máy chủ tạo, xem README của [hrm-api](https://github.com/HoangHoan04/hrm-api).
+Trang mở ở <http://localhost:4200>. Tài khoản đầu tiên do máy chủ tạo, xem README của [thoho-hrm-api](https://github.com/HoangHoan04/hrm-api).
 
 | Lệnh                                | Việc                        |
 | ----------------------------------- | --------------------------- |
@@ -42,7 +47,7 @@ Trang mở ở <http://localhost:4200>. Tài khoản đầu tiên do máy chủ 
 
 ## Đưa lên máy chủ
 
-Địa chỉ API nằm trong `src/environments`. Tệp `environment.production.ts` hiện vẫn trỏ về `http://localhost:5036/api/v1`, **phải đổi trước khi chạy `yarn build`**. Máy chủ web cần trả `index.html` cho mọi đường dẫn không phải tệp tĩnh, và `hrm-api` phải cho phép tên miền của trang trong cấu hình CORS.
+Địa chỉ API nằm trong `src/environments`. Tệp `environment.production.ts` hiện vẫn trỏ về `http://localhost:5036/api/v1`, **phải đổi trước khi chạy `yarn build`**. Máy chủ web cần trả `index.html` cho mọi đường dẫn không phải tệp tĩnh, và `thoho-hrm-api` phải cho phép tên miền của trang trong cấu hình CORS.
 
 ## Đa ngôn ngữ
 
@@ -72,8 +77,8 @@ docs/         # tài liệu
 
 Các tài liệu này viết ở nhiều thời điểm. Chỗ nào khác README về phiên bản hay cách chạy thì theo README.
 
-## Các phân hệ khác trong bộ ERP
+## Các phân hệ khác trong bộ THOHO ERP
 
-- Core Platform: [coreplatform-api](https://github.com/HoangHoan04/coreplatform-api), [coreplatform-admin](https://github.com/HoangHoan04/coreplatform-admin)
-- CRM: [crm-api](https://github.com/HoangHoan04/crm-api), [crm-admin](https://github.com/HoangHoan04/crm-admin), [crm-mobile](https://github.com/HoangHoan04/crm-mobile)
-- WMS: [wms-api](https://github.com/HoangHoan04/wms-api), [wms-admin](https://github.com/HoangHoan04/wms-admin)
+- Core Platform: [thoho-core-api](https://github.com/HoangHoan04/coreplatform-api), [thoho-core-admin](https://github.com/HoangHoan04/coreplatform-admin)
+- CRM: [thoho-crm-api](https://github.com/HoangHoan04/crm-api), [thoho-crm-admin](https://github.com/HoangHoan04/crm-admin), [thoho-crm-mobile](https://github.com/HoangHoan04/crm-mobile)
+- WMS: [thoho-wms-api](https://github.com/HoangHoan04/wms-api), [thoho-wms-admin](https://github.com/HoangHoan04/wms-admin)

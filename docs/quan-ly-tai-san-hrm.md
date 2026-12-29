@@ -1,4 +1,4 @@
-# Đặc tả phân hệ Quản lý Tài sản (SMARTHRM)
+# Đặc tả phân hệ Quản lý Tài sản (THOHO HRM)
 
 > **Trạng thái:** Spec OPEN · Code **v1 mỏng** (Type · Inventory · Ticket ISSUE/RETURN)  
 > **Liên quan:** `HDSD.md` Chương 16 · `plan.md` D2 · `plan_v2.md`  
