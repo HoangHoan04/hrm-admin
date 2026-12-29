@@ -1,5 +1,5 @@
 {
-  "name": "admin-dashboard-angular",
+  "name": "thoho-hrm-admin",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -12,7 +12,7 @@
     "test": "ng test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "serve:ssr:admin-dashboard-angular": "node dist/admin-dashboard-angular/server/server.mjs"
+    "serve:ssr:thoho-hrm-admin": "node dist/thoho-hrm-admin/server/server.mjs"
   },
   "private": true,
   "packageManager": "yarn@1.22.22",

@@ -1,4 +1,4 @@
-# PRODUCTION — Deploy & thương mại hoá SMARTHRM
+# PRODUCTION — Deploy & thương mại hoá THOHO HRM
 
 > Tài liệu deploy end-to-end cho **HrmApi** (.NET) · **HrmAdmin** (Angular) · **HrmMobile** (Expo).  
 > Vận hành nghiệp vụ: **`HDSD.md`**. Backlog tính năng: **`plan_v2.md`**.  
@@ -318,7 +318,7 @@ Copy nội dung `dist/HrmAdmin/browser` (hoặc path Angular thực tế sau bui
 ```bash
 EXPO_PUBLIC_API=https://api.yourdomain.com/api/v1
 EXPO_PUBLIC_APP_VARIANT=production
-EXPO_PUBLIC_APP_NAME=SMARTHRM
+EXPO_PUBLIC_APP_NAME=THOHO HRM
 EXPO_PUBLIC_BUNDLE_ID=com.yourcompany.smarthrm
 ```
 

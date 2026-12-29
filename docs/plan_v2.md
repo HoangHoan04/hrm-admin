@@ -1,4 +1,4 @@
-# PLAN v2 — Phát triển tiếp SMARTHRM (Admin ⇄ API ↔ Mobile)
+# PLAN v2 — Phát triển tiếp THOHO HRM (Admin ⇄ API ↔ Mobile)
 
 > **Trạng thái:** OPEN · Khởi tạo 2026-08-17
 > **Tiền đề:** `plan.md` **COMPLETE / CLOSED (v1)** — Web Admin §0.1 + Phase M Mobile v1 DONE.

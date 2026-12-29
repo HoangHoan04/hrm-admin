@@ -1,4 +1,4 @@
-# TÀI LIỆU HƯỚNG DẪN SỬ DỤNG VÀ VẬN HÀNH HỆ THỐNG QUẢN TRỊ NHÂN LỰC SMARTHRM
+# TÀI LIỆU HƯỚNG DẪN SỬ DỤNG VÀ VẬN HÀNH HỆ THỐNG QUẢN TRỊ NHÂN LỰC THOHO HRM
 
 > **Phiên bản tài liệu:** 2.0 — Chuẩn hóa toàn diện
 > **Phạm vi áp dụng:** Toàn bộ hệ thống bao gồm Giao diện quản trị Web (**HrmAdmin**), Ứng dụng di động (**HrmMobile**) và Hệ thống xử lý trung tâm (**HrmApi**).
@@ -25,7 +25,7 @@
 15. [Chương 15: Quản lý Kỷ luật và Xử lý vi phạm](#chương-15-quản-lý-kỷ-luật-và-xử-lý-vi-phạm)
 16. [Chương 16: Quản lý Tài sản và Trang thiết bị cấp phát](#chương-16-quản-lý-tài-sản-và-trang-thiết-bị-cấp-phát)
 17. [Chương 17: Quy trình động và Động cơ phê duyệt tự động](#chương-17-quy-trình-động-và-động-cơ-phê-duyệt-tự-động)
-18. [Chương 18: Vận hành Ứng dụng di động SmartHRM Mobile](#chương-18-vận-hành-ứng-dụng-di-động-smarthrm-mobile)
+18. [Chương 18: Vận hành Ứng dụng di động THOHO HRM Mobile](#chương-18-vận-hành-ứng-dụng-di-động-thoho-hrm-mobile)
 19. [Phụ lục: Danh mục mã quyền, Bảng tra cứu lỗi và Hướng dẫn xử lý sự cố](#phụ-lục-danh-mục-mã-quyền-bảng-tra-cứu-lỗi-và-hướng-dẫn-xử-lý-sự-cố)
 
 ---
@@ -34,7 +34,7 @@
 
 ### 1.1 Giới thiệu hệ thống
 
-Hệ thống **SmartHRM** là nền tảng quản trị nguồn nhân lực toàn diện cho doanh nghiệp, được thiết kế theo tiêu chuẩn quản trị hiện đại, linh hoạt cho cả mô hình công ty đơn lẻ (một trụ sở duy nhất) và mô hình tập đoàn đa chi nhánh.
+Hệ thống **THOHO HRM** là nền tảng quản trị nguồn nhân lực toàn diện cho doanh nghiệp, được thiết kế theo tiêu chuẩn quản trị hiện đại, linh hoạt cho cả mô hình công ty đơn lẻ (một trụ sở duy nhất) và mô hình tập đoàn đa chi nhánh.
 
 ### 1.2 Kiến trúc 3 tầng
 
@@ -251,7 +251,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  ROOT["Công ty SmartHRM (Cấp 1)"]
+  ROOT["Công ty THOHO (Cấp 1)"]
   ROOT --> BR1["Chi nhánh Miền Bắc (Cấp 2)"]
   ROOT --> BR2["Chi nhánh Miền Nam (Cấp 2)"]
   BR1 --> DP1["Phòng Kỹ thuật Phần mềm (Cấp 3)"]
@@ -372,7 +372,7 @@ flowchart TB
 
 ### 6.1 Kiến trúc 3 Tầng quản lý thời gian làm việc
 
-Hệ thống SmartHRM quản lý thời gian làm việc thông minh thông qua 3 tầng cấu hình độc lập:
+Hệ thống THOHO HRM quản lý thời gian làm việc thông minh thông qua 3 tầng cấu hình độc lập:
 
 ```mermaid
 flowchart TD
@@ -612,7 +612,7 @@ flowchart LR
 
 ## CHƯƠNG 11: TOÀN BỘ CÔNG THỨC TÍNH TOÁN NGHIỆP VỤ TRONG HỆ THỐNG
 
-Phần này trình bày chi tiết toàn bộ các công thức toán học và quy tắc nghiệp vụ được cài đặt trong hệ thống SmartHRM, giải thích rõ ràng từng biến số và kèm ví dụ số học thực tế minh họa từng bước.
+Phần này trình bày chi tiết toàn bộ các công thức toán học và quy tắc nghiệp vụ được cài đặt trong hệ thống THOHO HRM, giải thích rõ ràng từng biến số và kèm ví dụ số học thực tế minh họa từng bước.
 
 ---
 
@@ -1083,15 +1083,15 @@ flowchart TD
 
 ---
 
-## CHƯƠNG 18: VẬN HÀNH ỨNG DỤNG DI ĐỘNG SMARTHRM MOBILE
+## CHƯƠNG 18: VẬN HÀNH ỨNG DỤNG DI ĐỘNG THOHO HRM MOBILE
 
 ### 18.1 Hướng dẫn Toàn diện dành cho Nhân viên
 
-Ứng dụng di động SmartHRM Mobile được tổ chức thành 5 tab chức năng chính và 1 trung tâm mở rộng:
+Ứng dụng di động THOHO HRM Mobile được tổ chức thành 5 tab chức năng chính và 1 trung tâm mở rộng:
 
 ```mermaid
 flowchart TD
-  APP["ỨNG DỤNG DI ĐỘNG SMARTHRM MOBILE"]
+  APP["ỨNG DỤNG DI ĐỘNG THOHO HRM MOBILE"]
   APP --> TAB1["1. Tab Trang Chủ (Home):<br/>- Xem ca làm việc hôm nay & thời gian nghỉ trưa<br/>- Bấm Vào Ca / Ra Ca với Định vị GPS<br/>- Xem tin tức thông báo nội bộ mới nhất"]
   APP --> TAB2["2. Tab Chấm Công (Attendance):<br/>- Xem lịch công cả tháng với màu sắc trực quan<br/>- Xem tổng số giờ công đã làm / chỉ tiêu giờ công<br/>- Bấm vào từng ngày để xem chi tiết giờ vào ra<br/>- Gửi đơn Khiếu nại chấm công khi quên quẹt thẻ"]
   APP --> TAB3["3. Tab Đơn Từ (Leaves & Requests):<br/>- Tra cứu số ngày phép năm còn lại khả dụng<br/>- Tạo đơn xin nghỉ phép (Nửa ngày / Cả ngày)<br/>- Tạo đơn đăng ký làm thêm giờ (Tăng ca OT)<br/>- Theo dõi tiến độ phê duyệt của người quản lý"]
@@ -1141,7 +1141,7 @@ Cán bộ Quản lý được cấp thêm các công cụ giám sát và điều
 |                      | `RECRUITMENT_INTERVIEW_MANAGE`    | Quyền lên lịch phỏng vấn và chấm điểm đánh giá ứng viên                     |
 | **Phân quyền**       | `ROLE_VIEW`                       | Quyền xem danh sách vai trò và phân quyền tài khoản                         |
 |                      | `ROLE_MANAGE`                     | Quyền tạo vai trò mới, gán quyền cho vai trò và gán vai trò cho nhân viên   |
-| **Ứng dụng Di động** | `MOBILE_ACCESS`                   | Quyền cơ sở cho phép đăng nhập và sử dụng ứng dụng SmartHRM Mobile          |
+| **Ứng dụng Di động** | `MOBILE_ACCESS`                   | Quyền cơ sở cho phép đăng nhập và sử dụng ứng dụng THOHO HRM Mobile          |
 
 ---
 
@@ -1158,4 +1158,4 @@ Cán bộ Quản lý được cấp thêm các công cụ giám sát và điều
 
 ---
 
-> **Ghi chú kết thúc tài liệu:** Toàn bộ nội dung trong tài liệu này phản ánh chính xác 100% cấu trúc cơ sở dữ liệu, các điểm kết nối API và giao diện thực tế của hệ thống SmartHRM. Khi có bất kỳ sự thay đổi hoặc bổ sung tính năng mới, tài liệu sẽ được cập nhật phiên bản tương ứng.
+> **Ghi chú kết thúc tài liệu:** Toàn bộ nội dung trong tài liệu này phản ánh chính xác 100% cấu trúc cơ sở dữ liệu, các điểm kết nối API và giao diện thực tế của hệ thống THOHO HRM. Khi có bất kỳ sự thay đổi hoặc bổ sung tính năng mới, tài liệu sẽ được cập nhật phiên bản tương ứng.
