@@ -44,7 +44,7 @@
 ### 1.1 Bắt buộc (blocker)
 
 - [ ] **HTTPS** toàn bộ (API + Admin + Mobile chỉ gọi HTTPS)
-- [ ] **Đổi mật khẩu admin mặc định** (`admin` / `admin123@` từ seed — đổi ngay lần đầu)
+- [ ] **Đặt mật khẩu admin riêng** qua `SEED_ADMIN_PASSWORD` khi tạo DB mới, đổi ngay lần đăng nhập đầu
 - [ ] **JWT Secret** ≥ 32 ký tự, random, chỉ nằm env/secret store (không commit)
 - [ ] **CORS** cho đúng origin Admin production (hiện code hardcode `localhost:4200` — xem §4.4)
 - [ ] **Swagger tắt** trên production (hiện `IsDevelopment() \|\| true` — xem §4.5)
