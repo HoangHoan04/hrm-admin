@@ -11,21 +11,22 @@ Viết bằng Angular 21 và NG-ZORRO, gọi API của [thoho-hrm-api](https://g
 
 ## Màn hình
 
-| Nhóm               | Màn hình                                                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Tài khoản          | Đăng nhập, xác thực hai bước, quên mật khẩu qua OTP email, đổi mật khẩu                                                  |
-| Tổ chức            | Sơ đồ tổ chức, công ty, chi nhánh, phòng ban, bộ phận, chức vụ                                                           |
-| Nhân sự            | Nhân viên, loại hợp đồng, hợp đồng lao động, đánh giá gia hạn, điều chuyển                                               |
-| Vận hành           | Chuẩn chấm công, bảng chấm công, khiếu nại công, đơn tăng ca, ca làm việc                                                |
-| Nghỉ phép          | Cấu hình nghỉ, ngày lễ, đơn nghỉ, quỹ phép, lịch nghỉ, báo cáo quỹ phép                                                  |
-| Lương & phúc lợi   | Bảng lương, phụ cấp, tạm ứng, điều chỉnh lương, cấu hình lương                                                           |
-| Tuyển dụng         | Định biên, nguồn tuyển, tiêu chí, mô tả công việc, yêu cầu, kế hoạch, quy trình tuyển, thư mời, ứng viên, lịch phỏng vấn |
-| Phát triển nhân sự | Kỷ luật; năng lực, chu kỳ đánh giá, KPI, đánh giá 360; khóa học, tài liệu, trắc nghiệm, ghi danh, kết quả, tiến độ       |
-| Tài sản            | Loại tài sản, danh mục tài sản, phiếu tài sản                                                                            |
-| Quy trình duyệt    | Tổng quan, hộp thư duyệt, định nghĩa quy trình, mẫu biểu mẫu                                                             |
-| Phân quyền         | Vai trò, phân quyền                                                                                                      |
-| Cài đặt hệ thống   | Nhật ký, tỷ lệ bảo hiểm và khấu trừ, trung tâm thông báo, lưu trữ dữ liệu, danh sách IP được phép                        |
-| Báo cáo & tuân thủ | Hợp đồng sắp hết hạn, lịch báo cáo                                                                                       |
+| Nhóm               | Màn hình                                                                                                                                     |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tài khoản          | Đăng nhập bằng mật khẩu, Google hoặc Microsoft, xác thực hai bước, quên mật khẩu qua OTP email, đổi mật khẩu, xem và thu hồi phiên đăng nhập |
+| Tổ chức            | Sơ đồ tổ chức, công ty, chi nhánh, phòng ban, bộ phận, chức vụ                                                                               |
+| Nhân sự            | Nhân viên, loại hợp đồng, hợp đồng lao động, đánh giá gia hạn, điều chuyển                                                                   |
+| Vận hành           | Chuẩn chấm công, bảng chấm công, khiếu nại công, đơn tăng ca, ca làm việc                                                                    |
+| Nghỉ phép          | Cấu hình nghỉ, ngày lễ, đơn nghỉ, quỹ phép, lịch nghỉ, báo cáo quỹ phép                                                                      |
+| Lương & phúc lợi   | Bảng lương, phụ cấp, tạm ứng, điều chỉnh lương, cấu hình lương                                                                               |
+| Tuyển dụng         | Định biên, nguồn tuyển, tiêu chí, mô tả công việc, yêu cầu, kế hoạch, quy trình tuyển, thư mời, ứng viên, lịch phỏng vấn                     |
+| Phát triển nhân sự | Kỷ luật; năng lực, chu kỳ đánh giá, KPI, đánh giá 360; khóa học, tài liệu, trắc nghiệm, ghi danh, kết quả, tiến độ                           |
+| Tài sản            | Loại tài sản, danh mục tài sản, phiếu tài sản                                                                                                |
+| Quy trình duyệt    | Tổng quan, hộp thư duyệt, định nghĩa quy trình, mẫu biểu mẫu                                                                                 |
+| Phân quyền         | Vai trò, phân quyền                                                                                                                          |
+| Cài đặt hệ thống   | Nhật ký, tỷ lệ bảo hiểm và khấu trừ, trung tâm thông báo, mẫu thông báo, khóa API, webhook, lưu trữ dữ liệu, danh sách IP được phép          |
+| Tích hợp           | Trạng thái kết nối, cổng SMS, Zalo OA, nhật ký gửi tin, nhập chấm công từ tệp, xuất tệp lương                                                |
+| Báo cáo & tuân thủ | Hợp đồng sắp hết hạn, lịch báo cáo                                                                                                           |
 
 Menu ẩn hiện theo quyền. Thông báo đến tức thời qua SignalR. Nhiều danh sách hỗ trợ nhập và xuất Excel. Người dùng chỉnh được giao diện sáng, tối và bố cục.
 
@@ -47,7 +48,9 @@ Trang mở ở <http://localhost:4200>. Tài khoản đầu tiên do máy chủ 
 
 ## Đưa lên máy chủ
 
-Địa chỉ API nằm trong `src/environments`. Tệp `environment.production.ts` hiện vẫn trỏ về `http://localhost:5036/api/v1`, **phải đổi trước khi chạy `yarn build`**. Máy chủ web cần trả `index.html` cho mọi đường dẫn không phải tệp tĩnh, và `thoho-hrm-api` phải cho phép tên miền của trang trong cấu hình CORS.
+Địa chỉ API nằm trong `src/environments`: `yarn start` dùng `environment.development.ts`, `yarn build` dùng `environment.production.ts`. Bản production gọi `/api/v1` trên cùng tên miền với trang, nên máy chủ web cần chuyển `/api` và `/hubs` sang `thoho-hrm-api`. Nếu API ở tên miền khác, ghi địa chỉ đầy đủ vào `environment.production.ts` trước khi đóng gói. Máy chủ web cần trả `index.html` cho mọi đường dẫn không phải tệp tĩnh, và khi API ở tên miền khác thì `thoho-hrm-api` phải cho phép tên miền của trang trong cấu hình CORS.
+
+Nút đăng nhập Google và Microsoft chỉ hiện khi máy chủ đã bật. Cách khai báo ở README của [thoho-hrm-api](https://github.com/HoangHoan04/hrm-api); địa chỉ quay về là `https://<tên miền của trang>/auth/sso/google/callback` hoặc `.../microsoft/callback`.
 
 ## Đa ngôn ngữ
 

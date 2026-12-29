@@ -818,7 +818,7 @@ $$
 \text{Tiền bảo hiểm doanh nghiệp chi trả} = \text{Mức lương đóng bảo hiểm} \times 23.5\%
 $$
 
-_(Lưu ý: Mức lương đóng bảo hiểm xã hội tối đa không vượt quá 20 lần mức lương cơ sở theo quy định của Chính phủ)._
+_(Lưu ý: mức lương đóng BHXH và BHYT tối đa bằng 20 lần mức lương cơ sở, tức 46.800.000 VNĐ đến hết tháng 6/2026 và 50.600.000 VNĐ từ tháng 7/2026. Mức đóng BHTN tối đa bằng 20 lần lương tối thiểu vùng; hệ thống dùng vùng I, tức 106.200.000 VNĐ trong năm 2026)._
 
 #### 3. Ví dụ minh họa thực tế:
 
@@ -844,48 +844,34 @@ Tính toán chính xác số thuế thu nhập cá nhân phải khấu trừ hà
 ```mermaid
 flowchart TD
   S1["Bước 1: Xác định Tổng Thu Nhập (Gross)<br/>Toàn bộ tiền lương, tiền công, phụ cấp, thưởng nhận được trong tháng"] --> S2["Bước 2: Xác định Thu Nhập Chịu Thuế<br/>Thu Nhập Chịu Thuế = Tổng Thu Nhập − Các Khoản Phụ Cấp Miễn Thuế<br/>(Miễn thuế: Tiền ăn trưa tối đa theo quy định, tiền trang phục, tiền xăng xe/điện thoại theo định mức)"]
-  S2 --> S3["Bước 3: Xác định Các Khoản Giảm Trừ<br/>1. Giảm trừ bản thân người nộp thuế: 11.000.000 VNĐ / tháng<br/>2. Giảm trừ người phụ thuộc: 4.400.000 VNĐ / người / tháng<br/>3. Các khoản bảo hiểm bắt buộc đã đóng: BHXH (8%) + BHYT (1.5%) + BHTN (1%)"]
+  S2 --> S3["Bước 3: Xác định Các Khoản Giảm Trừ<br/>1. Giảm trừ bản thân người nộp thuế: 15.500.000 VNĐ / tháng<br/>2. Giảm trừ người phụ thuộc: 6.200.000 VNĐ / người / tháng<br/>3. Các khoản bảo hiểm bắt buộc đã đóng: BHXH (8%) + BHYT (1.5%) + BHTN (1%)"]
   S3 --> S4["Bước 4: Tính Thu Nhập Tính Thuế (TNTT)<br/>Thu Nhập Tính Thuế = Thu Nhập Chịu Thuế − Tổng Các Khoản Giảm Trừ<br/>(Nếu kết quả <= 0 thì Thuế TNCN = 0)"]
-  S4 --> S5["Bước 5: Tra Biểu thuế Lũy tiến từng phần 7 bậc để tính số Thuế TNCN phải nộp"]
+  S4 --> S5["Bước 5: Tra Biểu thuế Lũy tiến từng phần 5 bậc để tính số Thuế TNCN phải nộp"]
 ```
 
-#### 3. Bảng Biểu thuế Lũy tiến từng phần 7 Bậc chuẩn Việt Nam:
+#### 3. Biểu thuế lũy tiến từng phần 5 bậc (áp dụng từ kỳ lương 01/2026):
 
-| Bậc thuế  | Thu nhập tính thuế / tháng (Triệu VNĐ) | Thuế suất | Cách tính số thuế theo phương pháp rút gọn                      |
-| :-------: | :------------------------------------- | :-------: | :-------------------------------------------------------------- |
-| **Bậc 1** | Đến 5 triệu VNĐ                        |  **5%**   | $\text{Số thuế} = \text{TNTT} \times 5\%$                       |
-| **Bậc 2** | Trên 5 triệu đến 10 triệu VNĐ          |  **10%**  | $\text{Số thuế} = \text{TNTT} \times 10\% - 0.25 \text{ triệu}$ |
-| **Bậc 3** | Trên 10 triệu đến 18 triệu VNĐ         |  **15%**  | $\text{Số thuế} = \text{TNTT} \times 15\% - 0.75 \text{ triệu}$ |
-| **Bậc 4** | Trên 18 triệu đến 32 triệu VNĐ         |  **20%**  | $\text{Số thuế} = \text{TNTT} \times 20\% - 1.65 \text{ triệu}$ |
-| **Bậc 5** | Trên 32 triệu đến 52 triệu VNĐ         |  **25%**  | $\text{Số thuế} = \text{TNTT} \times 25\% - 3.25 \text{ triệu}$ |
-| **Bậc 6** | Trên 52 triệu đến 80 triệu VNĐ         |  **30%**  | $\text{Số thuế} = \text{TNTT} \times 30\% - 5.85 \text{ triệu}$ |
-| **Bậc 7** | Trên 80 triệu VNĐ                      |  **35%**  | $\text{Số thuế} = \text{TNTT} \times 35\% - 9.85 \text{ triệu}$ |
+| Bậc thuế | Thu nhập tính thuế / tháng | Thuế suất | Cách tính rút gọn |
+| :-: | :- | :-: | :- |
+| **Bậc 1** | Đến 10 triệu VNĐ | **5%** | $\text{Số thuế} = \text{TNTT} \times 5\%$ |
+| **Bậc 2** | Trên 10 triệu đến 30 triệu VNĐ | **10%** | $\text{Số thuế} = \text{TNTT} \times 10\% - 0.5 \text{ triệu}$ |
+| **Bậc 3** | Trên 30 triệu đến 60 triệu VNĐ | **20%** | $\text{Số thuế} = \text{TNTT} \times 20\% - 3.5 \text{ triệu}$ |
+| **Bậc 4** | Trên 60 triệu đến 100 triệu VNĐ | **30%** | $\text{Số thuế} = \text{TNTT} \times 30\% - 9.5 \text{ triệu}$ |
+| **Bậc 5** | Trên 100 triệu VNĐ | **35%** | $\text{Số thuế} = \text{TNTT} \times 35\% - 14.5 \text{ triệu}$ |
+
+_Căn cứ: Luật Thuế TNCN số 109/2025/QH15 và Nghị quyết 110/2025/UBTVQH15. Từ 2026, toàn bộ tiền làm thêm giờ được miễn thuế. Kỳ lương trước 2026 vẫn tính theo biểu 7 bậc và mức giảm trừ cũ (11.000.000 và 4.400.000 VNĐ). Mức giảm trừ của từng năm sửa được ở **Cài đặt hệ thống → Tỷ lệ pháp lý**._
 
 #### 4. Ví dụ minh họa thực tế tính Thuế Thu nhập Cá nhân:
 
-- Nhân viên có tổng thu nhập trong tháng (Gross): **25.000.000 VNĐ**.
+- Nhân viên có tổng thu nhập trong tháng (Gross): **45.000.000 VNĐ**, không có tiền làm thêm giờ.
 - Trong đó có phụ cấp ăn trưa miễn thuế: **730.000 VNĐ**.
-- Đăng ký **01 người phụ thuộc** (con nhỏ) có hồ sơ hợp lệ.
-- Đóng bảo hiểm bắt buộc trên mức lương 20.000.000 VNĐ $\implies$ Tiền bảo hiểm: $20.000.000 \times 10.5\% = 2.100.000 \text{ VNĐ}$.
+- Đăng ký **01 người phụ thuộc** có hồ sơ hợp lệ.
+- Đóng bảo hiểm trên mức lương 30.000.000 VNĐ, tiền bảo hiểm: $30.000.000 \times 10.5\% = 3.150.000 \text{ VNĐ}$.
 - **Từng bước tính toán:**
-  - _Bước 1: Tính Thu nhập chịu thuế:_
-    $$
-    \text{Thu nhập chịu thuế} = 25.000.000 - 730.000 = 24.270.000 \text{ VNĐ}
-    $$
-  - _Bước 2: Tính tổng các khoản giảm trừ:_
-    - Giảm trừ bản thân: `11.000.000 VNĐ`
-    - Giảm trừ người phụ thuộc (1 người): `4.400.000 VNĐ`
-    - Giảm trừ bảo hiểm bắt buộc: `2.100.000 VNĐ`
-    - $\implies$ $\text{Tổng giảm trừ} = 11.000.000 + 4.400.000 + 2.100.000 = 17.500.000 \text{ VNĐ}$
-  - _Bước 3: Tính Thu nhập tính thuế (TNTT):_
-    $$
-    \text{Thu nhập tính thuế} = 24.270.000 - 17.500.000 = \mathbf{6.770.000 \text{ VNĐ}}
-    $$
-  - _Bước 4: Tính Thuế TNCN (Thu nhập 6.770.000 VNĐ nằm ở BẬC 2 - từ 5 đến 10 triệu):_
-    - _Áp dụng công thức rút gọn:_
-      $$
-      \text{Thuế TNCN} = (\text{TNTT} \times 10\%) - 250.000 = (6.770.000 \times 10\%) - 250.000 = 677.000 - 250.000 = \mathbf{427.000 \text{ VNĐ}}
-      $$
+  - _Bước 1, thu nhập chịu thuế:_ $45.000.000 - 730.000 = 44.270.000 \text{ VNĐ}$
+  - _Bước 2, tổng giảm trừ:_ $15.500.000 + 6.200.000 + 3.150.000 = 24.850.000 \text{ VNĐ}$
+  - _Bước 3, thu nhập tính thuế:_ $44.270.000 - 24.850.000 = \mathbf{19.420.000 \text{ VNĐ}}$, nằm ở bậc 2
+  - _Bước 4, thuế TNCN:_ $(19.420.000 \times 10\%) - 500.000 = \mathbf{1.442.000 \text{ VNĐ}}$
 
 ---
 
@@ -910,11 +896,11 @@ $$
 - $\implies$ $\text{Tổng thu nhập Gross} = 15.000.000 + 2.000.000 + 1.000.000 + 730.000 = 18.730.000 \text{ VNĐ}$.
 - Các khoản khấu trừ:
   - Trừ bảo hiểm (10.5% mức 15 triệu): `1.575.000 VNĐ`
-  - Trừ thuế TNCN: `185.000 VNĐ`
+  - Trừ thuế TNCN: `0 VNĐ` (tiền làm thêm giờ và ăn trưa được miễn thuế, phần còn lại thấp hơn mức giảm trừ 15.500.000 VNĐ)
   - Đã tạm ứng giữa tháng: `3.000.000 VNĐ`
 - $\implies$ **Lương Thực Nhận (Net) chuyển khoản:**
   $$
-  \text{Lương Net} = 18.730.000 - 1.575.000 - 185.000 - 3.000.000 = \mathbf{13.970.000 \text{ VNĐ}}
+  \text{Lương Net} = 18.730.000 - 1.575.000 - 0 - 3.000.000 = \mathbf{14.155.000 \text{ VNĐ}}
   $$
 
 ---
