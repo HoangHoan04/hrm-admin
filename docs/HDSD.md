@@ -163,10 +163,10 @@ _Sử dụng điện thoại thông minh mở camera quét mã QR code trên mà
 
 | Tên đăng nhập  | Mật khẩu mặc định | Vai trò trong hệ thống            | Phạm vi quyền hạn                                                 | Giao diện sử dụng                |
 | :------------- | :---------------- | :-------------------------------- | :---------------------------------------------------------------- | :------------------------------- |
-| `admin`        | `admin123@`       | Quản trị viên hệ thống (ADMIN)    | Toàn quyền cấu hình hệ thống, phân quyền và dữ liệu               | Giao diện Web (HrmAdmin)         |
-| `hr_manager`   | `123456`          | Quản lý Nhân sự (HR)              | Toàn quyền nghiệp vụ nhân sự, chấm công, ca kíp, tính lương       | Giao diện Web (HrmAdmin)         |
-| `dept_manager` | `123456`          | Trưởng phòng / Quản lý (MANAGER)  | Xem công, duyệt nghỉ phép, duyệt tăng ca cho nhân viên trực thuộc | Giao diện Web & Ứng dụng Di động |
-| `employee_01`  | `123456`          | Nhân viên thông thường (EMPLOYEE) | Chấm công GPS, gửi đơn từ, tra cứu phiếu lương cá nhân            | Ứng dụng Di động (HrmMobile)     |
+| `admin`        | Do quản trị đặt   | Quản trị viên hệ thống (ADMIN)    | Toàn quyền cấu hình hệ thống, phân quyền và dữ liệu               | Giao diện Web (HrmAdmin)         |
+| `hr_manager`   | Do quản trị đặt   | Quản lý Nhân sự (HR)              | Toàn quyền nghiệp vụ nhân sự, chấm công, ca kíp, tính lương       | Giao diện Web (HrmAdmin)         |
+| `dept_manager` | Do quản trị đặt   | Trưởng phòng / Quản lý (MANAGER)  | Xem công, duyệt nghỉ phép, duyệt tăng ca cho nhân viên trực thuộc | Giao diện Web & Ứng dụng Di động |
+| `employee_01`  | Do quản trị đặt   | Nhân viên thông thường (EMPLOYEE) | Chấm công GPS, gửi đơn từ, tra cứu phiếu lương cá nhân            | Ứng dụng Di động (HrmMobile)     |
 
 ---
 

@@ -56,14 +56,6 @@ export class LoginComponent implements OnInit {
     this.showPassword = !this.showPassword;
   }
 
-  quickFill(account: 'admin'): void {
-    if (account === 'admin') {
-      this.username = 'admin';
-      this.password = 'admin123@';
-      this.errorMessage = null;
-    }
-  }
-
   onSubmit(): void {
     this.errorMessage = null;
 
