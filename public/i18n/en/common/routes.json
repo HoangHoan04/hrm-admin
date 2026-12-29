@@ -11,7 +11,7 @@
     "humanResource": "Human Resources",
     "roleManager": "Access Control",
     "accountManager": "Account management",
-    "roleList": "Role management",
+    "roleList": "Roles",
     "accessControl": "Permission assignment",
     "settingSystem": "System Settings",
     "organization": "Organization",
@@ -178,7 +178,6 @@
     "addAssetTicket": "Add Asset Ticket",
     "editAssetTicket": "Edit Asset Ticket",
     "userList": "User Accounts",
-    "roleList": "Roles",
     "timekeepingStandard": "Timekeeping Standard",
     "addTimekeepingStandard": "Add Timekeeping Standard",
     "editTimekeepingStandard": "Edit Timekeeping Standard",
@@ -227,6 +226,13 @@
     "editWorkflowDefinition": "Edit Workflow Definition",
     "workflowFormTemplates": "Form Templates",
     "addWorkflowFormTemplate": "Add Form Template",
-    "editWorkflowFormTemplate": "Edit Form Template"
+    "editWorkflowFormTemplate": "Edit Form Template",
+    "integrations": "Integrations",
+    "integrationsHub": "Integration status",
+    "smsConfig": "SMS gateway",
+    "zaloConfig": "Zalo OA",
+    "punchImport": "Punch CSV import",
+    "payrollExports": "Payroll exports",
+    "integrationsOutbox": "Delivery log"
   }
 }

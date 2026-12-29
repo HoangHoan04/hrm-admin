@@ -1,4 +1,6 @@
 import { NgModule } from '@angular/core';
+import { NzListModule } from 'ng-zorro-antd/list';
+import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzQRCodeModule } from 'ng-zorro-antd/qr-code';
 import { SharedModule } from '../../shared/shared.module';
 import { AdminLayoutComponent } from './admin-layout.component';
@@ -10,6 +12,7 @@ import { LayoutWidgetsModule } from './layout-widgets.module';
 import { NavbarComponent } from './navbar/navbar.component';
 import { NavbarNotificationComponent } from './navbar-notification/navbar-notification.component';
 import { SearchBoxComponent } from './search-box/search-box.component';
+import { SessionsListComponent } from './sessions-list/sessions-list.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { TabsBarComponent } from './tabs-bar/tabs-bar.component';
 
@@ -23,9 +26,10 @@ import { TabsBarComponent } from './tabs-bar/tabs-bar.component';
     NavbarComponent,
     NavbarNotificationComponent,
     SearchBoxComponent,
+    SessionsListComponent,
     SidebarComponent,
     TabsBarComponent,
   ],
-  imports: [SharedModule, LayoutWidgetsModule, NzQRCodeModule],
+  imports: [SharedModule, LayoutWidgetsModule, NzListModule, NzPopconfirmModule, NzQRCodeModule],
 })
 export class AdminLayoutModule {}

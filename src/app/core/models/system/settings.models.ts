@@ -16,6 +16,8 @@ export interface NotificationTemplate extends BaseDto {
   channel: string;
   subject?: string;
   body: string;
+  /** Mã mẫu ZNS bên Zalo, chỉ dùng khi kênh là ZALO. */
+  externalTemplateId?: string;
   isActive: boolean;
   note?: string;
 }
@@ -53,12 +55,9 @@ export interface IpAllowlistEntry extends BaseDto {
 
 export interface AuthSession {
   id: string;
-  userId: string;
-  username?: string;
   platform: string;
   deviceName?: string;
   ipAddress?: string;
-  userAgent?: string;
   createdAt: string;
   expiresAt: string;
   revokedAt?: string | null;
@@ -67,13 +66,18 @@ export interface AuthSession {
 
 export interface SsoProviderStatus {
   enabled: boolean;
-  configured: boolean;
-  clientIdMasked?: string | null;
 }
 
 export interface SsoStatus {
   google: SsoProviderStatus;
   microsoft: SsoProviderStatus;
+}
+
+export type SsoProvider = 'google' | 'microsoft';
+
+export interface SsoStart {
+  authorizationUrl: string;
+  state: string;
 }
 
 export interface TwoFactorSetup {
@@ -101,8 +105,9 @@ export interface ComplianceSummary {
 
 export interface SmsGatewayConfig extends BaseDto {
   provider: string;
-  apiUrl: string;
+  apiUrl?: string;
   apiKey: string;
+  secretKey?: string;
   senderId?: string;
   isActive: boolean;
   note?: string;
@@ -114,8 +119,40 @@ export interface ZaloOaConfig extends BaseDto {
   secretKey: string;
   accessToken?: string;
   refreshToken?: string;
+  accessTokenExpiresAt?: string | null;
   isActive: boolean;
   note?: string;
+}
+
+export interface IntegrationAdapterStatus {
+  code: string;
+  name: string;
+  enabled: boolean;
+  configured: boolean;
+  detail?: string;
+}
+
+export interface IntegrationStatusResult {
+  adapters: IntegrationAdapterStatus[];
+  checkedAt: string;
+}
+
+export interface SendTestResult {
+  message: string;
+}
+
+export interface OutboxMessage {
+  id: string;
+  channel: string;
+  recipient: string;
+  subject?: string;
+  eventType?: string;
+  status: 'PENDING' | 'SENT' | 'FAILED';
+  attempts: number;
+  nextAttemptAt?: string | null;
+  sentAt?: string | null;
+  lastError?: string | null;
+  createdAt: string;
 }
 
 export interface PunchImportResult {

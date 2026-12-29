@@ -213,6 +213,24 @@ export class ApiService {
   get LEGAL_RATE_CONFIG() {
     return this.endpoints.LEGAL_RATE_CONFIG;
   }
+  get NOTIFICATION_TEMPLATE() {
+    return this.endpoints.NOTIFICATION_TEMPLATE;
+  }
+  get API_CLIENT_KEY() {
+    return this.endpoints.API_CLIENT_KEY;
+  }
+  get WEBHOOK_SUBSCRIPTION() {
+    return this.endpoints.WEBHOOK_SUBSCRIPTION;
+  }
+  get SMS_GATEWAY_CONFIG() {
+    return this.endpoints.SMS_GATEWAY_CONFIG;
+  }
+  get ZALO_OA_CONFIG() {
+    return this.endpoints.ZALO_OA_CONFIG;
+  }
+  get INTEGRATIONS() {
+    return this.endpoints.INTEGRATIONS;
+  }
   get SYSTEM_RETENTION() {
     return this.endpoints.SYSTEM_RETENTION;
   }

@@ -1,0 +1,114 @@
+<nz-card [nzTitle]="'system.integrations.zaloTitle' | translate">
+  <nz-spin [nzSpinning]="loading">
+    <form nz-form [formGroup]="validateForm" nzLayout="vertical" (ngSubmit)="submitForm()">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'system.integrations.oaId' | translate }}</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="oaId" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'system.integrations.appId' | translate }}</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="appId" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <nz-form-item>
+        <nz-form-label nzRequired>{{ 'system.integrations.secretKey' | translate }}</nz-form-label>
+        <nz-form-control [nzExtra]="'system.integrations.secretHint' | translate">
+          <input nz-input formControlName="secretKey" autocomplete="off" />
+        </nz-form-control>
+      </nz-form-item>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label>{{ 'system.integrations.accessToken' | translate }}</nz-form-label>
+            <nz-form-control [nzExtra]="'system.integrations.accessTokenHint' | translate">
+              <input nz-input formControlName="accessToken" autocomplete="off" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{
+              'system.integrations.refreshToken' | translate
+            }}</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="refreshToken" autocomplete="off" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      @if (accessTokenExpiresAt) {
+        <p>
+          {{ 'system.integrations.accessTokenExpiresAt' | translate }}:
+          {{ accessTokenExpiresAt | date: 'dd/MM/yyyy HH:mm' }}
+        </p>
+      }
+      <nz-form-item>
+        <nz-form-label>{{ 'common.status.label' | translate }}</nz-form-label>
+        <nz-form-control>
+          <nz-switch formControlName="isActive"></nz-switch>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label>{{ 'common.fields.note' | translate }}</nz-form-label>
+        <nz-form-control>
+          <textarea nz-input rows="2" formControlName="note"></textarea>
+        </nz-form-control>
+      </nz-form-item>
+      @if (canManage) {
+        <button nz-button nzType="primary" type="submit" [nzLoading]="submitting">
+          {{ 'common.actions.save' | translate }}
+        </button>
+      }
+    </form>
+
+    <nz-divider></nz-divider>
+
+    <h4>{{ 'system.integrations.sendTest' | translate }}</h4>
+    <form nz-form [formGroup]="testForm" nzLayout="vertical">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{
+              'system.integrations.phoneNumber' | translate
+            }}</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="phoneNumber" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{
+              'system.integrations.templateId' | translate
+            }}</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="templateId" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="24">
+          <nz-form-item>
+            <nz-form-label>{{ 'system.integrations.templateData' | translate }}</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input rows="3" formControlName="templateData"></textarea>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      @if (canManage) {
+        <button nz-button nzType="default" type="button" [nzLoading]="testing" (click)="sendTest()">
+          {{ 'system.integrations.sendTest' | translate }}
+        </button>
+      }
+    </form>
+  </nz-spin>
+</nz-card>

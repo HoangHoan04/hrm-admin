@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
+import { SsoProvider } from '../../../core/models/system/settings.models';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
@@ -16,6 +17,10 @@ export class LoginComponent implements OnInit {
   showPassword = false;
   loading = false;
   errorMessage: string | null = null;
+
+  // Nút đăng nhập chỉ hiện với nhà cung cấp đã được bật trên máy chủ
+  ssoProviders: { key: SsoProvider; name: string; icon: string }[] = [];
+  ssoLoading: SsoProvider | null = null;
 
   // 2FA state
   requiresTwoFactor = false;
@@ -39,6 +44,8 @@ export class LoginComponent implements OnInit {
       return;
     }
 
+    this.loadSsoProviders();
+
     const savedFlag = localStorage.getItem(this.STORAGE_REMEMBER_FLAG);
     if (savedFlag !== null) {
       this.rememberMe = savedFlag === 'true';
@@ -50,6 +57,34 @@ export class LoginComponent implements OnInit {
         this.username = savedUser;
       }
     }
+  }
+
+  private loadSsoProviders(): void {
+    this.auth.getSsoStatus().subscribe({
+      next: (status) => {
+        this.ssoProviders = [
+          { key: 'google' as const, name: 'Google', icon: 'google' },
+          { key: 'microsoft' as const, name: 'Microsoft', icon: 'windows' },
+        ].filter((p) => status?.[p.key]?.enabled);
+      },
+      // Không lấy được thì chỉ ẩn nút, đăng nhập bằng mật khẩu vẫn dùng được.
+      error: () => (this.ssoProviders = []),
+    });
+  }
+
+  signInWith(provider: SsoProvider): void {
+    this.errorMessage = null;
+    this.ssoLoading = provider;
+    this.auth.startSso(provider).subscribe({
+      next: (res) => window.location.assign(res.authorizationUrl),
+      error: (err) => {
+        this.ssoLoading = null;
+        this.errorMessage =
+          err?.error?.message ||
+          (typeof err?.error === 'string' && err.error) ||
+          this.translate.instant('auth.ssoFailed');
+      },
+    });
   }
 
   togglePasswordVisibility(): void {

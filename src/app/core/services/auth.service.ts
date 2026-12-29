@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { TwoFactorSetup } from '../models/system/settings.models';
+import { AuthSession, SsoProvider, SsoStart, SsoStatus, TwoFactorSetup } from '../models/system/settings.models';
 import { ApiService } from './api.service';
 import { PermissionService } from './permission.service';
 
@@ -11,7 +11,7 @@ export class AuthService {
   private readonly KEY_EMAIL = 'auth_email';
   private readonly KEY_TOKEN = 'auth_token';
   private readonly KEY_REFRESH_TOKEN = 'auth_refresh_token';
-  private readonly KEY_TEMP_2FA = 'auth_2fa_temp';
+  private readonly KEY_SSO_STATE = 'auth_sso_state';
   private readonly KEY_ROLE = 'auth_role';
   private readonly KEY_USER_ID = 'auth_user_id';
 
@@ -48,10 +48,6 @@ export class AuthService {
     return sessionStorage.getItem(this.KEY_REFRESH_TOKEN);
   }
 
-  get twoFactorTempToken(): string | null {
-    return sessionStorage.getItem(this.KEY_TEMP_2FA);
-  }
-
   login(identifier: string, password: string, code2fa?: string): Observable<any> {
     const payload = {
       email: identifier,
@@ -60,6 +56,35 @@ export class AuthService {
     };
     return this.apiService
       .post<any>(this.apiService.AUTH.LOGIN, payload)
+      .pipe(tap((res) => this.applyLoginResponse(res)));
+  }
+
+  getSsoStatus(): Observable<SsoStatus> {
+    return this.apiService.get<SsoStatus>(this.apiService.AUTH.SSO_STATUS);
+  }
+
+  startSso(provider: SsoProvider): Observable<SsoStart> {
+    return this.apiService
+      .post<SsoStart>(this.apiService.AUTH.SSO_START(provider), {})
+      .pipe(tap((res) => sessionStorage.setItem(this.KEY_SSO_STATE, res.state)));
+  }
+
+  /** So sánh state trả về với state của chính trình duyệt này; mỗi state chỉ dùng được một lần. */
+  consumeSsoState(state: string): boolean {
+    const expected = sessionStorage.getItem(this.KEY_SSO_STATE);
+    sessionStorage.removeItem(this.KEY_SSO_STATE);
+    return !!expected && expected === state;
+  }
+
+  completeSso(provider: SsoProvider, code: string, state: string): Observable<any> {
+    return this.apiService
+      .post<any>(this.apiService.AUTH.SSO_CALLBACK(provider), { code, state, platform: 'WEB' })
+      .pipe(tap((res) => this.applyLoginResponse(res)));
+  }
+
+  verifySsoTwoFactor(ticket: string, code2fa: string): Observable<any> {
+    return this.apiService
+      .post<any>(this.apiService.AUTH.SSO_VERIFY_2FA, { ticket, code2fa, platform: 'WEB' })
       .pipe(tap((res) => this.applyLoginResponse(res)));
   }
 
@@ -75,8 +100,8 @@ export class AuthService {
     return this.apiService.post<any>(this.apiService.AUTH.TWO_FA_DISABLE, { code, password });
   }
 
-  listSessions(body: { includeRevoked?: boolean; allUsers?: boolean } = {}): Observable<any> {
-    return this.apiService.get<any>(this.apiService.AUTH.SESSIONS_LIST);
+  listSessions(): Observable<AuthSession[]> {
+    return this.apiService.get<AuthSession[]>(this.apiService.AUTH.SESSIONS_LIST);
   }
 
   revokeSession(id: string): Observable<any> {
@@ -97,7 +122,6 @@ export class AuthService {
     sessionStorage.removeItem(this.KEY_EMAIL);
     sessionStorage.removeItem(this.KEY_ROLE);
     sessionStorage.removeItem(this.KEY_USER_ID);
-    sessionStorage.removeItem(this.KEY_TEMP_2FA);
     this.permissionService.clear();
   }
 
@@ -171,15 +195,9 @@ export class AuthService {
   }
 
   private applyLoginResponse(res: any): void {
-    if (!res) return;
-    if (res.requiresTwoFactor && res.tempToken) {
-      sessionStorage.setItem(this.KEY_TEMP_2FA, res.tempToken);
-      if (res.username) sessionStorage.setItem(this.KEY_USER, res.username);
-      return;
-    }
+    if (!res || res.requiresTwoFactor) return;
     const token = res.accessToken || res.token;
     if (token) {
-      sessionStorage.removeItem(this.KEY_TEMP_2FA);
       sessionStorage.setItem(this.KEY_TOKEN, token);
       if (res.refreshToken) sessionStorage.setItem(this.KEY_REFRESH_TOKEN, res.refreshToken);
 

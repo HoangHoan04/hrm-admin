@@ -1,0 +1,41 @@
+<nz-spin [nzSpinning]="loading">
+  <nz-list nzItemLayout="horizontal">
+    @for (s of sessions; track s.id) {
+      <nz-list-item>
+        <nz-list-item-meta
+          [nzTitle]="sessionTitle"
+          [nzDescription]="sessionDescription"
+        ></nz-list-item-meta>
+        <ng-template #sessionTitle>
+          {{ deviceLabel(s) }}
+          @if (s.isCurrent) {
+            <nz-tag nzColor="success">{{ 'system.sessions.current' | translate }}</nz-tag>
+          }
+        </ng-template>
+        <ng-template #sessionDescription>
+          {{ s.platform }}
+          @if (s.ipAddress) {
+            · {{ s.ipAddress }}
+          }
+          · {{ s.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+        </ng-template>
+        @if (!s.isCurrent) {
+          <ul nz-list-item-actions>
+            <nz-list-item-action>
+              <button
+                nz-button
+                nzDanger
+                nzSize="small"
+                nz-popconfirm
+                [nzPopconfirmTitle]="'system.sessions.revokeConfirm' | translate"
+                (nzOnConfirm)="revoke(s)"
+              >
+                {{ 'system.sessions.revoke' | translate }}
+              </button>
+            </nz-list-item-action>
+          </ul>
+        }
+      </nz-list-item>
+    }
+  </nz-list>
+</nz-spin>

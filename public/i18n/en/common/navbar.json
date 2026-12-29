@@ -21,6 +21,7 @@
     "twoFactorDisableIntro": "Two-factor authentication is on. To turn it off, enter your current password and a 6-digit code from your Authenticator app.",
     "twoFactorDisable": "Disable two-factor authentication",
     "twoFactorEnabledMsg": "Two-factor authentication enabled.",
-    "twoFactorDisabledMsg": "Two-factor authentication disabled."
+    "twoFactorDisabledMsg": "Two-factor authentication disabled.",
+    "sessions": "Sessions"
   }
 }
