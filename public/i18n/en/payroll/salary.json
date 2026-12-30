@@ -80,7 +80,57 @@
     "runSuccess": "Payroll run completed: {{created}} created/updated, {{skipped}} skipped",
     "finalizeSuccess": "Finalized {{count}} salary slips",
     "previewEmpty": "No preview data",
-    "printPayslipFailed": "Failed to open payslip",
-    "yearMonthRequired": "Please select year and month!"
+    "printPayslipFailed": "Could not download the payslip",
+    "yearMonthRequired": "Please select year and month!",
+    "reviewPeriod": "Review period",
+    "sendPayslips": "Email payslips",
+    "sendPayslipsSuccess": "{{queued}} payslips queued, {{alreadySent}} already sent",
+    "sendPayslipsMissingEmail": "{{count}} people have no email: {{names}}",
+    "downloadPayslip": "Download payslip PDF",
+    "emailPayslip": "Send by email",
+    "emailPayslipConfirmContent": "Email the payslip PDF to {{name}}?",
+    "emailPayslipAgainContent": "This payslip was already sent to {{name}}. Send it again?",
+    "emailPayslipSuccess": "Payslip queued for sending",
+    "emailPayslipMissing": "The employee has no email address",
+    "payslipEmailedAt": "Emailed at",
+    "review": {
+      "title": "Payroll review {{month}}/{{year}}",
+      "summary": "{{errors}} errors to fix and {{warnings}} items to check before finalizing.",
+      "clean": "No anomalies found in this period.",
+      "total": "Totals",
+      "difference": "Difference",
+      "issues": "To check",
+      "severity": "Severity",
+      "issue": "Details",
+      "byEmployee": "Compared with last period",
+      "threshold": "Warn when net pay changes by",
+      "recheck": "Check again",
+      "changes": "Changed items",
+      "ignoreIssues": "I have seen the errors and still want to finalize",
+      "severities": {
+        "ERROR": "Error",
+        "WARNING": "Warning"
+      },
+      "totals": {
+        "employees": "Employees",
+        "gross": "Gross",
+        "overtime": "Overtime",
+        "insurance": "Employee insurance",
+        "pit": "Personal income tax",
+        "deduction": "Deductions",
+        "net": "Net pay"
+      }
+    },
+    "inquiry": {
+      "entityName": "Salary question",
+      "item": "Item",
+      "wholePayslip": "Whole payslip",
+      "lastMessageAt": "Last message",
+      "open": "View and reply",
+      "detailTitle": "Payslip question",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply to the employee...",
+      "resolve": "Mark as resolved"
+    }
   }
 }

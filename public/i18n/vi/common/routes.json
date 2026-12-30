@@ -233,6 +233,7 @@
     "zaloConfig": "Zalo OA",
     "punchImport": "Nhập chấm công từ tệp",
     "payrollExports": "Xuất tệp lương",
-    "integrationsOutbox": "Nhật ký gửi tin"
+    "integrationsOutbox": "Nhật ký gửi tin",
+    "payrollInquiry": "Thắc mắc lương"
   }
 }

@@ -1,7 +1,8 @@
-import { ROUTES_CONFIG } from '@/app/core/constants/common';
+import { PERMISSION_CODES, ROUTES_CONFIG } from '@/app/core/constants/common';
 import { enumData } from '@/app/core/constants/enums';
-import { Salary } from '@/app/core/models';
-import { ApiService, I18nMessageService } from '@/app/core/services';
+import { Salary, SendPayslipsResult } from '@/app/core/models';
+import { ApiService, I18nMessageService, PermissionService } from '@/app/core/services';
+import { downloadBlob } from '@/app/core/utils/file.util';
 import { ActionConfirmService } from '@/app/shared/services/action-confirm.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -23,6 +24,7 @@ export class SalaryDetailComponent implements OnInit {
   canApprove = false;
   canMarkPaid = false;
   canCancel = false;
+  canEmail = false;
   enumData = enumData;
 
   constructor(
@@ -33,6 +35,7 @@ export class SalaryDetailComponent implements OnInit {
     private readonly apiService: ApiService,
     private readonly actionConfirm: ActionConfirmService,
     private readonly cdr: ChangeDetectorRef,
+    private readonly permissionSvc: PermissionService,
   ) {}
 
   private syncActionFlags(): void {
@@ -42,6 +45,7 @@ export class SalaryDetailComponent implements OnInit {
       this.canApprove = false;
       this.canMarkPaid = false;
       this.canCancel = false;
+      this.canEmail = false;
       return;
     }
 
@@ -55,6 +59,10 @@ export class SalaryDetailComponent implements OnInit {
     this.canCancel =
       salary.status !== enumData.SALARY_STATUS.PAID.value &&
       salary.status !== enumData.SALARY_STATUS.CANCELLED.value;
+    this.canEmail =
+      this.permissionSvc.has(PERMISSION_CODES.PAYROLL_SALARY_APPROVE) &&
+      (salary.status === enumData.SALARY_STATUS.APPROVED.value ||
+        salary.status === enumData.SALARY_STATUS.PAID.value);
   }
 
   ngOnInit(): void {
@@ -94,27 +102,70 @@ export class SalaryDetailComponent implements OnInit {
     ]);
   }
 
-  printPayslip(): void {
-    if (!this.salary?.id) return;
+  downloadPayslip(): void {
+    const salary = this.salary;
+    if (!salary?.id) return;
     this.printing = true;
-    const url = `${this.apiService.SALARY.PAYSLIP_HTML}?id=${this.salary.id}`;
-    this.apiService.getText(url).subscribe({
-      next: (html) => {
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank');
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
+    this.apiService.postBlob(this.apiService.SALARY.PAYSLIP_PDF, { id: salary.id }).subscribe({
+      next: (res) => {
+        if (res.body) {
+          downloadBlob(
+            res.body,
+            `phieu-luong-${salary.periodCode}-${salary.employeeCode || salary.id}.pdf`,
+          );
+        }
         this.printing = false;
         this.cdr.markForCheck();
       },
-      error: (err: any) => {
-        this.message.error(
-          this.i18n.instant('salary.printPayslipFailed') || this.i18n.genericError(err.error),
-        );
+      error: () => {
+        this.message.error(this.i18n.instant('salary.printPayslipFailed'));
         this.printing = false;
         this.cdr.markForCheck();
       },
     });
+  }
+
+  async emailPayslip(): Promise<void> {
+    const salary = this.salary;
+    if (!salary?.id) return;
+    const confirmed = await this.actionConfirm.confirm({
+      title: this.i18n.instant('salary.emailPayslip'),
+      content: this.i18n.instant(
+        salary.payslipEmailedAt
+          ? 'salary.emailPayslipAgainContent'
+          : 'salary.emailPayslipConfirmContent',
+        { name: salary.employeeName || salary.employeeCode || '' },
+      ),
+      okText: this.i18n.instant('salary.emailPayslip'),
+      okType: 'primary',
+      icon: 'confirm',
+    });
+    if (!confirmed) return;
+    this.actionSubmitting = true;
+    this.apiService
+      .post<SendPayslipsResult>(this.apiService.SALARY.SEND_PAYSLIPS, {
+        year: salary.year,
+        month: salary.month,
+        salaryIds: [salary.id],
+        resend: true,
+      })
+      .subscribe({
+        next: (res) => {
+          if (res.queued) {
+            this.message.success(this.i18n.instant('salary.emailPayslipSuccess'));
+            this.loadDetail(salary.id);
+          } else {
+            this.message.warning(this.i18n.instant('salary.emailPayslipMissing'));
+          }
+          this.actionSubmitting = false;
+          this.cdr.markForCheck();
+        },
+        error: (err: any) => {
+          this.message.error(this.i18n.genericError(err.error));
+          this.actionSubmitting = false;
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   async approve(): Promise<void> {

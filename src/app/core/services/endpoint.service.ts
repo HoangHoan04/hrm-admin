@@ -361,10 +361,19 @@ export class EndpointService {
     PREVIEW_RUN: `${this.baseUrl}/salary/preview-run`,
     RUN: `${this.baseUrl}/salary/run`,
     FINALIZE_PERIOD: `${this.baseUrl}/salary/finalize-period`,
-    PAYSLIP_HTML: `${this.baseUrl}/salary/payslip-html`,
+    REVIEW_PERIOD: `${this.baseUrl}/salary/review-period`,
+    PAYSLIP_PDF: `${this.baseUrl}/salary/payslip-pdf`,
+    SEND_PAYSLIPS: `${this.baseUrl}/salary/send-payslips`,
     EXPORT_BANK_FILE: `${this.baseUrl}/salary/export-bank-file`,
     EXPORT_BHXH: `${this.baseUrl}/salary/export-bhxh`,
     EXPORT_ACCOUNTING: `${this.baseUrl}/salary/export-accounting`,
+  };
+
+  SALARY_INQUIRY = {
+    PAGINATION: `${this.baseUrl}/salary-inquiry/pagination`,
+    DETAIL: `${this.baseUrl}/salary-inquiry/detail`,
+    REPLY: `${this.baseUrl}/salary-inquiry/reply`,
+    RESOLVE: `${this.baseUrl}/salary-inquiry/resolve`,
   };
 
   SALARY_CONFIG = {

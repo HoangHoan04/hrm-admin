@@ -93,6 +93,9 @@ export class ApiService {
   get SALARY() {
     return this.endpoints.SALARY;
   }
+  get SALARY_INQUIRY() {
+    return this.endpoints.SALARY_INQUIRY;
+  }
   get SALARY_CONFIG() {
     return this.endpoints.SALARY_CONFIG;
   }

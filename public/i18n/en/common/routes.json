@@ -233,6 +233,7 @@
     "zaloConfig": "Zalo OA",
     "punchImport": "Punch CSV import",
     "payrollExports": "Payroll exports",
-    "integrationsOutbox": "Delivery log"
+    "integrationsOutbox": "Delivery log",
+    "payrollInquiry": "Salary questions"
   }
 }

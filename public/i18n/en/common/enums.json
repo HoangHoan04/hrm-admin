@@ -395,6 +395,11 @@
       "approved": "Approved",
       "rejected": "Rejected",
       "cancelled": "Cancelled"
+    },
+    "salaryInquiryStatus": {
+      "open": "Waiting for reply",
+      "answered": "Answered",
+      "resolved": "Resolved"
     }
   }
 }

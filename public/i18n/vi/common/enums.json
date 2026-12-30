@@ -390,6 +390,11 @@
       "approved": "Đã duyệt",
       "rejected": "Từ chối",
       "cancelled": "Đã hủy"
+    },
+    "salaryInquiryStatus": {
+      "open": "Chờ trả lời",
+      "answered": "Đã trả lời",
+      "resolved": "Đã xong"
     }
   }
 }

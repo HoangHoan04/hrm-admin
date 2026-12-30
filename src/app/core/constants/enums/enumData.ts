@@ -548,6 +548,26 @@ export const enumData = {
     },
   },
 
+  SALARY_INQUIRY_STATUS: {
+    OPEN: {
+      code: 'OPEN',
+      labelKey: 'enums.salaryInquiryStatus.open',
+      value: 'OPEN',
+      color: '#faad14',
+    },
+    ANSWERED: {
+      code: 'ANSWERED',
+      labelKey: 'enums.salaryInquiryStatus.answered',
+      value: 'ANSWERED',
+      color: '#1677ff',
+    },
+    RESOLVED: {
+      code: 'RESOLVED',
+      labelKey: 'enums.salaryInquiryStatus.resolved',
+      value: 'RESOLVED',
+      color: '#52c41a',
+    },
+  },
   SLIP_STATUS: {
     DRAFT: {
       code: 'DRAFT',

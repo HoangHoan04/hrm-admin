@@ -800,6 +800,14 @@ export const ROUTES_CONFIG = {
           },
         },
       },
+      PAYROLL_INQUIRY: {
+        key: 'PAYROLL_INQUIRY',
+        label: 'routes.payrollInquiry',
+        translationKey: 'routes.payrollInquiry',
+        icon: 'question-circle',
+        path: '/payroll/salary-inquiry',
+        permission: PERMISSION_CODES.PAYROLL_INQUIRY_VIEW,
+      },
       PAYROLL_ALLOWANCE: {
         key: 'PAYROLL_ALLOWANCE',
         label: 'routes.payrollAllowance',

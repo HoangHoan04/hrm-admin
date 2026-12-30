@@ -171,3 +171,10 @@
     </nz-spin>
   </ng-container>
 </nz-drawer>
+
+<app-payroll-review
+  [period]="reviewPeriod"
+  [canFinalize]="reviewCanFinalize"
+  (closed)="closeReview()"
+  (finalized)="onFinalized()"
+></app-payroll-review>

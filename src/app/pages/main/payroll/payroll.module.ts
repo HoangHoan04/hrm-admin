@@ -9,6 +9,8 @@ import { AddOrUpdateSalaryConfigComponent } from './salary-config-manager/add-or
 import { SalaryConfigManagerComponent } from './salary-config-manager/salary-config-manager.component';
 import { AddOrUpdateSalaryComponent } from './salary-manager/add-or-update-salary/add-or-update-salary.component';
 import { SalaryDetailComponent } from './salary-manager/salary-detail/salary-detail.component';
+import { PayrollReviewComponent } from './salary-manager/payroll-review/payroll-review.component';
+import { SalaryInquiryManagerComponent } from './salary-inquiry-manager/salary-inquiry-manager.component';
 import { SalaryManagerComponent } from './salary-manager/salary-manager.component';
 
 const getRelativePath = (p: string) => {
@@ -48,6 +50,10 @@ const routes: Routes = [
     component: SalaryDetailComponent,
   },
   {
+    path: getRelativePath(ROUTES_CONFIG.PAYROLL.children.PAYROLL_INQUIRY.path),
+    component: SalaryInquiryManagerComponent,
+  },
+  {
     path: getRelativePath(ROUTES_CONFIG.PAYROLL.children.PAYROLL_ALLOWANCE.path),
     component: AllowanceManagerComponent,
   },
@@ -83,6 +89,8 @@ const routes: Routes = [
     SalaryManagerComponent,
     AddOrUpdateSalaryComponent,
     SalaryDetailComponent,
+    PayrollReviewComponent,
+    SalaryInquiryManagerComponent,
     AllowanceManagerComponent,
     AdvanceManagerComponent,
     PayrollAdjustmentManagerComponent,

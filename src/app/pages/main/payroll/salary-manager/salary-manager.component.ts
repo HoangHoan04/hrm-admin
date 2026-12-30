@@ -4,10 +4,12 @@ import {
   CompanySelectBoxDto,
   EmployeeSelectBoxDto,
   PagedResult,
+  PayrollPeriod,
   PayrollPreviewResult,
   PayrollRunRequest,
   PayrollRunResult,
   Salary,
+  SendPayslipsResult,
 } from '@/app/core/models';
 import { ApiService, I18nMessageService, PermissionService } from '@/app/core/services';
 import {
@@ -31,7 +33,7 @@ import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 
 type SalaryRow = Salary & { statusLabel?: string; employeeDisplay?: string };
-type PeriodAction = 'preview' | 'run' | 'finalize';
+type PeriodAction = 'preview' | 'run' | 'review' | 'finalize' | 'sendPayslips';
 
 @Component({
   standalone: false,
@@ -68,6 +70,9 @@ export class SalaryManagerComponent implements OnInit {
   periodAction: PeriodAction = 'preview';
   periodForm: FormGroup;
   companyOptions: { label: string; value: string }[] = [];
+
+  reviewPeriod: PayrollPeriod | null = null;
+  reviewCanFinalize = false;
 
   previewVisible = false;
   previewLoading = false;
@@ -106,12 +111,28 @@ export class SalaryManagerComponent implements OnInit {
       onClick: () => this.openPeriodModal('run'),
     },
     {
+      key: 'reviewPeriod',
+      label: 'salary.reviewPeriod',
+      icon: 'diff',
+      severity: 'info',
+      visible: () => this.permissionSvc.has(PERMISSION_CODES.PAYROLL_SALARY_APPROVE),
+      onClick: () => this.openPeriodModal('review'),
+    },
+    {
       key: 'finalizePeriod',
       label: 'salary.finalizePeriod',
       icon: 'check-circle',
       severity: 'primary',
       visible: () => this.permissionSvc.has(PERMISSION_CODES.PAYROLL_SALARY_APPROVE),
       onClick: () => this.openPeriodModal('finalize'),
+    },
+    {
+      key: 'sendPayslips',
+      label: 'salary.sendPayslips',
+      icon: 'mail',
+      severity: 'secondary',
+      visible: () => this.permissionSvc.has(PERMISSION_CODES.PAYROLL_SALARY_APPROVE),
+      onClick: () => this.openPeriodModal('sendPayslips'),
     },
   ];
 
@@ -292,6 +313,10 @@ export class SalaryManagerComponent implements OnInit {
         return 'salary.runPayroll';
       case 'finalize':
         return 'salary.finalizePeriod';
+      case 'review':
+        return 'salary.reviewPeriod';
+      case 'sendPayslips':
+        return 'salary.sendPayslips';
       default:
         return 'salary.previewRun';
     }
@@ -486,18 +511,23 @@ export class SalaryManagerComponent implements OnInit {
       return;
     }
 
-    const confirmed = await this.actionConfirm.confirm({
-      title: this.i18n.instant('salary.finalizeConfirmTitle'),
-      content: this.i18n.instant('salary.finalizeConfirmContent', {
-        month: body.month,
-        year: body.year,
-      }),
-      okText: this.i18n.instant('salary.finalizePeriod'),
-      okType: 'primary',
-      icon: 'confirm',
-    });
-    if (!confirmed) return;
-    this.finalizePeriod(body);
+    if (this.periodAction === 'sendPayslips') {
+      this.sendPayslips(body);
+      return;
+    }
+
+    this.periodModalVisible = false;
+    this.reviewCanFinalize = this.periodAction === 'finalize';
+    this.reviewPeriod = { year: body.year, month: body.month, companyId: body.companyId };
+  }
+
+  closeReview(): void {
+    this.reviewPeriod = null;
+  }
+
+  onFinalized(): void {
+    this.reviewPeriod = null;
+    this.loadData();
   }
 
   closePreview(): void {
@@ -629,20 +659,32 @@ export class SalaryManagerComponent implements OnInit {
     });
   }
 
-  private finalizePeriod(body: PayrollRunRequest): void {
+  private sendPayslips(body: PayrollRunRequest): void {
     this.periodSubmitting = true;
     this.apiService
-      .post<number>(this.apiService.SALARY.FINALIZE_PERIOD, {
+      .post<SendPayslipsResult>(this.apiService.SALARY.SEND_PAYSLIPS, {
         year: body.year,
         month: body.month,
         companyId: body.companyId || null,
-        generatePayslipHtml: true,
       })
       .subscribe({
-        next: (count) => {
-          this.message.success(this.i18n.instant('salary.finalizeSuccess', { count }));
+        next: (res) => {
+          this.message.success(
+            this.i18n.instant('salary.sendPayslipsSuccess', {
+              queued: res.queued,
+              alreadySent: res.alreadySent,
+            }),
+          );
+          if (res.missingEmail.length) {
+            this.message.warning(
+              this.i18n.instant('salary.sendPayslipsMissingEmail', {
+                count: res.missingEmail.length,
+                names: res.missingEmail.slice(0, 10).join(', '),
+              }),
+              { nzDuration: 10_000 },
+            );
+          }
           this.closePeriodModal();
-          this.loadData();
         },
         error: (err: any) => {
           this.message.error(this.i18n.genericError(err.error));

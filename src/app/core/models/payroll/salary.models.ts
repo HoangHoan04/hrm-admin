@@ -38,6 +38,7 @@ export interface Salary extends BaseDto {
   insuranceSalary?: number | null;
   currency: string;
   payslipFileUrl?: string | null;
+  payslipEmailedAt?: string | null;
   approvedDate?: string | null;
   approvedBy?: string | null;
   paidDate?: string | null;
