@@ -811,6 +811,24 @@ export class EndpointService {
     COMPLETE_TASK: `${this.baseUrl}/employee-process/complete-task`,
   };
 
+  SALARY_FORMULA = {
+    LIST: `${this.baseUrl}/salary-formula/list`,
+    VARIABLES: `${this.baseUrl}/salary-formula/variables`,
+    SAVE: `${this.baseUrl}/salary-formula/save`,
+    TRY: `${this.baseUrl}/salary-formula/try`,
+    DELETE: `${this.baseUrl}/salary-formula/delete`,
+  };
+
+  PIECEWORK = {
+    RATES: `${this.baseUrl}/piecework/rates`,
+    SAVE_RATE: `${this.baseUrl}/piecework/save-rate`,
+    PAGINATION: `${this.baseUrl}/piecework/pagination`,
+    ADD: `${this.baseUrl}/piecework/add`,
+    DELETE: `${this.baseUrl}/piecework/delete`,
+    COMMISSIONS: `${this.baseUrl}/piecework/commissions`,
+    IMPORT_COMMISSIONS: `${this.baseUrl}/piecework/import-commissions`,
+  };
+
   NOTIFICATION = {
     PAGINATION: `${this.baseUrl}/notifications/pagination`,
     UNREAD_COUNT: `${this.baseUrl}/notifications/unread-count`,

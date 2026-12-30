@@ -24,6 +24,12 @@ export class ApiService {
   get EMPLOYEE_PROCESS() {
     return this.endpoints.EMPLOYEE_PROCESS;
   }
+  get SALARY_FORMULA() {
+    return this.endpoints.SALARY_FORMULA;
+  }
+  get PIECEWORK() {
+    return this.endpoints.PIECEWORK;
+  }
   get ADMINISTRATIVE() {
     return this.endpoints.ADMINISTRATIVE;
   }

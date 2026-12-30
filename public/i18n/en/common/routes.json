@@ -242,6 +242,8 @@
     "detailPublicHoliday": "Holiday details",
     "detailShift": "Shift details",
     "detailTimekeepingStandard": "Timekeeping standard details",
-    "workScheduleDetail": "Work schedule details"
+    "workScheduleDetail": "Work schedule details",
+    "payrollPiecework": "Piecework and commission",
+    "payrollFormula": "Salary formulas"
   }
 }

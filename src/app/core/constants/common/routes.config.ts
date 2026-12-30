@@ -848,6 +848,22 @@ export const ROUTES_CONFIG = {
         path: '/payroll/adjustment',
         permission: PERMISSION_CODES.PAYROLL_ADJUSTMENT_VIEW,
       },
+      PAYROLL_PIECEWORK: {
+        key: 'PAYROLL_PIECEWORK',
+        label: 'routes.payrollPiecework',
+        translationKey: 'routes.payrollPiecework',
+        icon: 'calculator',
+        path: '/payroll/piecework',
+        permission: PERMISSION_CODES.PAYROLL_PIECEWORK_VIEW,
+      },
+      PAYROLL_FORMULA: {
+        key: 'PAYROLL_FORMULA',
+        label: 'routes.payrollFormula',
+        translationKey: 'routes.payrollFormula',
+        icon: 'function',
+        path: '/payroll/formula',
+        permission: PERMISSION_CODES.PAYROLL_CONFIG_VIEW,
+      },
       PAYROLL_CONFIG: {
         key: 'PAYROLL_CONFIG',
         label: 'routes.payrollConfig',

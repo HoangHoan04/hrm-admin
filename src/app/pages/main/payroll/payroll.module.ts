@@ -12,6 +12,8 @@ import { SalaryDetailComponent } from './salary-manager/salary-detail/salary-det
 import { PayrollReviewComponent } from './salary-manager/payroll-review/payroll-review.component';
 import { SalaryInquiryManagerComponent } from './salary-inquiry-manager/salary-inquiry-manager.component';
 import { SalaryManagerComponent } from './salary-manager/salary-manager.component';
+import { PieceworkManagerComponent } from './piecework-manager/piecework-manager.component';
+import { FormulaManagerComponent } from './formula-manager/formula-manager.component';
 
 const getRelativePath = (p: string) => {
   const clean = p.startsWith('/') ? p.substring(1) : p;
@@ -82,10 +84,20 @@ const routes: Routes = [
       ) + '/:id',
     component: AddOrUpdateSalaryConfigComponent,
   },
+  {
+    path: getRelativePath(ROUTES_CONFIG.PAYROLL.children.PAYROLL_PIECEWORK.path),
+    component: PieceworkManagerComponent,
+  },
+  {
+    path: getRelativePath(ROUTES_CONFIG.PAYROLL.children.PAYROLL_FORMULA.path),
+    component: FormulaManagerComponent,
+  },
 ];
 
 @NgModule({
   declarations: [
+    FormulaManagerComponent,
+    PieceworkManagerComponent,
     SalaryManagerComponent,
     AddOrUpdateSalaryComponent,
     SalaryDetailComponent,

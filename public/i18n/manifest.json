@@ -49,5 +49,7 @@
   "system/settings.json",
   "training/training.json",
   "workflow/workflow.json",
-  "human-resource/process.json"
+  "human-resource/process.json",
+  "payroll/formula.json",
+  "payroll/piecework.json"
 ]

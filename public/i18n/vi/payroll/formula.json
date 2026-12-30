@@ -1,0 +1,27 @@
+{
+  "formula": {
+    "code": "Mã",
+    "codeHint": "Trùng mã khoản có sẵn thì thay khoản đó.",
+    "name": "Tên khoản lương",
+    "itemType": "Loại",
+    "expression": "Công thức",
+    "expressionHint": "Ví dụ: IF(NGAY_DI_MUON = 0, 500000, 0). Số thập phân dùng dấu chấm, làm tròn nghìn: ROUND(x, -3).",
+    "config": "Cấu hình lương",
+    "allConfigs": "Mọi cấu hình",
+    "order": "Thứ tự tính",
+    "orderHint": "Công thức sau dùng được kết quả của công thức trước qua mã.",
+    "taxable": "Tính thuế TNCN",
+    "active": "Đang dùng",
+    "try": "Chạy thử",
+    "employee": "Nhân viên",
+    "net": "Thực lĩnh",
+    "hint": "Khoản lương công ty tự khai, tính khi chạy lương. Hãy chạy thử trên một người thật trước khi bật.",
+    "add": "Thêm công thức",
+    "deleteConfirm": "Xóa công thức này? Phiếu lương đã tạo không đổi.",
+    "title": "Công thức lương",
+    "type": {
+      "INCOME": "Thu nhập",
+      "DEDUCTION": "Khấu trừ"
+    }
+  }
+}

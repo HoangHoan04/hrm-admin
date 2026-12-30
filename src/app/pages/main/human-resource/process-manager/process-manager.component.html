@@ -216,7 +216,7 @@
   (nzOnCancel)="startVisible = false"
   (nzOnOk)="submitStart()"
 >
-  <ng-container *nzModalContent>
+  <div nz-form nzLayout="vertical" *nzModalContent>
     <nz-form-item>
       <nz-form-label nzRequired>{{ 'process.employee' | translate }}</nz-form-label>
       <nz-form-control>
@@ -243,7 +243,7 @@
         <nz-date-picker nzFormat="dd/MM/yyyy" [(ngModel)]="start.date"></nz-date-picker>
       </nz-form-control>
     </nz-form-item>
-  </ng-container>
+  </div>
 </nz-modal>
 
 <nz-modal
@@ -256,7 +256,7 @@
 >
   <ng-container *nzModalContent>
     @if (editing) {
-      <div nz-row [nzGutter]="16">
+      <div nz-row nz-form nzLayout="vertical" [nzGutter]="16">
         <div nz-col nzXs="24" nzMd="10">
           <nz-form-item>
             <nz-form-label nzRequired>{{ 'process.templateName' | translate }}</nz-form-label>

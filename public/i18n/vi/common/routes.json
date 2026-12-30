@@ -242,6 +242,8 @@
     "detailPublicHoliday": "Chi tiết ngày lễ",
     "detailShift": "Chi tiết ca",
     "detailTimekeepingStandard": "Chi tiết công chuẩn",
-    "workScheduleDetail": "Chi tiết lịch làm việc"
+    "workScheduleDetail": "Chi tiết lịch làm việc",
+    "payrollPiecework": "Lương sản phẩm, hoa hồng",
+    "payrollFormula": "Công thức lương"
   }
 }
