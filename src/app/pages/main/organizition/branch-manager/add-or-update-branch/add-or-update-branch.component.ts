@@ -281,9 +281,7 @@ export class AddOrUpdateBranchComponent implements OnInit {
     const v = val.trim().toLowerCase();
     return this.provinces.find(
       (p) =>
-        p.fullName.toLowerCase() === v ||
-        p.name.toLowerCase() === v ||
-        p.code.toLowerCase() === v,
+        p.fullName.toLowerCase() === v || p.name.toLowerCase() === v || p.code.toLowerCase() === v,
     );
   }
 
@@ -292,9 +290,7 @@ export class AddOrUpdateBranchComponent implements OnInit {
     const v = val.trim().toLowerCase();
     return this.wards.find(
       (w) =>
-        w.fullName.toLowerCase() === v ||
-        w.name.toLowerCase() === v ||
-        w.code.toLowerCase() === v,
+        w.fullName.toLowerCase() === v || w.name.toLowerCase() === v || w.code.toLowerCase() === v,
     );
   }
 
