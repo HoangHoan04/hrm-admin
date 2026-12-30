@@ -30,6 +30,18 @@ export class ApiService {
   get PIECEWORK() {
     return this.endpoints.PIECEWORK;
   }
+  get SHIFT_PLAN() {
+    return this.endpoints.SHIFT_PLAN;
+  }
+  get SHIFT_SWAP() {
+    return this.endpoints.SHIFT_SWAP;
+  }
+  get PUNCH_ALERT() {
+    return this.endpoints.PUNCH_ALERT;
+  }
+  get EXPENSE() {
+    return this.endpoints.EXPENSE;
+  }
   get ADMINISTRATIVE() {
     return this.endpoints.ADMINISTRATIVE;
   }

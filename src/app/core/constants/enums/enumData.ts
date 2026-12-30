@@ -1387,6 +1387,12 @@ export const enumData = {
       labelKey: 'enums.workflowEntityType.complaint',
       value: 'COMPLAINT',
     },
+    SHIFT_SWAP: {
+      code: 'SHIFT_SWAP',
+      labelKey: 'enums.workflowEntityType.shiftSwap',
+      value: 'SHIFT_SWAP',
+    },
+    EXPENSE: { code: 'EXPENSE', labelKey: 'enums.workflowEntityType.expense', value: 'EXPENSE' },
   },
 
   WORKFLOW_APPROVER_RESOLVER: {

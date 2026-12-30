@@ -378,7 +378,9 @@
       "transfer": "Điều chuyển",
       "discipline": "Kỷ luật",
       "recruitmentRequest": "Yêu cầu tuyển dụng",
-      "complaint": "Khiếu nại chấm công"
+      "complaint": "Khiếu nại chấm công",
+      "shiftSwap": "Đổi ca",
+      "expense": "Đề nghị thanh toán"
     },
     "workflowApproverResolver": {
       "manager": "Quản lý",

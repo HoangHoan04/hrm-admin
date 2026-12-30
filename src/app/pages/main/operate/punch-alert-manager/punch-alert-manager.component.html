@@ -1,0 +1,158 @@
+<nz-card>
+  <p>{{ 'punchAlert.hint' | translate }}</p>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px">
+    <div style="width: 220px">
+      <nz-select
+        style="width: 100%"
+        nzShowSearch
+        [(ngModel)]="status"
+        nzAllowClear
+        [nzPlaceHolder]="'punchAlert.allStatus' | translate"
+        (ngModelChange)="search()"
+      >
+        @for (x of statuses; track x) {
+          <nz-option [nzValue]="x" [nzLabel]="'punchAlert.status.' + x | translate"></nz-option>
+        }
+      </nz-select>
+    </div>
+    <div style="width: 260px">
+      <nz-select
+        style="width: 100%"
+        nzShowSearch
+        [(ngModel)]="kind"
+        nzAllowClear
+        [nzPlaceHolder]="'punchAlert.allKinds' | translate"
+        (ngModelChange)="search()"
+      >
+        @for (x of kinds; track x) {
+          <nz-option [nzValue]="x" [nzLabel]="'punchAlert.kind.' + x | translate"></nz-option>
+        }
+      </nz-select>
+    </div>
+  </div>
+  <nz-table
+    #table
+    nzSize="middle"
+    [nzData]="rows"
+    [nzLoading]="loading"
+    [nzFrontPagination]="false"
+    [nzTotal]="total"
+    [nzPageSize]="pageSize"
+    [(nzPageIndex)]="pageIndex"
+    (nzPageIndexChange)="reload()"
+    [nzScroll]="{ x: '960px' }"
+  >
+    <thead>
+      <tr>
+        <th>{{ 'punchAlert.date' | translate }}</th>
+        <th>{{ 'punchAlert.employee' | translate }}</th>
+        <th>{{ 'punchAlert.kindLabel' | translate }}</th>
+        <th>{{ 'punchAlert.detail' | translate }}</th>
+        <th>{{ 'punchAlert.statusLabel' | translate }}</th>
+        <th nzRight nzWidth="170px"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of table.data; track row.id) {
+        <tr>
+          <td>{{ row.workDate | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ row.employeeCode }} - {{ row.employeeName }}</td>
+          <td>{{ 'punchAlert.kind.' + row.kind | translate }}</td>
+          <td>{{ row.detail }}</td>
+          <td>
+            <nz-tag [nzColor]="colors[row.status]">{{
+              'punchAlert.status.' + row.status | translate
+            }}</nz-tag>
+            @if (row.reviewNote) {
+              <div>{{ row.reviewNote }}</div>
+            }
+          </td>
+          <td nzRight style="white-space: nowrap">
+            <button nz-button nzType="link" (click)="open(row)">
+              {{ 'punchAlert.view' | translate }}
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</nz-card>
+
+<nz-drawer
+  [nzVisible]="!!current"
+  [nzWidth]="680"
+  [nzTitle]="'punchAlert.logsTitle' | translate"
+  (nzOnClose)="current = null"
+>
+  <ng-container *nzDrawerContent>
+    @if (current) {
+      <p>
+        <strong>{{ current.employeeCode }} - {{ current.employeeName }}</strong
+        >, {{ current.workDate | date: 'dd/MM/yyyy' }}
+      </p>
+      <p>{{ current.detail }}</p>
+      <nz-table
+        #logTable
+        nzSize="middle"
+        [nzData]="logs"
+        [nzLoading]="loading"
+        [nzPageSize]="20"
+        [nzScroll]="{ x: '520px' }"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'punchAlert.at' | translate }}</th>
+            <th>{{ 'punchAlert.direction' | translate }}</th>
+            <th>{{ 'punchAlert.device' | translate }}</th>
+            <th>{{ 'punchAlert.place' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of logTable.data; track row.id) {
+            <tr>
+              <td>{{ row.at | date: 'HH:mm:ss' }}</td>
+              <td>{{ (row.isCheckIn ? 'punchAlert.in' : 'punchAlert.out') | translate }}</td>
+              <td>{{ row.deviceName }}</td>
+              <td>
+                @if (row.latitude !== null) {
+                  <a [href]="mapUrl(row)" target="_blank" rel="noopener"
+                    >{{ row.latitude }}, {{ row.longitude }}</a
+                  >
+                }
+                @if (row.isMocked) {
+                  <nz-tag nzColor="red">{{ 'punchAlert.kind.MOCKED_LOCATION' | translate }}</nz-tag>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+      @if (canReview) {
+        <div nz-form nzLayout="vertical" style="margin-top: 16px">
+          <nz-form-item>
+            <nz-form-label>{{ 'punchAlert.note' | translate }}</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input rows="2" [(ngModel)]="note" maxlength="500"></textarea>
+            </nz-form-control>
+          </nz-form-item>
+          <div
+            style="
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+              align-items: center;
+              margin-bottom: 16px;
+            "
+          >
+            <button nz-button nzType="primary" nzDanger (click)="review(true)" [nzLoading]="saving">
+              {{ 'punchAlert.confirm' | translate }}
+            </button>
+            <button nz-button nzType="default" (click)="review(false)" [nzLoading]="saving">
+              {{ 'punchAlert.dismiss' | translate }}
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </ng-container>
+</nz-drawer>

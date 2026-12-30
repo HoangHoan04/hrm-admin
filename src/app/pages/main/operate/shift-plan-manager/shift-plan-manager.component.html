@@ -1,0 +1,321 @@
+<nz-card>
+  <nz-tabs>
+    <nz-tab [nzTitle]="'shiftPlan.run' | translate">
+      <div nz-form nzLayout="vertical">
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzXs="24" nzMd="8">
+            <nz-form-item>
+              <nz-form-label nzRequired>{{ 'shiftPlan.range' | translate }}</nz-form-label>
+              <nz-form-control>
+                <nz-range-picker
+                  style="width: 100%"
+                  nzFormat="dd/MM/yyyy"
+                  [(ngModel)]="range"
+                ></nz-range-picker>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="8">
+            <nz-form-item>
+              <nz-form-label>{{ 'shiftPlan.branch' | translate }}</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  style="width: 100%"
+                  nzShowSearch
+                  [(ngModel)]="branchId"
+                  nzAllowClear
+                  [nzPlaceHolder]="'shiftPlan.all' | translate"
+                >
+                  @for (x of branches; track x.id) {
+                    <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+                  }
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="8">
+            <nz-form-item>
+              <nz-form-label>{{ 'shiftPlan.department' | translate }}</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  style="width: 100%"
+                  nzShowSearch
+                  [(ngModel)]="departmentId"
+                  nzAllowClear
+                  [nzPlaceHolder]="'shiftPlan.all' | translate"
+                >
+                  @for (x of departments; track x.id) {
+                    <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+                  }
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div
+          style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px"
+        >
+          <label nz-checkbox [(ngModel)]="onlyRegistered">{{
+            'shiftPlan.onlyRegistered' | translate
+          }}</label>
+          @if (canPlan) {
+            <button
+              nz-button
+              nzType="default"
+              (click)="plan(false)"
+              [disabled]="!range.length || loading"
+            >
+              {{ 'shiftPlan.preview' | translate }}
+            </button>
+          }
+          @if (canPlan) {
+            <button
+              nz-button
+              nzType="primary"
+              nz-popconfirm
+              [nzPopconfirmTitle]="'shiftPlan.saveConfirm' | translate"
+              (nzOnConfirm)="plan(true)"
+              [disabled]="!result || result.saved || !result.rows.length || loading"
+            >
+              {{ 'shiftPlan.save' | translate }}
+            </button>
+          }
+        </div>
+        <p>{{ 'shiftPlan.ruleHint' | translate }}</p>
+        @if (result; as r) {
+          <nz-alert
+            style="display: block; margin-bottom: 16px"
+            nzShowIcon
+            [nzType]="r.gaps.length ? 'warning' : 'success'"
+            [nzMessage]="summary"
+            [nzDescription]="r.gaps.length ? gaps : null"
+          ></nz-alert>
+          <ng-template #summary>{{
+            (r.saved ? 'shiftPlan.savedSummary' : 'shiftPlan.previewSummary')
+              | translate: { count: r.rows.length, gaps: r.gaps.length }
+          }}</ng-template>
+          <ng-template #gaps>
+            @for (g of r.gaps; track $index) {
+              <div>
+                {{ g.workDate | date: 'dd/MM/yyyy' }}, {{ g.shiftName
+                }}{{ g.place ? ', ' + g.place : '' }}: {{ g.filled }}/{{ g.required }}
+              </div>
+            }
+          </ng-template>
+          <nz-table
+            #planTable
+            nzSize="middle"
+            [nzData]="r.rows"
+            [nzLoading]="loading"
+            [nzPageSize]="20"
+            [nzScroll]="{ x: '640px' }"
+          >
+            <thead>
+              <tr>
+                <th>{{ 'shiftPlan.date' | translate }}</th>
+                <th>{{ 'shiftPlan.shift' | translate }}</th>
+                <th>{{ 'shiftPlan.employee' | translate }}</th>
+                <th>{{ 'shiftPlan.registered' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of planTable.data; track row) {
+                <tr>
+                  <td>{{ row.workDate | date: 'dd/MM/yyyy' }}</td>
+                  <td>{{ row.shiftName }}</td>
+                  <td>{{ row.employeeCode }} - {{ row.employeeName }}</td>
+                  <td>{{ (row.registered ? 'common.yes' : 'common.no') | translate }}</td>
+                </tr>
+              }
+            </tbody>
+          </nz-table>
+        }
+      </div>
+    </nz-tab>
+    <nz-tab [nzTitle]="'shiftPlan.demandTab' | translate">
+      <div
+        style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px"
+      >
+        <p style="margin: 0; flex: 1 1 320px">{{ 'shiftPlan.demandHint' | translate }}</p>
+        @if (canPlan) {
+          <button nz-button nzType="primary" (click)="addDemand()">
+            {{ 'shiftPlan.addDemand' | translate }}
+          </button>
+        }
+      </div>
+      <nz-table
+        #demandTable
+        nzSize="middle"
+        [nzData]="demands"
+        [nzLoading]="loading"
+        [nzPageSize]="20"
+        [nzScroll]="{ x: '900px' }"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'shiftPlan.shift' | translate }}</th>
+            <th>{{ 'shiftPlan.branch' | translate }}</th>
+            <th>{{ 'shiftPlan.department' | translate }}</th>
+            <th nzAlign="right">{{ 'shiftPlan.d0' | translate }}</th>
+            <th nzAlign="right">{{ 'shiftPlan.d1' | translate }}</th>
+            <th nzAlign="right">{{ 'shiftPlan.d2' | translate }}</th>
+            <th nzAlign="right">{{ 'shiftPlan.d3' | translate }}</th>
+            <th nzAlign="right">{{ 'shiftPlan.d4' | translate }}</th>
+            <th nzAlign="right">{{ 'shiftPlan.d5' | translate }}</th>
+            <th nzAlign="right">{{ 'shiftPlan.d6' | translate }}</th>
+            <th nzRight nzWidth="170px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of demandTable.data; track row) {
+            <tr>
+              <td>{{ row.shiftName }}</td>
+              <td>{{ row.branchName || ('shiftPlan.all' | translate) }}</td>
+              <td>{{ row.departmentName || ('shiftPlan.all' | translate) }}</td>
+              <td nzAlign="right">{{ row.counts[0] }}</td>
+              <td nzAlign="right">{{ row.counts[1] }}</td>
+              <td nzAlign="right">{{ row.counts[2] }}</td>
+              <td nzAlign="right">{{ row.counts[3] }}</td>
+              <td nzAlign="right">{{ row.counts[4] }}</td>
+              <td nzAlign="right">{{ row.counts[5] }}</td>
+              <td nzAlign="right">{{ row.counts[6] }}</td>
+              <td nzRight style="white-space: nowrap">
+                @if (canPlan) {
+                  <button nz-button nzType="link" (click)="editDemand(row)">
+                    {{ 'common.actions.update' | translate }}
+                  </button>
+                }
+                @if (canPlan) {
+                  <button
+                    nz-button
+                    nzType="link"
+                    nzDanger
+                    nz-popconfirm
+                    [nzPopconfirmTitle]="'shiftPlan.deleteConfirm' | translate"
+                    (nzOnConfirm)="removeDemand(row)"
+                  >
+                    {{ 'common.actions.delete' | translate }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-tab>
+    <nz-tab [nzTitle]="'shiftPlan.registrationTab' | translate">
+      <p>{{ 'shiftPlan.registrationHint' | translate }}</p>
+      <nz-table
+        #registrationTable
+        nzSize="middle"
+        [nzData]="registrations"
+        [nzLoading]="loading"
+        [nzPageSize]="20"
+        [nzScroll]="{ x: '720px' }"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'shiftPlan.date' | translate }}</th>
+            <th>{{ 'shiftPlan.shift' | translate }}</th>
+            <th>{{ 'shiftPlan.employee' | translate }}</th>
+            <th>{{ 'shiftPlan.note' | translate }}</th>
+            <th>{{ 'shiftPlan.statusLabel' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of registrationTable.data; track row.id) {
+            <tr>
+              <td>{{ row.workDate | date: 'dd/MM/yyyy' }}</td>
+              <td>
+                {{ row.shiftName }} ({{ row.startTime.slice(0, 5) }} -
+                {{ row.endTime.slice(0, 5) }})
+              </td>
+              <td>{{ row.employeeCode }} - {{ row.employeeName }}</td>
+              <td>{{ row.note }}</td>
+              <td>{{ 'shiftPlan.status.' + row.status | translate }}</td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-tab>
+  </nz-tabs>
+</nz-card>
+
+<nz-modal
+  [nzVisible]="!!editing"
+  nzWidth="640px"
+  [nzTitle]="'shiftPlan.demandTitle' | translate"
+  [nzOkText]="'common.actions.save' | translate"
+  [nzOkLoading]="saving"
+  [nzOkDisabled]="!editing?.shiftMasterId"
+  (nzOnCancel)="editing = null"
+  (nzOnOk)="saveDemand()"
+>
+  <ng-container *nzModalContent>
+    @if (editing) {
+      <div nz-form nzLayout="vertical">
+        <nz-form-item>
+          <nz-form-label nzRequired>{{ 'shiftPlan.shift' | translate }}</nz-form-label>
+          <nz-form-control>
+            <nz-select style="width: 100%" nzShowSearch [(ngModel)]="editing.shiftMasterId">
+              @for (x of shifts; track x.id) {
+                <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+              }
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzXs="24" nzMd="12">
+            <nz-form-item>
+              <nz-form-label>{{ 'shiftPlan.branch' | translate }}</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  style="width: 100%"
+                  nzShowSearch
+                  [(ngModel)]="editing.branchId"
+                  nzAllowClear
+                  [nzPlaceHolder]="'shiftPlan.all' | translate"
+                >
+                  @for (x of branches; track x.id) {
+                    <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+                  }
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="12">
+            <nz-form-item>
+              <nz-form-label>{{ 'shiftPlan.department' | translate }}</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  style="width: 100%"
+                  nzShowSearch
+                  [(ngModel)]="editing.departmentId"
+                  nzAllowClear
+                  [nzPlaceHolder]="'shiftPlan.all' | translate"
+                >
+                  @for (x of departments; track x.id) {
+                    <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+                  }
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px">
+          @for (c of editing.counts; track $index) {
+            <div>
+              <div style="text-align: center">{{ 'shiftPlan.d' + $index | translate }}</div>
+              <nz-input-number
+                style="width: 100%"
+                [nzMin]="0"
+                [nzMax]="1000"
+                [(ngModel)]="editing.counts[$index]"
+              ></nz-input-number>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </ng-container>
+</nz-modal>

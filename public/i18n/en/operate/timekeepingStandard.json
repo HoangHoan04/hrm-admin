@@ -22,6 +22,7 @@
     "codeRequired": "Code is required!",
     "nameRequired": "Name is required!",
     "codePlaceholder": "e.g. TKS-01",
-    "namePlaceholder": "e.g. Office standard"
+    "namePlaceholder": "e.g. Office standard",
+    "blockMockedLocation": "Reject punches from phones using a fake location"
   }
 }

@@ -1,0 +1,114 @@
+<nz-card>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px">
+    <div style="width: 220px">
+      <nz-select
+        style="width: 100%"
+        nzShowSearch
+        [(ngModel)]="status"
+        nzAllowClear
+        [nzPlaceHolder]="'shiftSwap.allStatus' | translate"
+        (ngModelChange)="search()"
+      >
+        @for (x of statuses; track x) {
+          <nz-option [nzValue]="x" [nzLabel]="'shiftSwap.status.' + x | translate"></nz-option>
+        }
+      </nz-select>
+    </div>
+  </div>
+  <nz-table
+    #table
+    nzSize="middle"
+    [nzData]="rows"
+    [nzLoading]="loading"
+    [nzFrontPagination]="false"
+    [nzTotal]="total"
+    [nzPageSize]="pageSize"
+    [(nzPageIndex)]="pageIndex"
+    (nzPageIndexChange)="reload()"
+    [nzScroll]="{ x: '960px' }"
+  >
+    <thead>
+      <tr>
+        <th>{{ 'shiftSwap.code' | translate }}</th>
+        <th>{{ 'shiftSwap.employee' | translate }}</th>
+        <th>{{ 'shiftSwap.peer' | translate }}</th>
+        <th>{{ 'shiftSwap.reason' | translate }}</th>
+        <th>{{ 'shiftSwap.statusLabel' | translate }}</th>
+        <th nzRight nzWidth="170px"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of table.data; track row.id) {
+        <tr>
+          <td>{{ row.code }}</td>
+          <td>
+            <div>{{ row.employeeCode }} - {{ row.employeeName }}</div>
+            <div>
+              {{ row.workDate | date: 'dd/MM/yyyy' }}{{ row.shiftText ? ', ' + row.shiftText : '' }}
+            </div>
+          </td>
+          <td>
+            <div>{{ row.peerCode }} - {{ row.peerName }}</div>
+            <div>
+              @if (row.peerWorkDate) {
+                {{ row.peerWorkDate | date: 'dd/MM/yyyy'
+                }}{{ row.peerShiftText ? ', ' + row.peerShiftText : '' }}
+              } @else {
+                {{ 'shiftSwap.cover' | translate }}
+              }
+            </div>
+          </td>
+          <td>{{ row.reason }}</td>
+          <td>
+            <nz-tag [nzColor]="colors[row.status]">{{
+              'shiftSwap.status.' + row.status | translate
+            }}</nz-tag>
+            @if (row.reviewNote) {
+              <div>{{ row.reviewNote }}</div>
+            }
+          </td>
+          <td nzRight style="white-space: nowrap">
+            @if (canApprove && row.status === 'SUBMITTED') {
+              <button
+                nz-button
+                nzType="link"
+                nz-popconfirm
+                [nzPopconfirmTitle]="'shiftSwap.approveConfirm' | translate"
+                (nzOnConfirm)="review(row, true)"
+              >
+                {{ 'shiftSwap.approve' | translate }}
+              </button>
+              <button nz-button nzType="link" nzDanger (click)="openReject(row)">
+                {{ 'shiftSwap.reject' | translate }}
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</nz-card>
+
+<nz-modal
+  [nzVisible]="!!rejecting"
+  nzWidth="520px"
+  [nzTitle]="'shiftSwap.rejectTitle' | translate"
+  [nzOkText]="'common.actions.save' | translate"
+  [nzOkLoading]="saving"
+  [nzOkDisabled]="!note.trim()"
+  (nzOnCancel)="rejecting = null"
+  (nzOnOk)="review(rejecting!, false)"
+>
+  <ng-container *nzModalContent>
+    @if (rejecting) {
+      <div nz-form nzLayout="vertical">
+        <nz-form-item>
+          <nz-form-label nzRequired>{{ 'shiftSwap.rejectReason' | translate }}</nz-form-label>
+          <nz-form-control>
+            <textarea nz-input rows="3" [(ngModel)]="note" maxlength="500"></textarea>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    }
+  </ng-container>
+</nz-modal>

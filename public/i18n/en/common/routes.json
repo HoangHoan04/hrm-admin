@@ -244,6 +244,10 @@
     "detailTimekeepingStandard": "Timekeeping standard details",
     "workScheduleDetail": "Work schedule details",
     "payrollPiecework": "Piecework and commission",
-    "payrollFormula": "Salary formulas"
+    "payrollFormula": "Salary formulas",
+    "shiftPlan": "Auto-scheduling",
+    "shiftSwap": "Shift swaps",
+    "punchAlert": "Suspicious punches",
+    "payrollExpense": "Expenses"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "shiftPlan": {
+    "d0": "Mon",
+    "d1": "Tue",
+    "d2": "Wed",
+    "d3": "Thu",
+    "d4": "Fri",
+    "d5": "Sat",
+    "d6": "Sun",
+    "demandHint": "Set how many people each shift needs on each weekday. Auto-scheduling uses this table.",
+    "addDemand": "Add demand",
+    "shift": "Shift",
+    "deleteConfirm": "Remove this demand? Existing schedules do not change.",
+    "range": "Date range",
+    "onlyRegistered": "Only people who registered",
+    "preview": "Preview",
+    "save": "Save to schedule",
+    "saveConfirm": "Save these shifts and notify employees?",
+    "ruleHint": "People with a fixed weekly shift are skipped. Everyone gets at least 12 hours between shifts and at most 6 days and 48 hours a week. Existing schedules are kept.",
+    "date": "Date",
+    "employee": "Employee",
+    "registered": "Registered",
+    "note": "Note",
+    "statusLabel": "Status",
+    "savedSummary": "Saved {{count}} shifts; {{gaps}} still short of people.",
+    "previewSummary": "{{count}} shifts can be filled; {{gaps}} still short of people. Not saved yet.",
+    "run": "Schedule",
+    "demandTab": "Staffing needs",
+    "registrationTab": "Registrations",
+    "registrationHint": "Shifts employees registered for in the next 30 days.",
+    "demandTitle": "Shift staffing need",
+    "branch": "Branch",
+    "all": "All",
+    "department": "Department",
+    "status": {
+      "PENDING": "Waiting",
+      "SCHEDULED": "Scheduled"
+    }
+  }
+}

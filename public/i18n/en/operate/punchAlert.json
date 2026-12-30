@@ -1,0 +1,34 @@
+{
+  "punchAlert": {
+    "kind": {
+      "MOCKED_LOCATION": "Fake location",
+      "SHARED_DEVICE": "One phone for many people",
+      "IMPOSSIBLE_TRAVEL": "Moved too fast",
+      "REPEATED_COORDINATES": "Identical coordinates"
+    },
+    "status": {
+      "NEW": "New",
+      "CONFIRMED": "Confirmed",
+      "DISMISSED": "Dismissed"
+    },
+    "hint": "These are signs to check, not conclusions. For example, borrowing a colleague's phone also raises an alert.",
+    "allStatus": "All statuses",
+    "allKinds": "All signs",
+    "date": "Work date",
+    "employee": "Employee",
+    "kindLabel": "Sign",
+    "detail": "Detail",
+    "statusLabel": "Status",
+    "view": "View punches",
+    "logsTitle": "Punches of the day",
+    "at": "At",
+    "direction": "Type",
+    "device": "Phone",
+    "place": "Location",
+    "note": "Note",
+    "confirm": "Confirm as fraud",
+    "dismiss": "Dismiss",
+    "in": "In",
+    "out": "Out"
+  }
+}

@@ -23,6 +23,9 @@ import { AttendanceComplaintManagerComponent } from './time-attendance/attendanc
 import { OvertimeRequestManagerComponent } from './time-attendance/overtime-request-manager/overtime-request-manager.component';
 import { AddOrUpdateTimekeepingStandardComponent } from './time-attendance/timekeeping-standard-manager/add-or-update-timekeeping-standard/add-or-update-timekeeping-standard.component';
 import { TimekeepingStandardManagerComponent } from './time-attendance/timekeeping-standard-manager/timekeeping-standard-manager.component';
+import { ShiftPlanManagerComponent } from './shift-plan-manager/shift-plan-manager.component';
+import { ShiftSwapManagerComponent } from './shift-swap-manager/shift-swap-manager.component';
+import { PunchAlertManagerComponent } from './punch-alert-manager/punch-alert-manager.component';
 
 const getRelativePath = (p: string) => {
   const clean = p.startsWith('/') ? p.substring(1) : p;
@@ -188,10 +191,25 @@ const routes: Routes = [
     ),
     component: LeaveBalanceReportComponent,
   },
+  {
+    path: getRelativePath(ROUTES_CONFIG.OPERATE_MANAGER.children.SHIFT_PLAN.path),
+    component: ShiftPlanManagerComponent,
+  },
+  {
+    path: getRelativePath(ROUTES_CONFIG.OPERATE_MANAGER.children.SHIFT_SWAP.path),
+    component: ShiftSwapManagerComponent,
+  },
+  {
+    path: getRelativePath(ROUTES_CONFIG.OPERATE_MANAGER.children.PUNCH_ALERT.path),
+    component: PunchAlertManagerComponent,
+  },
 ];
 
 @NgModule({
   declarations: [
+    PunchAlertManagerComponent,
+    ShiftSwapManagerComponent,
+    ShiftPlanManagerComponent,
     TimekeepingStandardManagerComponent,
     AddOrUpdateTimekeepingStandardComponent,
     TimekeepingManagerComponent,

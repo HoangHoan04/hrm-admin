@@ -1,0 +1,53 @@
+{
+  "expense": {
+    "status": {
+      "DRAFT": "Nháp",
+      "SUBMITTED": "Chờ duyệt",
+      "APPROVED": "Đã duyệt, chờ chi",
+      "PAID": "Đã chi",
+      "REJECTED": "Từ chối",
+      "CANCELLED": "Đã hủy"
+    },
+    "category": {
+      "TRANSPORT": "Đi lại",
+      "HOTEL": "Khách sạn",
+      "MEAL": "Ăn uống",
+      "PER_DIEM": "Phụ cấp công tác",
+      "CLIENT": "Tiếp khách",
+      "OTHER": "Khác"
+    },
+    "paidDirect": "Chi riêng",
+    "withSalary": "Cùng lương tháng",
+    "allStatus": "Mọi trạng thái",
+    "search": "Tìm theo mã, nội dung",
+    "code": "Mã",
+    "employee": "Nhân viên",
+    "titleLabel": "Nội dung",
+    "total": "Đề nghị",
+    "approved": "Duyệt",
+    "payment": "Cách trả",
+    "statusLabel": "Trạng thái",
+    "view": "Xem",
+    "limitHint": "Khoản vượt định mức vẫn gửi được, người duyệt sẽ thấy cảnh báo. Định mức theo chức vụ được ưu tiên hơn định mức chung.",
+    "addLimit": "Thêm định mức",
+    "categoryLabel": "Loại chi",
+    "position": "Chức vụ",
+    "maxPerDay": "Tối đa một ngày",
+    "deleteConfirm": "Bỏ định mức này?",
+    "allPositions": "Mọi chức vụ",
+    "spentOn": "Ngày chi",
+    "amount": "Số tiền",
+    "invoice": "Hóa đơn",
+    "openInvoice": "Mở ảnh",
+    "approveAmount": "Số tiền duyệt",
+    "note": "Ghi chú, bắt buộc khi từ chối",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "payHint": "Khoản này sẽ trả cùng kỳ lương. Nếu đã chi tiền mặt hoặc chuyển khoản riêng thì bấm nút dưới, bảng lương sẽ không trả nữa.",
+    "pay": "Đã chi riêng",
+    "payConfirm": "Đánh dấu đã chi riêng?",
+    "claims": "Đề nghị thanh toán",
+    "limitTab": "Định mức",
+    "limitTitle": "Định mức chi"
+  }
+}

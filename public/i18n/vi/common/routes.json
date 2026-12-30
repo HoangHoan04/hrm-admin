@@ -244,6 +244,10 @@
     "detailTimekeepingStandard": "Chi tiết công chuẩn",
     "workScheduleDetail": "Chi tiết lịch làm việc",
     "payrollPiecework": "Lương sản phẩm, hoa hồng",
-    "payrollFormula": "Công thức lương"
+    "payrollFormula": "Công thức lương",
+    "shiftPlan": "Xếp ca tự động",
+    "shiftSwap": "Đơn đổi ca",
+    "punchAlert": "Chấm công bất thường",
+    "payrollExpense": "Công tác phí, thanh toán"
   }
 }

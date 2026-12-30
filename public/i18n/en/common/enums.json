@@ -383,7 +383,9 @@
       "transfer": "Transfer",
       "discipline": "Discipline",
       "recruitmentRequest": "Recruitment request",
-      "complaint": "Attendance complaint"
+      "complaint": "Attendance complaint",
+      "shiftSwap": "Shift swap",
+      "expense": "Expense claim"
     },
     "workflowApproverResolver": {
       "manager": "Manager",

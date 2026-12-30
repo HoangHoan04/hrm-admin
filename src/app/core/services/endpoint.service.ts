@@ -829,6 +829,33 @@ export class EndpointService {
     IMPORT_COMMISSIONS: `${this.baseUrl}/piecework/import-commissions`,
   };
 
+  SHIFT_PLAN = {
+    DEMANDS: `${this.baseUrl}/shift-plan/demands`,
+    SAVE_DEMAND: `${this.baseUrl}/shift-plan/save-demand`,
+    RUN: `${this.baseUrl}/shift-plan/run`,
+    REGISTRATIONS: `${this.baseUrl}/shift-plan/registrations`,
+  };
+
+  SHIFT_SWAP = {
+    PAGINATION: `${this.baseUrl}/shift-swap/pagination`,
+    REVIEW: `${this.baseUrl}/shift-swap/review`,
+  };
+
+  PUNCH_ALERT = {
+    PAGINATION: `${this.baseUrl}/punch-alert/pagination`,
+    LOGS: `${this.baseUrl}/punch-alert/logs`,
+    REVIEW: `${this.baseUrl}/punch-alert/review`,
+  };
+
+  EXPENSE = {
+    PAGINATION: `${this.baseUrl}/expense/pagination`,
+    DETAIL: `${this.baseUrl}/expense/detail`,
+    REVIEW: `${this.baseUrl}/expense/review`,
+    PAY: `${this.baseUrl}/expense/pay`,
+    LIMITS: `${this.baseUrl}/expense/limits`,
+    SAVE_LIMIT: `${this.baseUrl}/expense/save-limit`,
+  };
+
   NOTIFICATION = {
     PAGINATION: `${this.baseUrl}/notifications/pagination`,
     UNREAD_COUNT: `${this.baseUrl}/notifications/unread-count`,

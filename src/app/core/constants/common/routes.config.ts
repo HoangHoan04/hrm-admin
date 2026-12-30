@@ -703,6 +703,30 @@ export const ROUTES_CONFIG = {
         },
       },
 
+      SHIFT_PLAN: {
+        key: 'SHIFT_PLAN',
+        label: 'routes.shiftPlan',
+        translationKey: 'routes.shiftPlan',
+        icon: 'calendar',
+        path: '/operate-manager/shift-plan',
+        permission: PERMISSION_CODES.OPERATE_WORK_SCHEDULE_VIEW,
+      },
+      SHIFT_SWAP: {
+        key: 'SHIFT_SWAP',
+        label: 'routes.shiftSwap',
+        translationKey: 'routes.shiftSwap',
+        icon: 'swap',
+        path: '/operate-manager/shift-swap',
+        permission: PERMISSION_CODES.OPERATE_SHIFT_SWAP_VIEW,
+      },
+      PUNCH_ALERT: {
+        key: 'PUNCH_ALERT',
+        label: 'routes.punchAlert',
+        translationKey: 'routes.punchAlert',
+        icon: 'alert',
+        path: '/operate-manager/punch-alert',
+        permission: PERMISSION_CODES.OPERATE_PUNCH_ALERT_VIEW,
+      },
       SHIFT_MANAGER: {
         key: 'SHIFT_MANAGER',
         label: 'routes.shiftList',
@@ -863,6 +887,14 @@ export const ROUTES_CONFIG = {
         icon: 'function',
         path: '/payroll/formula',
         permission: PERMISSION_CODES.PAYROLL_CONFIG_VIEW,
+      },
+      EXPENSE: {
+        key: 'EXPENSE',
+        label: 'routes.payrollExpense',
+        translationKey: 'routes.payrollExpense',
+        icon: 'wallet',
+        path: '/payroll/expense',
+        permission: PERMISSION_CODES.PAYROLL_EXPENSE_VIEW,
       },
       PAYROLL_CONFIG: {
         key: 'PAYROLL_CONFIG',
