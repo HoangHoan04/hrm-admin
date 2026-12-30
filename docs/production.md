@@ -112,20 +112,20 @@ Máy chủ dùng biến môi trường (§4.1). User Secrets không được n�
 
 - PostgreSQL **14+**
 - Encoding **UTF8** (API reject DB non-UTF8 lúc bootstrap)
-- User riêng, quyền CRUD trên DB `HrmApiDb` (hoặc tên bạn chọn)
+- User riêng, quyền CRUD trên DB `hrm` (hoặc tên bạn chọn)
 
 ### 3.2 Tạo DB (ví dụ)
 
 ```sql
 CREATE USER hrm_app WITH PASSWORD 'REPLACE_STRONG_PASSWORD';
-CREATE DATABASE "HrmApiDb" WITH OWNER hrm_app ENCODING 'UTF8' TEMPLATE template0;
-GRANT ALL PRIVILEGES ON DATABASE "HrmApiDb" TO hrm_app;
+CREATE DATABASE hrm WITH OWNER hrm_app ENCODING 'UTF8' TEMPLATE template0;
+GRANT ALL PRIVILEGES ON DATABASE hrm TO hrm_app;
 ```
 
 Connection string mẫu:
 
 ```text
-Host=db.internal;Port=5432;Database=HrmApiDb;Username=hrm_app;Password=...;Encoding=UTF8;Client Encoding=UTF8;SSL Mode=Require
+Host=db.internal;Port=5432;Database=hrm;Username=hrm_app;Password=...;Encoding=UTF8;Client Encoding=UTF8;SSL Mode=Require
 ```
 
 ### 3.3 Migration
@@ -145,10 +145,10 @@ Sau migrate: đăng nhập Admin seed → **đổi mật khẩu ngay**.
 
 ```bash
 # Backup hàng ngày (cron)
-pg_dump -Fc -h HOST -U hrm_app HrmApiDb -f /backup/hrm_$(date +%F).dump
+pg_dump -Fc -h HOST -U hrm_app hrm -f /backup/hrm_$(date +%F).dump
 
 # Restore thử
-pg_restore -h HOST -U hrm_app -d HrmApiDb --clean /backup/hrm_YYYY-MM-DD.dump
+pg_restore -h HOST -U hrm_app -d hrm --clean /backup/hrm_YYYY-MM-DD.dump
 ```
 
 Gợi ý RPO ≤ 24h · giữ bản 30 ngày · backup offsite.
@@ -387,7 +387,7 @@ services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_DB: HrmApiDb
+      POSTGRES_DB: hrm
       POSTGRES_USER: hrm_app
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
@@ -396,7 +396,7 @@ services:
     build: ./HrmApi
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=HrmApiDb;Username=hrm_app;Password=${DB_PASSWORD};Encoding=UTF8;Client Encoding=UTF8
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=hrm;Username=hrm_app;Password=${DB_PASSWORD};Encoding=UTF8;Client Encoding=UTF8
       JwtSettings__Secret: ${JWT_SECRET}
       AuthSettings__DefaultEmployeePassword: ${EMPLOYEE_DEFAULT_PASSWORD}
       Seed__Admin__Password: ${ADMIN_FIRST_PASSWORD}
