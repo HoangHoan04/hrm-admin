@@ -1,0 +1,76 @@
+<nz-card nzSize="small" style="margin-bottom: 16px" [nzTitle]="'contract.esign.title' | translate">
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+    @if (contract.eSignStatus) {
+      <nz-tag
+        [nzColor]="contract.eSignStatus === 'SIGNED' ? 'success' : waiting ? 'processing' : 'error'"
+      >
+        {{ 'contract.esign.status.' + contract.eSignStatus | translate }}
+      </nz-tag>
+    }
+    @if (contract.nationalId) {
+      <span
+        >{{ 'contract.esign.nationalId' | translate }}:
+        <strong>{{ contract.nationalId }}</strong></span
+      >
+    }
+    <button nz-button nzSize="small" [disabled]="saving" (click)="pdf()">
+      <span nz-icon nzType="file-pdf"></span>{{ 'contract.esign.pdf' | translate }}
+    </button>
+    @if (canSign && unsigned && !waiting) {
+      <button nz-button nzSize="small" nzType="primary" [nzLoading]="saving" (click)="send()">
+        <span nz-icon nzType="send"></span>{{ 'contract.esign.send' | translate }}
+      </button>
+    }
+    @if (canSign && waiting) {
+      <button nz-button nzSize="small" [nzLoading]="saving" (click)="refresh()">
+        <span nz-icon nzType="sync"></span>{{ 'contract.esign.refresh' | translate }}
+      </button>
+    }
+    @if (waiting && contract.eSignUrl) {
+      <a nz-button nzSize="small" [href]="contract.eSignUrl" target="_blank" rel="noopener">{{
+        'contract.esign.open' | translate
+      }}</a>
+    }
+    @if (canSign) {
+      <button nz-button nzSize="small" (click)="openRecord()">
+        {{ 'contract.esign.record' | translate }}
+      </button>
+    }
+  </div>
+  @if (contract.eSignMessage) {
+    <p style="margin: 8px 0 0">{{ contract.eSignMessage }}</p>
+  }
+</nz-card>
+
+<nz-modal
+  [(nzVisible)]="recordVisible"
+  [nzTitle]="'contract.esign.record' | translate"
+  [nzOkLoading]="saving"
+  [nzOkDisabled]="!nationalId.trim()"
+  (nzOnCancel)="recordVisible = false"
+  (nzOnOk)="record()"
+>
+  <ng-container *nzModalContent>
+    <p>{{ 'contract.esign.recordHint' | translate }}</p>
+    <nz-form-item>
+      <nz-form-label nzRequired>{{ 'contract.esign.nationalId' | translate }}</nz-form-label>
+      <nz-form-control>
+        <input nz-input maxlength="13" placeholder="A260123456789" [(ngModel)]="nationalId" />
+      </nz-form-control>
+    </nz-form-item>
+    @if (unsigned) {
+      <nz-form-item>
+        <nz-form-label>{{ 'contract.signDate' | translate }}</nz-form-label>
+        <nz-form-control>
+          <nz-date-picker nzFormat="dd/MM/yyyy" [(ngModel)]="signDate"></nz-date-picker>
+        </nz-form-control>
+      </nz-form-item>
+    }
+    <nz-form-item>
+      <nz-form-label>{{ 'contract.esign.fileUrl' | translate }}</nz-form-label>
+      <nz-form-control>
+        <input nz-input placeholder="https://" [(ngModel)]="fileUrl" />
+      </nz-form-control>
+    </nz-form-item>
+  </ng-container>
+</nz-modal>

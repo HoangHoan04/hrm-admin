@@ -29,7 +29,22 @@ export class AddOrUpdateContractTypeComponent implements OnInit {
     private readonly apiService: ApiService,
   ) {}
 
+  templateFields: { key: string; label: string }[] = [];
+  private defaultTemplate = '';
+
   ngOnInit(): void {
+    this.apiService
+      .post<{
+        fields: { key: string; label: string }[];
+        defaultTemplate: string;
+      }>(this.apiService.E_CONTRACT.TEMPLATE_FIELDS, {})
+      .subscribe({
+        next: (res) => {
+          this.templateFields = res.fields;
+          this.defaultTemplate = res.defaultTemplate;
+        },
+        error: () => {},
+      });
     this.initForm();
     this.id = this.route.snapshot.paramMap.get('id');
     this.isEdit = !!this.id;
@@ -50,6 +65,7 @@ export class AddOrUpdateContractTypeComponent implements OnInit {
       defaultDurationMonths: [null],
       maxRenewalTimes: [null],
       notifyBeforeExpiryDays: [null],
+      templateContent: [''],
       displayOrder: [0, [Validators.min(0)]],
       isActive: [true],
     });
@@ -83,6 +99,7 @@ export class AddOrUpdateContractTypeComponent implements OnInit {
           defaultDurationMonths: item.defaultDurationMonths,
           maxRenewalTimes: item.maxRenewalTimes,
           notifyBeforeExpiryDays: item.notifyBeforeExpiryDays,
+          templateContent: item.templateContent || '',
           displayOrder: item.displayOrder ?? 0,
           isActive: item.isActive ?? true,
         });
@@ -99,6 +116,11 @@ export class AddOrUpdateContractTypeComponent implements OnInit {
     this.router.navigate([
       ROUTES_CONFIG.HUMAN_RESOURCE.children.CONTRACT_MANAGER.children.CONTRACT_TYPE.path,
     ]);
+  }
+
+  /** Chép mẫu có sẵn vào ô để sửa. */
+  useDefaultTemplate(): void {
+    this.validateForm.patchValue({ templateContent: this.defaultTemplate });
   }
 
   submitForm(): void {
@@ -126,6 +148,7 @@ export class AddOrUpdateContractTypeComponent implements OnInit {
       defaultDurationMonths: value.isUnlimited ? null : value.defaultDurationMonths,
       maxRenewalTimes: value.maxRenewalTimes,
       notifyBeforeExpiryDays: value.notifyBeforeExpiryDays,
+      templateContent: value.templateContent || '',
       displayOrder: value.displayOrder ?? 0,
       isActive: value.isActive,
     };

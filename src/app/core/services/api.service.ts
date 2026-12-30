@@ -18,6 +18,12 @@ export class ApiService {
   get CORE() {
     return this.endpoints.CORE;
   }
+  get E_CONTRACT() {
+    return this.endpoints.E_CONTRACT;
+  }
+  get EMPLOYEE_PROCESS() {
+    return this.endpoints.EMPLOYEE_PROCESS;
+  }
   get ADMINISTRATIVE() {
     return this.endpoints.ADMINISTRATIVE;
   }

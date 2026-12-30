@@ -6,6 +6,7 @@ import { AddOrUpdateContractTypeComponent } from './contract-manager/contract-ty
 import { ContractTypeManagerComponent } from './contract-manager/contract-type-manager/contract-type-manager.component';
 import { AddOrUpdateContractComponent } from './contract-manager/contract/add-or-update-contract/add-or-update-contract.component';
 import { ContractDetailComponent } from './contract-manager/contract/contract-detail/contract-detail.component';
+import { ContractESignComponent } from './contract-manager/contract/contract-esign/contract-esign.component';
 import { ContractManagerComponent } from './contract-manager/contract/contract-manager.component';
 import { AddOrUpdateReviewRenewalComponent } from './contract-manager/review-renewal-manager/add-or-update-review-renewal/add-or-update-review-renewal.component';
 import { ReviewRenewalManagerComponent } from './contract-manager/review-renewal-manager/review-renewal-manager.component';
@@ -15,6 +16,8 @@ import { EmployeeManagerComponent } from './employee-manager/employee-manager.co
 import { AddOrUpdateTransferComponent } from './transfer-manager/add-or-update-transfer/add-or-update-transfer.component';
 import { TransferDetailComponent } from './transfer-manager/transfer-detail/transfer-detail.component';
 import { TransferManagerComponent } from './transfer-manager/transfer-manager.component';
+import { ProcessManagerComponent } from './process-manager/process-manager.component';
+import { EContractConfigComponent } from './contract-manager/econtract-config/econtract-config.component';
 
 const getRelativePath = (p: string) => {
   const clean = p.startsWith('/') ? p.substring(1) : p;
@@ -154,10 +157,21 @@ const routes: Routes = [
       ) + '/:id',
     component: TransferDetailComponent,
   },
+  {
+    path: getRelativePath(ROUTES_CONFIG.HUMAN_RESOURCE.children.PROCESS_MANAGER.path),
+    component: ProcessManagerComponent,
+  },
+  {
+    path: getRelativePath(ROUTES_CONFIG.HUMAN_RESOURCE.children.ECONTRACT_CONFIG.path),
+    component: EContractConfigComponent,
+  },
 ];
 
 @NgModule({
   declarations: [
+    ContractESignComponent,
+    EContractConfigComponent,
+    ProcessManagerComponent,
     EmployeeManagerComponent,
     AddOrUpdateEmployeeComponent,
     EmployeeDetailComponent,

@@ -71,6 +71,39 @@
     "historyTitle": "Lịch sử hợp đồng",
     "noHistory": "Chưa có lịch sử hợp đồng",
     "unlimited": "Không thời hạn",
-    "loadContractTypeSelectFailed": "Không tải được danh sách loại hợp đồng"
+    "loadContractTypeSelectFailed": "Không tải được danh sách loại hợp đồng",
+    "esign": {
+      "title": "Ký điện tử",
+      "nationalId": "Mã định danh hợp đồng",
+      "pdf": "Tải bản PDF",
+      "send": "Gửi ký điện tử",
+      "refresh": "Cập nhật kết quả",
+      "open": "Mở trang ký",
+      "record": "Ghi mã định danh",
+      "recordHint": "Dùng khi hai bên ký trực tiếp trên trang của nhà cung cấp. Mã gồm một chữ A, B hoặc C và 12 chữ số, do Nền tảng hợp đồng lao động điện tử cấp.",
+      "fileUrl": "Địa chỉ bản đã ký",
+      "status": {
+        "SENT": "Đã gửi, chờ ký",
+        "PARTIAL": "Một bên đã ký",
+        "SIGNED": "Đã ký xong",
+        "DECLINED": "Bị từ chối ký",
+        "EXPIRED": "Quá hạn ký",
+        "FAILED": "Gửi ký bị lỗi"
+      }
+    },
+    "econtract": {
+      "title": "Nhà cung cấp hợp đồng điện tử",
+      "hint": "Hợp đồng được ký tại nhà cung cấp eContract có phép. HRM gửi file đi, nhận kết quả và lưu mã định danh. Cách ghép API nằm trong tài liệu docs/econtract.md.",
+      "name": "Tên nhà cung cấp",
+      "apiUrl": "Địa chỉ API",
+      "apiKey": "Khóa API",
+      "webhookSecret": "Khóa kiểm tra thông báo",
+      "webhookUrl": "Địa chỉ nhận thông báo",
+      "isActive": "Đang dùng"
+    },
+    "sign": "Ghi nhận đã ký",
+    "terminate": "Chấm dứt",
+    "renew": "Gia hạn",
+    "createReview": "Tạo đánh giá"
   }
 }

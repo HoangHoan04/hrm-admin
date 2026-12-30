@@ -1,0 +1,40 @@
+<nz-card [nzTitle]="'contract.econtract.title' | translate" [nzLoading]="loading">
+  <p>{{ 'contract.econtract.hint' | translate }}</p>
+  <div nz-form nzLayout="vertical" style="max-width: 640px">
+    <nz-form-item>
+      <nz-form-label nzRequired>{{ 'contract.econtract.name' | translate }}</nz-form-label>
+      <nz-form-control><input nz-input [(ngModel)]="config.name" /></nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzRequired>{{ 'contract.econtract.apiUrl' | translate }}</nz-form-label>
+      <nz-form-control
+        ><input nz-input placeholder="https://" [(ngModel)]="config.apiUrl"
+      /></nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzRequired>{{ 'contract.econtract.apiKey' | translate }}</nz-form-label>
+      <nz-form-control
+        ><input nz-input autocomplete="off" [(ngModel)]="config.apiKey"
+      /></nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label nzRequired>{{ 'contract.econtract.webhookSecret' | translate }}</nz-form-label>
+      <nz-form-control
+        ><input nz-input autocomplete="off" [(ngModel)]="config.webhookSecret"
+      /></nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>{{ 'contract.econtract.webhookUrl' | translate }}</nz-form-label>
+      <nz-form-control
+        ><code>{{ webhookUrl }}</code></nz-form-control
+      >
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>{{ 'contract.econtract.isActive' | translate }}</nz-form-label>
+      <nz-form-control><nz-switch [(ngModel)]="config.isActive"></nz-switch></nz-form-control>
+    </nz-form-item>
+    <button nz-button nzType="primary" [nzLoading]="saving" (click)="submit()">
+      {{ 'common.actions.save' | translate }}
+    </button>
+  </div>
+</nz-card>

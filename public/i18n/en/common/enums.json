@@ -400,6 +400,13 @@
       "open": "Waiting for reply",
       "answered": "Answered",
       "resolved": "Resolved"
+    },
+    "leaveStatus": {
+      "new": "New",
+      "awaitingApproval": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
     }
   }
 }

@@ -395,6 +395,18 @@
       "open": "Chờ trả lời",
       "answered": "Đã trả lời",
       "resolved": "Đã xong"
+    },
+    "leaveStatus": {
+      "new": "Mới tạo",
+      "awaitingApproval": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Từ chối",
+      "cancelled": "Đã hủy"
+    },
+    "yesNoFilter": {
+      "yes": "Có",
+      "no": "Không",
+      "all": "Tất cả"
     }
   }
 }

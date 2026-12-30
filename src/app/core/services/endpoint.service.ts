@@ -788,6 +788,29 @@ export class EndpointService {
     DOWNLOAD_IMAGES_ZIP: `${this.baseUrl}/upload-file/download-images-zip`,
   };
 
+  E_CONTRACT = {
+    CONFIG: `${this.baseUrl}/e-contract/config`,
+    SAVE_CONFIG: `${this.baseUrl}/e-contract/save-config`,
+    TEMPLATE_FIELDS: `${this.baseUrl}/e-contract/template-fields`,
+    PDF: `${this.baseUrl}/e-contract/pdf`,
+    SEND: `${this.baseUrl}/e-contract/send`,
+    REFRESH: `${this.baseUrl}/e-contract/refresh`,
+    RECORD: `${this.baseUrl}/e-contract/record`,
+    WEBHOOK: `${this.baseUrl}/e-contract/webhook`,
+  };
+
+  EMPLOYEE_PROCESS = {
+    TEMPLATES: `${this.baseUrl}/employee-process/templates`,
+    SAVE_TEMPLATE: `${this.baseUrl}/employee-process/save-template`,
+    DELETE_TEMPLATE: `${this.baseUrl}/employee-process/delete-template`,
+    PAGINATION: `${this.baseUrl}/employee-process/pagination`,
+    DETAIL: `${this.baseUrl}/employee-process/detail`,
+    START: `${this.baseUrl}/employee-process/start`,
+    CANCEL: `${this.baseUrl}/employee-process/cancel`,
+    MY_TASKS: `${this.baseUrl}/employee-process/my-tasks`,
+    COMPLETE_TASK: `${this.baseUrl}/employee-process/complete-task`,
+  };
+
   NOTIFICATION = {
     PAGINATION: `${this.baseUrl}/notifications/pagination`,
     UNREAD_COUNT: `${this.baseUrl}/notifications/unread-count`,

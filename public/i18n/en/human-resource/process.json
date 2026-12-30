@@ -1,0 +1,52 @@
+{
+  "process": {
+    "running": "Processes",
+    "templates": "Templates",
+    "kindLabel": "Type",
+    "statusLabel": "Status",
+    "start": "Start a process",
+    "employee": "Employee",
+    "anchorDate": "Start date or last day",
+    "progress": "Done",
+    "view": "View",
+    "overdue": "Overdue",
+    "overdueCount": "{{count}} overdue",
+    "addTemplate": "Add template",
+    "templateHint": "The template for the exact position is used first, then the one for all positions. Offboarding always adds asset return and account lock.",
+    "templateName": "Template name",
+    "position": "Position",
+    "itemCount": "Tasks",
+    "isActive": "Active",
+    "allPositions": "All positions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this template? Running processes are not affected.",
+    "openAssets": "Assets not returned yet",
+    "due": "Due",
+    "cancelProcess": "Cancel process",
+    "cancelConfirm": "Cancel this process?",
+    "dateHint": "Leave empty to use the date on the employee record.",
+    "templateTitle": "Task template",
+    "items": "Tasks",
+    "offsetHint": "The number is the due day: 0 is the start date or last day, negative is before it.",
+    "itemTitle": "Task",
+    "offset": "Due (days)",
+    "moveUp": "Move up",
+    "addItem": "Add task",
+    "kind": {
+      "ONBOARDING": "Onboarding",
+      "OFFBOARDING": "Offboarding"
+    },
+    "status": {
+      "OPEN": "Open",
+      "DONE": "Done",
+      "CANCELLED": "Cancelled"
+    },
+    "assignee": {
+      "EMPLOYEE": "Employee",
+      "MANAGER": "Manager",
+      "HR": "HR",
+      "PERSON": "Specific person"
+    }
+  }
+}

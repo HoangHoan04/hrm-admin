@@ -438,6 +438,22 @@ export const ROUTES_CONFIG = {
           },
         },
       },
+      PROCESS_MANAGER: {
+        key: 'PROCESS_MANAGER',
+        label: 'routes.processManager',
+        translationKey: 'routes.processManager',
+        icon: 'solution',
+        path: '/human-resource/process',
+        permission: PERMISSION_CODES.HR_PROCESS_VIEW,
+      },
+      ECONTRACT_CONFIG: {
+        key: 'ECONTRACT_CONFIG',
+        label: 'routes.econtractConfig',
+        translationKey: 'routes.econtractConfig',
+        icon: 'safety-certificate',
+        path: '/human-resource/e-contract',
+        permission: PERMISSION_CODES.HR_CONTRACT_MANAGE,
+      },
       TRANSFER_MANAGER: {
         key: 'TRANSFER_MANAGER',
         label: 'routes.transferList',

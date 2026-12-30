@@ -13,6 +13,7 @@ export interface ContractType extends BaseDto {
   defaultDurationMonths?: number | null;
   maxRenewalTimes?: number | null;
   notifyBeforeExpiryDays?: number | null;
+  templateContent?: string | null;
   isActive: boolean;
   displayOrder: number;
 }
@@ -71,6 +72,10 @@ export interface Contract extends BaseDto {
   terminationDate?: string | null;
   terminationReason?: string;
   status?: string;
+  eSignStatus?: string | null;
+  eSignUrl?: string | null;
+  eSignMessage?: string | null;
+  nationalId?: string | null;
   fileUrl?: string;
   note?: string;
   daysUntilExpiry?: number | null;

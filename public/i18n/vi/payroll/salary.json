@@ -131,6 +131,9 @@
       "reply": "Trả lời",
       "replyPlaceholder": "Nhập câu trả lời cho nhân viên...",
       "resolve": "Đánh dấu đã xong"
-    }
+    },
+    "approve": "Duyệt",
+    "cancel": "Hủy",
+    "markPaid": "Đánh dấu đã trả"
   }
 }

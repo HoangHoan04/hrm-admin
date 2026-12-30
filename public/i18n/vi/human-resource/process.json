@@ -1,0 +1,52 @@
+{
+  "process": {
+    "running": "Đang theo dõi",
+    "templates": "Mẫu công việc",
+    "kindLabel": "Loại",
+    "statusLabel": "Trạng thái",
+    "start": "Mở quy trình",
+    "employee": "Nhân viên",
+    "anchorDate": "Ngày nhận việc hoặc ngày làm cuối",
+    "progress": "Đã xong",
+    "view": "Xem",
+    "overdue": "Quá hạn",
+    "overdueCount": "{{count}} quá hạn",
+    "addTemplate": "Thêm mẫu",
+    "templateHint": "Mẫu của đúng chức vụ được dùng trước, không có thì dùng mẫu cho mọi chức vụ. Nghỉ việc luôn có thêm việc thu hồi tài sản và khóa tài khoản.",
+    "templateName": "Tên mẫu",
+    "position": "Chức vụ",
+    "itemCount": "Số việc",
+    "isActive": "Đang dùng",
+    "allPositions": "Mọi chức vụ",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa mẫu này? Quy trình đang chạy không bị ảnh hưởng.",
+    "openAssets": "Nhân viên còn giữ tài sản",
+    "due": "Hạn",
+    "cancelProcess": "Hủy quy trình",
+    "cancelConfirm": "Hủy quy trình này?",
+    "dateHint": "Để trống thì lấy ngày trong hồ sơ nhân viên.",
+    "templateTitle": "Mẫu công việc",
+    "items": "Danh sách việc",
+    "offsetHint": "Ô số là hạn tính theo ngày: 0 là đúng ngày nhận việc hoặc ngày làm cuối, số âm là trước đó.",
+    "itemTitle": "Tên việc",
+    "offset": "Hạn (ngày)",
+    "moveUp": "Đưa lên",
+    "addItem": "Thêm việc",
+    "kind": {
+      "ONBOARDING": "Nhận việc",
+      "OFFBOARDING": "Nghỉ việc"
+    },
+    "status": {
+      "OPEN": "Đang làm",
+      "DONE": "Đã xong",
+      "CANCELLED": "Đã hủy"
+    },
+    "assignee": {
+      "EMPLOYEE": "Nhân viên",
+      "MANAGER": "Quản lý trực tiếp",
+      "HR": "Nhân sự",
+      "PERSON": "Người chỉ định"
+    }
+  }
+}

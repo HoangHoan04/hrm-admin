@@ -26,6 +26,7 @@ import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
+import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzPopoverModule } from 'ng-zorro-antd/popover';
 import { NzProgressModule } from 'ng-zorro-antd/progress';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
@@ -94,6 +95,7 @@ import { CustomFieldsComponent } from './components/custom-fields/custom-fields.
     NzTableModule,
     NzModalModule,
     NzPopoverModule,
+    NzPopconfirmModule,
     NzFormModule,
     NzGridModule,
     NzDatePickerModule,
@@ -148,6 +150,7 @@ import { CustomFieldsComponent } from './components/custom-fields/custom-fields.
     NzTableModule,
     NzModalModule,
     NzPopoverModule,
+    NzPopconfirmModule,
     NzFormModule,
     NzGridModule,
     NzDatePickerModule,

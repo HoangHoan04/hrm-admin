@@ -27,6 +27,10 @@
     "codeRequired": "Vui lòng nhập mã loại hợp đồng!",
     "nameRequired": "Vui lòng nhập tên loại hợp đồng!",
     "codePlaceholder": "Ví dụ: HD-TV",
-    "namePlaceholder": "Ví dụ: Hợp đồng thử việc"
+    "namePlaceholder": "Ví dụ: Hợp đồng thử việc",
+    "templateContent": "Mẫu nội dung hợp đồng",
+    "templatePlaceholder": "Để trống thì dùng mẫu có sẵn",
+    "useDefaultTemplate": "Chép mẫu có sẵn để sửa",
+    "templateHint": "Dòng bắt đầu bằng \"# \" là tiêu đề, \"## \" là đề mục, \"> \" là canh giữa, \"[ký] A | B\" là hai ô ký. Chỗ điền dùng được:"
   }
 }

@@ -131,6 +131,9 @@
       "reply": "Reply",
       "replyPlaceholder": "Write a reply to the employee...",
       "resolve": "Mark as resolved"
-    }
+    },
+    "approve": "Approve",
+    "cancel": "Cancel",
+    "markPaid": "Mark as paid"
   }
 }

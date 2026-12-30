@@ -48,5 +48,6 @@
   "system/role.json",
   "system/settings.json",
   "training/training.json",
-  "workflow/workflow.json"
+  "workflow/workflow.json",
+  "human-resource/process.json"
 ]

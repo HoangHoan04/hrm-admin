@@ -234,6 +234,14 @@
     "punchImport": "Nhập chấm công từ tệp",
     "payrollExports": "Xuất tệp lương",
     "integrationsOutbox": "Nhật ký gửi tin",
-    "payrollInquiry": "Thắc mắc lương"
+    "payrollInquiry": "Thắc mắc lương",
+    "processManager": "Nhận việc, nghỉ việc",
+    "econtractConfig": "Ký hợp đồng điện tử",
+    "detailDayOffConfig": "Chi tiết ngày nghỉ",
+    "detailLeaveRequest": "Chi tiết đơn nghỉ",
+    "detailPublicHoliday": "Chi tiết ngày lễ",
+    "detailShift": "Chi tiết ca",
+    "detailTimekeepingStandard": "Chi tiết công chuẩn",
+    "workScheduleDetail": "Chi tiết lịch làm việc"
   }
 }

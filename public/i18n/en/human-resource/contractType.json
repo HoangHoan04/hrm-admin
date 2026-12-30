@@ -27,6 +27,10 @@
     "codeRequired": "Please enter contract type code!",
     "nameRequired": "Please enter contract type name!",
     "codePlaceholder": "Ex: CT-PROB",
-    "namePlaceholder": "Ex: Probation contract"
+    "namePlaceholder": "Ex: Probation contract",
+    "templateContent": "Contract template",
+    "templatePlaceholder": "Leave empty to use the built-in template",
+    "useDefaultTemplate": "Copy the built-in template",
+    "templateHint": "A line starting with \"# \" is the title, \"## \" a heading, \"> \" centered, \"[ký] A | B\" two signature boxes. Available fields:"
   }
 }
