@@ -1,6 +1,10 @@
 export type PermissionCode = string;
 
 export const PERMISSION_CODES = {
+  // ── INTEGRATIONS ───────────────────────────────────────────────
+  INTEGRATIONS_VIEW: 'INTEGRATIONS_VIEW',
+  INTEGRATIONS_MANAGE: 'INTEGRATIONS_MANAGE',
+
   // ── HOME ──────────────────────────────────────────────────────────
   HOME_VIEW: 'HOME_VIEW',
 

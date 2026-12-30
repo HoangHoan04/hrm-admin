@@ -37,6 +37,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   // Xác thực 2 bước (TOTP)
   twoFactorEnabled = false;
+  sessionsVisible = false;
   twoFactorVisible = false;
   twoFactorLoading = false;
   twoFactorError = '';

@@ -30,6 +30,7 @@ export class AuthInterceptor implements HttpInterceptor {
           error instanceof HttpErrorResponse &&
           !req.url.includes('/auth/login') &&
           !req.url.includes('/auth/refresh') &&
+          !req.url.includes('/auth/sso/') &&
           error.status === 401
         ) {
           return this.handle401Error(req, next);

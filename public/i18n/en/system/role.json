@@ -212,6 +212,7 @@
         "USER": "Login accounts",
         "SYSTEM_SETTING": "System settings",
         "SYSTEM_SETTINGS": "System configuration",
+        "INTEGRATIONS": "Integrations",
         "ACTION_LOG": "Activity log",
         "MOBILE": "Mobile app access"
       },

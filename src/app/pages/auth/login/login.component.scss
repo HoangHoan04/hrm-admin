@@ -401,3 +401,15 @@
     transform: translateY(0);
   }
 }
+
+.sso-section {
+  ::ng-deep .ant-divider {
+    margin: 0 0 14px 0;
+    font-size: 13px;
+  }
+
+  .sso-buttons {
+    display: flex;
+    gap: 12px;
+  }
+}

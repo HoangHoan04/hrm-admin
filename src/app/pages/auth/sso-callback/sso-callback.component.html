@@ -1,0 +1,57 @@
+<div class="login-container">
+  @if (errorMessage) {
+    <div class="alert-wrapper">
+      <nz-alert nzType="error" [nzMessage]="errorMessage" nzShowIcon></nz-alert>
+    </div>
+  }
+
+  @if (ticket) {
+    <div class="two-fa-view">
+      <div class="two-fa-header">
+        <div class="two-fa-icon-badge">
+          <span nz-icon nzType="security-scan" nzTheme="outline"></span>
+        </div>
+        <h2 class="header-title">{{ 'navbar.twoFactor' | translate }}</h2>
+        <p class="header-subtitle">{{ 'auth.twoFactorPrompt' | translate }}</p>
+      </div>
+      <form (ngSubmit)="submitTwoFactor()" class="two-fa-form">
+        <div class="form-field">
+          <input
+            type="text"
+            nz-input
+            nzSize="large"
+            maxlength="6"
+            inputmode="numeric"
+            [(ngModel)]="twoFactorCode"
+            name="twoFactorCode"
+            [placeholder]="'auth.twoFactorCodePlaceholder' | translate"
+            class="two-fa-input"
+            autocomplete="one-time-code"
+          />
+        </div>
+        <button
+          nz-button
+          nzType="primary"
+          nzBlock
+          nzSize="large"
+          type="submit"
+          [nzLoading]="loading"
+          class="login-submit-btn"
+        >
+          {{ 'auth.twoFactorVerify' | translate }}
+        </button>
+      </form>
+    </div>
+  } @else if (loading) {
+    <div class="login-header">
+      <nz-spin nzSimple nzSize="large"></nz-spin>
+      <p class="header-subtitle">{{ 'auth.ssoProcessing' | translate }}</p>
+    </div>
+  }
+
+  @if (!loading) {
+    <button nz-button nzBlock nzSize="large" type="button" (click)="backToLogin()">
+      {{ 'auth.backToLogin' | translate }}
+    </button>
+  }
+</div>

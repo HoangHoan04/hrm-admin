@@ -46,12 +46,12 @@
 - [ ] **HTTPS** toàn bộ (API + Admin + Mobile chỉ gọi HTTPS)
 - [ ] **Đặt mật khẩu admin riêng** qua `Seed__Admin__Password` khi tạo DB mới, đổi ngay lần đăng nhập đầu
 - [ ] **JWT Secret** ≥ 32 ký tự, random, chỉ nằm env/secret store (không commit)
-- [ ] **CORS** cho đúng origin Admin production (hiện code hardcode `localhost:4200` — xem §4.4)
-- [ ] **Swagger tắt** trên production (hiện `IsDevelopment() \|\| true` — xem §4.5)
+- [ ] **CORS** cho đúng origin Admin production qua `CorsSettings__AllowedOrigins__0` (xem §4.4)
+- [ ] **Swagger tắt** trên production (mặc định đã tắt, xem §4.5)
 - [ ] **Connection string** production riêng; DB backup tự động
 - [ ] **Upload** cấu hình Cloudinary **hoặc** S3 (không để trống)
 - [ ] **SMTP** thật (quên mật khẩu / thông báo)
-- [ ] Admin `environment.production.ts` trỏ **API public**, không còn `localhost:5036`
+- [ ] Admin `environment.production.ts` trỏ đúng API (mặc định `/api/v1` trên cùng tên miền)
 - [ ] Mobile release set `EXPO_PUBLIC_API=https://api…/api/v1`
 - [ ] Smoke **HDSD §12** (GPS, ca, phép, RBAC, Mobile hub)
 
@@ -71,12 +71,12 @@
 
 | Hạng mục | Hiện trạng | Ghi chú |
 |---|---|---|
-| SMS gateway | Stub send | Cấu hình DB có; gửi thật → `plan_v2` V2-C |
-| Zalo OA | Stub / token DB | Idem |
-| SSO Google/Microsoft | Config có; exchange production cần verify | `Authentication:*` trong appsettings |
-| FCM push | Chưa | `plan_v2` V2-A2 |
+| SMS gateway | Đã gửi thật qua eSMS hoặc cổng HTTP | Chưa thử với tài khoản thật; cấu hình ở Admin → Tích hợp |
+| Zalo OA (ZNS) | Đã gửi thật, tự làm mới token | Chưa thử với OA thật; mẫu ZNS phải được Zalo duyệt |
+| SSO Google/Microsoft | Đã xong cho trang quản trị | Chưa thử với tài khoản thật; khai `Authentication__*` |
+| Thông báo đẩy | Đã xong qua Expo Push | Cần project EAS, khóa FCM và APNs, bản build thật |
 | Face / QR punch | Chưa | `plan_v2` V2-F |
-| Offline punch | Chưa | `plan_v2` V2-D |
+| Chấm công khi mất mạng | Đã xong, gửi bù trong 24 giờ | Vị trí lấy lúc bấm chấm công |
 
 ---
 
@@ -174,7 +174,9 @@ Gợi ý RPO ≤ 24h · giữ bản 30 ngày · backup offsite.
 | `JwtSettings__ExpiryInMinutes` | `120`–`720` (tuỳ chính sách) |
 | `JwtSettings__RefreshTokenExpiryInDays` | `7` |
 | `SmtpSettings__*` hoặc `SMTP_HOST`… | §2 |
-| `UploadSettings__Cloudinary__*` hoặc `CLOUDINARY_*` | bắt buộc 1 provider |
+| `UploadSettings__Cloudinary__*` hoặc cấu hình S3 | bắt buộc 1 provider |
+| `CorsSettings__AllowedOrigins__0` | `https://hrm.yourdomain.com` |
+| `Encryption__Key` | khóa mã hóa mật khẩu SMS, Zalo, webhook trong DB; đổi khóa này thì phải nhập lại các mật khẩu đó |
 | `Authentication__Google__*` / `Microsoft__*` | nếu bật SSO |
 
 API không đọc tệp `.env`. Đặt biến qua systemd, Docker, Azure hoặc secret manager.
@@ -183,7 +185,7 @@ API không đọc tệp `.env`. Đặt biến qua systemd, Docker, Azure hoặc 
 
 ```powershell
 cd HrmApi
-dotnet publish HrmApi.WebApi/HrmApi.WebApi.csproj -c Release -o ./publish
+dotnet publish src/HrmApi.WebApi/HrmApi.WebApi.csproj -c Release -o ./publish
 ```
 
 Chạy:
@@ -221,22 +223,13 @@ server {
 
 systemd unit gợi ý: `WorkingDirectory=/opt/hrm/api`, `Restart=always`, user không phải root.
 
-### 4.4 CORS — việc phải làm trước commercial
+### 4.4 CORS
 
-Hiện `Program.cs` chỉ allow `http://localhost:4200` (policy `AllowAngularDev`).  
-`CorsSettings:AllowedOrigins` trong JSON **chưa được đọc**.
-
-**Trước go-live bắt buộc** sửa CORS để đọc config, ví dụ origins:
-
-- `https://hrm.yourdomain.com`
-- (tuỳ) preview staging
-
-Không dùng `AllowAnyOrigin` kèm credentials.
+Trang quản trị và API cùng tên miền thì không cần cấu hình. Khác tên miền thì khai từng địa chỉ trang bằng `CorsSettings__AllowedOrigins__0`, `CorsSettings__AllowedOrigins__1`...
 
 ### 4.5 Swagger production
 
-Hiện Swagger bật vì `IsDevelopment() || true`.  
-Production: chỉ bật khi `IsDevelopment()` hoặc flag `Swagger:Enabled=false`.
+Swagger chỉ bật ở môi trường Development. Muốn bật nơi khác thì đặt `Swagger__Enabled=true`.
 
 ### 4.6 IP allowlist
 
@@ -254,17 +247,14 @@ Deploy **một instance API** xử lý job, hoặc tách worker sau này nếu s
 
 ### 5.1 Cấu hình API URL
 
-Sửa trước khi build:
+`yarn build` dùng `src/environments/environment.production.ts`. Mặc định là `/api/v1`, tức API nằm sau cùng tên miền với trang; khi đó máy chủ web phải chuyển `/api` và `/hubs` (có WebSocket) sang API. Nếu API ở tên miền riêng, sửa trước khi build:
 
 ```ts
-// src/environments/environment.production.ts
 export const environment = {
   production: true,
   apiUrl: 'https://api.yourdomain.com/api/v1',
 };
 ```
-
-> Lưu ý: `angular.json` hiện **không** có `fileReplacements` bắt buộc trỏ file này — kiểm tra build dùng đúng `environment.production.ts` (hoặc thêm `fileReplacements` trong cấu hình `production`).
 
 ### 5.2 Build
 
@@ -361,7 +351,8 @@ npx eas update --branch production --message "hotfix"
 
 - Location (chấm công GPS)  
 - Camera / photo (avatar, đính kèm)  
-- (Sau) Notification khi làm FCM — `plan_v2`
+- Notification (thông báo đẩy)
+- Face ID / vân tay (mở khóa ứng dụng)
 
 ### 6.4 Cleartext HTTP
 
@@ -376,7 +367,7 @@ npx eas update --branch production --message "hotfix"
 1. Provision PostgreSQL UTF8 + backup job
 2. Điền secret API (JWT, SMTP, upload) → publish API sau reverse proxy HTTPS
 3. Verify: GET https://api…/swagger (chỉ staging) hoặc login POST /admin/auth/login
-4. Sửa CORS + tắt Swagger prod → redeploy API
+4. Đặt `CorsSettings__AllowedOrigins__0` nếu trang và API khác tên miền
 5. Build Admin với apiUrl production → Nginx HTTPS
 6. Đổi mật khẩu admin · gán Role HR/Manager (HDSD §15)
 7. Setup org: Company/Branch GPS · Shift · Pattern · DayOffConfig · Allocation (HDSD §3)
@@ -453,7 +444,7 @@ Admin thường build static riêng + Nginx; Mobile không chạy trong compose.
 - [ ] Sơ đồ org mẫu + GPS chi nhánh đã test chấm công  
 - [ ] Hướng dẫn `HDSD.md` (setup §3, ngày thường §4–7, RBAC §15)  
 - [ ] Chính sách backup + liên hệ hỗ trợ  
-- [ ] Danh sách hạng mục **chưa gồm** trong gói (Face, FCM, SMS thật…) — tránh tranh chấp  
+- [ ] Danh sách hạng mục **chưa gồm** trong gói (Face, QR…) — tránh tranh chấp  
 - [ ] Biên bản nghiệm thu smoke §12  
 
 ---
@@ -463,7 +454,7 @@ Admin thường build static riêng + Nginx; Mobile không chạy trong compose.
 | Triệu chứng | Nguyên nhân thường gặp | Xử lý |
 |---|---|---|
 | API die lúc start | DB không UTF8 / sai connection / migrate fail | Xem log Critical bootstrap |
-| Admin gọi API CORS error | Origin prod chưa allow | Sửa CORS §4.4 |
+| Admin gọi API CORS error | Origin prod chưa allow | Đặt CORS theo §4.4 |
 | Admin 404 khi F5 route | Nginx thiếu `try_files` SPA | §5.3 |
 | Mobile login fail | Sai `EXPO_PUBLIC_API` / thiếu `/api/v1` | Kiểm tra URL đầy đủ |
 | Upload lỗi | Cloudinary/S3 trống | Điền UploadSettings |
@@ -480,9 +471,9 @@ Admin thường build static riêng + Nginx; Mobile không chạy trong compose.
 | **`production.md`** (file này) | Deploy · bảo mật · thương mại hoá |
 | **`HDSD.md`** | Vận hành nghiệp vụ Admin + Mobile |
 | **`plan.md`** | CLOSED v1 — phạm vi đã xong |
-| **`plan_v2.md`** | FCM · SSO/SMS thật · offline · Face… |
+| **`plan_v2.md`** | Face, QR, nghỉ theo giờ… |
 | `HrmApi/.../appsettings.Example.json` | Mẫu config API |
 
 ---
 
-*Deploy production = HTTPS + secret sạch + CORS/Swagger đúng + backup + smoke HDSD §12. Phần còn lại (FCM, SMS thật, Face) bán như add-on theo `plan_v2`.*
+*Deploy production = HTTPS + secret sạch + CORS đúng + backup + smoke HDSD §12. Phần còn lại (Face, QR) bán như add-on theo `plan_v2`.*

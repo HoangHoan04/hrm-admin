@@ -21,6 +21,7 @@
     "twoFactorDisableIntro": "Xác thực 2 bước đang bật. Để tắt, nhập mật khẩu hiện tại và mã 6 số từ ứng dụng Authenticator.",
     "twoFactorDisable": "Tắt xác thực 2 bước",
     "twoFactorEnabledMsg": "Đã bật xác thực 2 bước.",
-    "twoFactorDisabledMsg": "Đã tắt xác thực 2 bước."
+    "twoFactorDisabledMsg": "Đã tắt xác thực 2 bước.",
+    "sessions": "Phiên đăng nhập"
   }
 }

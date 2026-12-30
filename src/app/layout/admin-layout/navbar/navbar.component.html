@@ -44,6 +44,10 @@
             <nz-tag nzColor="success" style="margin-left: 6px">{{ 'navbar.twoFactorOn' | translate }}</nz-tag>
           }
         </li>
+        <li nz-menu-item (click)="sessionsVisible = true">
+          <span nz-icon nzType="laptop" nzTheme="outline"></span>
+          {{ 'navbar.sessions' | translate }}
+        </li>
         <li nz-menu-divider></li>
         <li nz-menu-item class="text-danger" (click)="logout()">
           <span nz-icon nzType="logout" nzTheme="outline"></span> {{ 'navbar.logout' | translate }}
@@ -197,5 +201,16 @@
         </button>
       </form>
     }
+  </ng-container>
+</nz-modal>
+
+<nz-modal
+  [(nzVisible)]="sessionsVisible"
+  [nzTitle]="'navbar.sessions' | translate"
+  [nzFooter]="null"
+  (nzOnCancel)="sessionsVisible = false"
+>
+  <ng-container *nzModalContent>
+    <app-sessions-list></app-sessions-list>
   </ng-container>
 </nz-modal>

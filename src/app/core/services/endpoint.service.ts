@@ -22,6 +22,10 @@ export class EndpointService {
     TWO_FA_SETUP: `${this.authApiUrl}/auth/2fa/setup`,
     TWO_FA_ENABLE: `${this.authApiUrl}/auth/2fa/enable`,
     TWO_FA_DISABLE: `${this.authApiUrl}/auth/2fa/disable`,
+    SSO_STATUS: `${this.authApiUrl}/auth/sso/status`,
+    SSO_START: (provider: string) => `${this.authApiUrl}/auth/sso/${provider}/start`,
+    SSO_CALLBACK: (provider: string) => `${this.authApiUrl}/auth/sso/${provider}/callback`,
+    SSO_VERIFY_2FA: `${this.authApiUrl}/auth/sso/verify-2fa`,
     SESSIONS_LIST: `${this.authApiUrl}/auth/sessions`,
     SESSIONS_REVOKE: `${this.authApiUrl}/auth/sessions`,
   };
@@ -687,6 +691,56 @@ export class EndpointService {
     CREATE: `${this.baseUrl}/legal-rate-config/create`,
     UPDATE: `${this.baseUrl}/legal-rate-config/update`,
     DELETE: `${this.baseUrl}/legal-rate-config/delete`,
+  };
+
+  NOTIFICATION_TEMPLATE = {
+    PAGINATION: `${this.baseUrl}/notification-template/pagination`,
+    DETAIL: `${this.baseUrl}/notification-template/detail`,
+    CREATE: `${this.baseUrl}/notification-template/create`,
+    UPDATE: `${this.baseUrl}/notification-template/update`,
+    DELETE: `${this.baseUrl}/notification-template/delete`,
+  };
+
+  API_CLIENT_KEY = {
+    PAGINATION: `${this.baseUrl}/api-client-key/pagination`,
+    DETAIL: `${this.baseUrl}/api-client-key/detail`,
+    CREATE: `${this.baseUrl}/api-client-key/create`,
+    UPDATE: `${this.baseUrl}/api-client-key/update`,
+    DELETE: `${this.baseUrl}/api-client-key/delete`,
+  };
+
+  WEBHOOK_SUBSCRIPTION = {
+    PAGINATION: `${this.baseUrl}/webhook-subscription/pagination`,
+    DETAIL: `${this.baseUrl}/webhook-subscription/detail`,
+    CREATE: `${this.baseUrl}/webhook-subscription/create`,
+    UPDATE: `${this.baseUrl}/webhook-subscription/update`,
+    DELETE: `${this.baseUrl}/webhook-subscription/delete`,
+    EVENT_TYPES: `${this.baseUrl}/webhook-subscription/event-types`,
+    SEND_TEST: `${this.baseUrl}/webhook-subscription/send-test`,
+  };
+
+  SMS_GATEWAY_CONFIG = {
+    PAGINATION: `${this.baseUrl}/sms-gateway-config/pagination`,
+    DETAIL: `${this.baseUrl}/sms-gateway-config/detail`,
+    CREATE: `${this.baseUrl}/sms-gateway-config/create`,
+    UPDATE: `${this.baseUrl}/sms-gateway-config/update`,
+    DELETE: `${this.baseUrl}/sms-gateway-config/delete`,
+    SEND_TEST: `${this.baseUrl}/sms-gateway-config/send-test`,
+  };
+
+  ZALO_OA_CONFIG = {
+    PAGINATION: `${this.baseUrl}/zalo-oa-config/pagination`,
+    DETAIL: `${this.baseUrl}/zalo-oa-config/detail`,
+    CREATE: `${this.baseUrl}/zalo-oa-config/create`,
+    UPDATE: `${this.baseUrl}/zalo-oa-config/update`,
+    DELETE: `${this.baseUrl}/zalo-oa-config/delete`,
+  };
+
+  INTEGRATIONS = {
+    STATUS: `${this.baseUrl}/integrations/status`,
+    ZALO_SEND_TEST: `${this.baseUrl}/integrations/zalo/send-test`,
+    OUTBOX_PAGINATION: `${this.baseUrl}/integrations/outbox/pagination`,
+    OUTBOX_RETRY: `${this.baseUrl}/integrations/outbox/retry`,
   };
 
   SYSTEM_RETENTION = {

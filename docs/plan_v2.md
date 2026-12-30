@@ -64,9 +64,9 @@ Mỗi hạng mục xong: cập nhật **`HDSD.md`** mục tương ứng + đánh
 
 **Done khi:** duyệt phép / chốt lương / sinh nhật → push tới app (dev + staging).
 
-- [ ] A2.1 Device tokens
-- [ ] A2.2 Send hooks (leave · payslip · birthday · late)
-- [ ] A2.3 Preferences
+- [X] A2.1 Device tokens (Expo Push)
+- [ ] A2.2 Send hooks: đã có đơn nghỉ, tăng ca, phiếu lương, hợp đồng; còn sinh nhật và nhắc đi trễ
+- [X] A2.3 Preferences (theo cài đặt thông báo của từng người)
 
 ### A3. Soft-delete purge thật
 
@@ -102,15 +102,15 @@ Mỗi hạng mục xong: cập nhật **`HDSD.md`** mục tương ứng + đánh
 
 ### C1. SSO Google / Microsoft
 
-- [ ] API: OIDC token exchange thật (bỏ subject stub / `501` khi thiếu config)
-- [ ] Admin: Security settings callback URL · test login
+- [X] API: OIDC token exchange thật
+- [X] Admin: nút đăng nhập và trang callback
 - [ ] Mobile: (tuỳ chọn sau) OAuth / enterprise SSO
 
 ### C2. Zalo OA / SMS thật
 
-- [ ] API: provider SDK (Zalo OA · SMS gateway) thay “stub OK”
-- [ ] Admin: giữ `/integrations/*` + test-send + delivery log
-- [ ] Template gắn event (OTP · duyệt · lương)
+- [X] API: gửi thật qua eSMS, cổng HTTP và Zalo ZNS
+- [X] Admin: `/integrations/*` + test-send + delivery log
+- [ ] Template: đã gắn duyệt đơn và phiếu lương; OTP vẫn gửi qua email. Template gắn event (OTP · duyệt · lương)
 
 ### C3. Tuyển dụng mở rộng
 
@@ -123,15 +123,15 @@ Mỗi hạng mục xong: cập nhật **`HDSD.md`** mục tương ứng + đánh
 
 ### D1. Offline punch + sync
 
-- [ ] Mobile: queue local (SQLite/AsyncStorage) · retry · conflict UI
-- [ ] API: batch punch idempotent (`clientPunchId`) · audit “delayed”
+- [X] Mobile: queue local · tự gửi lại · báo khi bị từ chối
+- [X] API: gửi bù theo `punchedAt`, gửi lại không bị trùng
 - [ ] Admin: báo cáo punch sync trễ / nghi ngờ
 
 ### D2. Time polish
 
 - [ ] `ShiftEntity` / shift instance operable (override CN–ngày)
 - [ ] JobGrade master (multi-band) gắn PositionMaster
-- [ ] Real biometric app unlock (thay preference stub — LocalAuthentication ship đủ)
+- [X] Real biometric app unlock (thay preference stub — LocalAuthentication ship đủ)
 
 ---
 

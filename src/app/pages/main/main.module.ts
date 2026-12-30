@@ -31,6 +31,11 @@ const routes: Routes = [
       import('./system-settings/system-settings.module').then((m) => m.SystemSettingsModule),
   },
   {
+    path: getPath(ROUTES_CONFIG.INTEGRATIONS.path),
+    loadChildren: () =>
+      import('./integrations/integrations.module').then((m) => m.IntegrationsModule),
+  },
+  {
     path: getPath(ROUTES_CONFIG.REPORTS.path),
     loadChildren: () => import('./reports/reports.module').then((m) => m.ReportsModule),
   },

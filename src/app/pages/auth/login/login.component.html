@@ -108,6 +108,28 @@
       </div>
     </form>
 
+    @if (ssoProviders.length) {
+      <div class="sso-section">
+        <nz-divider nzPlain [nzText]="'auth.orContinueWith' | translate"></nz-divider>
+        <div class="sso-buttons">
+          @for (p of ssoProviders; track p.key) {
+            <button
+              nz-button
+              nzSize="large"
+              nzBlock
+              type="button"
+              [nzLoading]="ssoLoading === p.key"
+              [disabled]="loading || (ssoLoading !== null && ssoLoading !== p.key)"
+              (click)="signInWith(p.key)"
+            >
+              <span nz-icon [nzType]="p.icon"></span>
+              <span>{{ p.name }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    }
+
     <!-- Footer Register / Support Prompt -->
     <div class="login-footer">
       <span class="footer-text">{{ 'auth.dontHaveAccount' | translate }}</span>
