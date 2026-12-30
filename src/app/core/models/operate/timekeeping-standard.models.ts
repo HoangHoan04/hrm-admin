@@ -7,6 +7,7 @@ export interface TimeKeepingStandard extends BaseDto {
   companyId?: string | null;
   companyName?: string;
   allowedRadiusMeters: number;
+  blockMockedLocation: boolean;
   lateGraceMinutes: number;
   earlyLeaveGraceMinutes: number;
   isActive: boolean;

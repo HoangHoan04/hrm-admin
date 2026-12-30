@@ -29,6 +29,21 @@
     "codeRequired": "Please enter leave code!",
     "nameRequired": "Please enter leave name!",
     "codePlaceholder": "e.g.: NP-01",
-    "namePlaceholder": "e.g.: Annual leave"
+    "namePlaceholder": "e.g.: Annual leave",
+    "yearlyRules": "Hourly leave and yearly allocation",
+    "allowHourly": "Allow hourly leave",
+    "allowHourlyHint": "Employees can pick a time range within their shift",
+    "autoAllocate": "Allocate automatically each year",
+    "autoAllocateHint": "Creates the balance for anyone who does not have one for the year",
+    "prorateFirstYear": "Prorate the first year",
+    "prorateFirstYearHint": "Mid-year joiners get days by months remaining",
+    "seniorityStepYears": "Years of service per extra day",
+    "seniorityStepYearsHint": "The law grants 1 day per 5 years. Enter 0 to turn off",
+    "carryOverMaxDays": "Maximum days carried over",
+    "carryOverMaxDaysHint": "Enter 0 to disable carry-over",
+    "carryOverExpiryMonth": "Carried days usable until end of",
+    "carryOverExpiryMonthHint": "Leave empty to allow the whole year",
+    "carryOverWholeYear": "Whole year",
+    "monthLabel": "Month {{month}}"
   }
 }

@@ -4,7 +4,7 @@ import {
   DashboardSettings,
   SidebarService,
 } from '@/app/core/services';
-import { TwoFactorSetup } from '@/app/core/models/system/settings.models';
+import { CoreApp, TwoFactorSetup } from '@/app/core/models/system/settings.models';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -35,6 +35,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
   showNewPassword = false;
   showConfirmPassword = false;
 
+  /** Phân hệ khác người này được dùng, chỉ có khi tài khoản đã nối với Core. */
+  apps: CoreApp[] = [];
+
   // Xác thực 2 bước (TOTP)
   twoFactorEnabled = false;
   sessionsVisible = false;
@@ -64,6 +67,13 @@ export class NavbarComponent implements OnInit, OnDestroy {
         this.s = settings;
       }),
     );
+    this.auth.getCoreApps().subscribe({
+      next: (apps) => {
+        this.apps = apps || [];
+        this.cdr.markForCheck();
+      },
+      error: () => {},
+    });
     const sessionUser = this.auth.currentUser;
     if (sessionUser) {
       this.username = sessionUser;

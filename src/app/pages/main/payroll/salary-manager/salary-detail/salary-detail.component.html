@@ -1,150 +1,164 @@
 <nz-card [nzTitle]="titleTemplate" [nzExtra]="extraTemplate">
   <nz-spin [nzSpinning]="loading">
-  @if (salary) {
-    <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap">
-      <button nz-button nzType="default" [nzLoading]="printing" (click)="printPayslip()">
-        <i nz-icon nzType="printer"></i>
-        {{ 'table.action.printPayslip' | translate }}
-      </button>
-      @if (canEdit) {
-        <button nz-button nzType="default" (click)="openEdit()">
-          <i nz-icon nzType="edit"></i>
-          {{ 'table.action.edit' | translate }}
+    @if (salary) {
+      <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap">
+        <button nz-button nzType="default" [nzLoading]="printing" (click)="downloadPayslip()">
+          <i nz-icon nzType="file-pdf"></i>
+          {{ 'salary.downloadPayslip' | translate }}
         </button>
-      }
-      @if (canApprove) {
-        <button nz-button nzType="primary" [nzLoading]="actionSubmitting" (click)="approve()">
-          <i nz-icon nzType="check-circle"></i>
-          {{ 'table.action.approve' | translate }}
-        </button>
-      }
-      @if (canMarkPaid) {
-        <button nz-button nzType="primary" [nzLoading]="actionSubmitting" (click)="markPaid()">
-          <i nz-icon nzType="dollar"></i>
-          {{ 'table.action.markPaid' | translate }}
-        </button>
-      }
-      @if (canCancel) {
-        <button nz-button nzDanger [nzLoading]="actionSubmitting" (click)="cancel()">
-          <i nz-icon nzType="stop"></i>
-          {{ 'table.action.cancel' | translate }}
-        </button>
-      }
-    </div>
-
-    <nz-descriptions nzBordered [nzColumn]="3">
-      <nz-descriptions-item [nzTitle]="'salary.employeeName' | translate">
-        {{ salary.employeeCode ? salary.employeeCode + ' - ' : '' }}{{ salary.employeeName }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.period' | translate">
-        {{ salary.periodCode }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.status' | translate">
-        {{ statusLabel(salary.status) }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.salaryConfigName' | translate">
-        {{ salary.salaryConfigName || '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.payDate' | translate">
-        {{ salary.payDate ? (salary.payDate | date: 'dd/MM/yyyy') : '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.companyName' | translate">
-        {{ salary.companyName || '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.departmentName' | translate">
-        {{ salary.departmentName || '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.positionName' | translate">
-        {{ salary.positionName || '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.standardWorkingDays' | translate">
-        {{ salary.standardWorkingDays ?? '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.actualWorkingDays' | translate">
-        {{ salary.actualWorkingDays ?? '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.basicSalary' | translate">
-        {{ salary.basicSalary | number }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.insuranceSalary' | translate">
-        {{ salary.insuranceSalary ?? '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.grossSalary' | translate">
-        {{ salary.grossSalary | number }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.totalDeduction' | translate">
-        {{ salary.totalDeduction | number }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.netSalary' | translate">
-        {{ salary.netSalary | number }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.currency' | translate">
-        {{ salary.currency }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.approvedBy' | translate">
-        {{ salary.approvedBy || '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.approvedDate' | translate">
-        {{ salary.approvedDate ? (salary.approvedDate | date: 'dd/MM/yyyy') : '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.paidDate' | translate">
-        {{ salary.paidDate ? (salary.paidDate | date: 'dd/MM/yyyy') : '-' }}
-      </nz-descriptions-item>
-      <nz-descriptions-item [nzTitle]="'salary.note' | translate" [nzSpan]="3">
-        {{ salary.note || '-' }}
-      </nz-descriptions-item>
-    </nz-descriptions>
-
-    <nz-divider [nzText]="'salary.incomeItems' | translate"></nz-divider>
-    <nz-table
-      [nzData]="salary.incomeItems || []"
-      [nzShowPagination]="false"
-      nzSize="small"
-      nzBordered
-    >
-      <thead>
-        <tr>
-          <th>{{ 'salary.itemCode' | translate }}</th>
-          <th>{{ 'salary.itemName' | translate }}</th>
-          <th>{{ 'salary.amount' | translate }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of salary.incomeItems || []; track item.id || item.itemCode) {
-          <tr>
-            <td>{{ item.itemCode }}</td>
-            <td>{{ item.itemName }}</td>
-            <td>{{ item.amount | number }}</td>
-          </tr>
+        @if (canEmail) {
+          <button
+            nz-button
+            nzType="default"
+            [nzLoading]="actionSubmitting"
+            (click)="emailPayslip()"
+          >
+            <i nz-icon nzType="mail"></i>
+            {{ 'salary.emailPayslip' | translate }}
+          </button>
         }
-      </tbody>
-    </nz-table>
-
-    <nz-divider [nzText]="'salary.deductionItems' | translate"></nz-divider>
-    <nz-table
-      [nzData]="salary.deductionItems || []"
-      [nzShowPagination]="false"
-      nzSize="small"
-      nzBordered
-    >
-      <thead>
-        <tr>
-          <th>{{ 'salary.itemCode' | translate }}</th>
-          <th>{{ 'salary.itemName' | translate }}</th>
-          <th>{{ 'salary.amount' | translate }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of salary.deductionItems || []; track item.id || item.itemCode) {
-          <tr>
-            <td>{{ item.itemCode }}</td>
-            <td>{{ item.itemName }}</td>
-            <td>{{ item.amount | number }}</td>
-          </tr>
+        @if (canEdit) {
+          <button nz-button nzType="default" (click)="openEdit()">
+            <i nz-icon nzType="edit"></i>
+            {{ 'table.action.edit' | translate }}
+          </button>
         }
-      </tbody>
-    </nz-table>
-  }
+        @if (canApprove) {
+          <button nz-button nzType="primary" [nzLoading]="actionSubmitting" (click)="approve()">
+            <i nz-icon nzType="check-circle"></i>
+            {{ 'table.action.approve' | translate }}
+          </button>
+        }
+        @if (canMarkPaid) {
+          <button nz-button nzType="primary" [nzLoading]="actionSubmitting" (click)="markPaid()">
+            <i nz-icon nzType="dollar"></i>
+            {{ 'table.action.markPaid' | translate }}
+          </button>
+        }
+        @if (canCancel) {
+          <button nz-button nzDanger [nzLoading]="actionSubmitting" (click)="cancel()">
+            <i nz-icon nzType="stop"></i>
+            {{ 'table.action.cancel' | translate }}
+          </button>
+        }
+      </div>
+
+      <nz-descriptions nzBordered [nzColumn]="3">
+        <nz-descriptions-item [nzTitle]="'salary.employeeName' | translate">
+          {{ salary.employeeCode ? salary.employeeCode + ' - ' : '' }}{{ salary.employeeName }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.period' | translate">
+          {{ salary.periodCode }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.status' | translate">
+          {{ statusLabel(salary.status) }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.salaryConfigName' | translate">
+          {{ salary.salaryConfigName || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.payDate' | translate">
+          {{ salary.payDate ? (salary.payDate | date: 'dd/MM/yyyy') : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.companyName' | translate">
+          {{ salary.companyName || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.departmentName' | translate">
+          {{ salary.departmentName || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.positionName' | translate">
+          {{ salary.positionName || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.standardWorkingDays' | translate">
+          {{ salary.standardWorkingDays ?? '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.actualWorkingDays' | translate">
+          {{ salary.actualWorkingDays ?? '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.basicSalary' | translate">
+          {{ salary.basicSalary | number }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.insuranceSalary' | translate">
+          {{ salary.insuranceSalary ?? '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.grossSalary' | translate">
+          {{ salary.grossSalary | number }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.totalDeduction' | translate">
+          {{ salary.totalDeduction | number }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.netSalary' | translate">
+          {{ salary.netSalary | number }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.currency' | translate">
+          {{ salary.currency }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.approvedBy' | translate">
+          {{ salary.approvedBy || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.approvedDate' | translate">
+          {{ salary.approvedDate ? (salary.approvedDate | date: 'dd/MM/yyyy') : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.paidDate' | translate">
+          {{ salary.paidDate ? (salary.paidDate | date: 'dd/MM/yyyy') : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.payslipEmailedAt' | translate">
+          {{ salary.payslipEmailedAt ? (salary.payslipEmailedAt | date: 'dd/MM/yyyy HH:mm') : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.note' | translate" [nzSpan]="3">
+          {{ salary.note || '-' }}
+        </nz-descriptions-item>
+      </nz-descriptions>
+
+      <nz-divider [nzText]="'salary.incomeItems' | translate"></nz-divider>
+      <nz-table
+        [nzData]="salary.incomeItems || []"
+        [nzShowPagination]="false"
+        nzSize="small"
+        nzBordered
+      >
+        <thead>
+          <tr>
+            <th>{{ 'salary.itemCode' | translate }}</th>
+            <th>{{ 'salary.itemName' | translate }}</th>
+            <th>{{ 'salary.amount' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of salary.incomeItems || []; track item.id || item.itemCode) {
+            <tr>
+              <td>{{ item.itemCode }}</td>
+              <td>{{ item.itemName }}</td>
+              <td>{{ item.amount | number }}</td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+
+      <nz-divider [nzText]="'salary.deductionItems' | translate"></nz-divider>
+      <nz-table
+        [nzData]="salary.deductionItems || []"
+        [nzShowPagination]="false"
+        nzSize="small"
+        nzBordered
+      >
+        <thead>
+          <tr>
+            <th>{{ 'salary.itemCode' | translate }}</th>
+            <th>{{ 'salary.itemName' | translate }}</th>
+            <th>{{ 'salary.amount' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of salary.deductionItems || []; track item.id || item.itemCode) {
+            <tr>
+              <td>{{ item.itemCode }}</td>
+              <td>{{ item.itemName }}</td>
+              <td>{{ item.amount | number }}</td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    }
   </nz-spin>
 </nz-card>
 

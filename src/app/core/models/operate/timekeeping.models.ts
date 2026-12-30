@@ -50,6 +50,12 @@ export interface TimekeepingSummary extends BaseDto {
   totalEarlyMinutes: number;
   totalOtMinutes: number;
   totalNightMinutes: number;
+  paidDays: number;
+  paidLeaveDays: number;
+  unpaidLeaveDays: number;
+  holidayDays: number;
+  otDayOffMinutes: number;
+  otHolidayMinutes: number;
 }
 
 export interface ManualAdjustTimekeepingRequest {

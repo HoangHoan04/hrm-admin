@@ -548,6 +548,26 @@ export const enumData = {
     },
   },
 
+  SALARY_INQUIRY_STATUS: {
+    OPEN: {
+      code: 'OPEN',
+      labelKey: 'enums.salaryInquiryStatus.open',
+      value: 'OPEN',
+      color: '#faad14',
+    },
+    ANSWERED: {
+      code: 'ANSWERED',
+      labelKey: 'enums.salaryInquiryStatus.answered',
+      value: 'ANSWERED',
+      color: '#1677ff',
+    },
+    RESOLVED: {
+      code: 'RESOLVED',
+      labelKey: 'enums.salaryInquiryStatus.resolved',
+      value: 'RESOLVED',
+      color: '#52c41a',
+    },
+  },
   SLIP_STATUS: {
     DRAFT: {
       code: 'DRAFT',
@@ -852,6 +872,11 @@ export const enumData = {
       code: 'PM',
       labelKey: 'enums.leaveSession.pm',
       value: 'PM',
+    },
+    HOURS: {
+      code: 'HOURS',
+      labelKey: 'enums.leaveSession.hours',
+      value: 'HOURS',
     },
   },
 
@@ -1163,6 +1188,12 @@ export const enumData = {
       value: 'DRAFT',
       color: '#8c8c8c',
     },
+    PENDING: {
+      code: 'PENDING',
+      labelKey: 'enums.violationStatus.pending',
+      value: 'PENDING',
+      color: '#faad14',
+    },
     CONFIRMED: {
       code: 'CONFIRMED',
       labelKey: 'enums.violationStatus.confirmed',
@@ -1356,6 +1387,12 @@ export const enumData = {
       labelKey: 'enums.workflowEntityType.complaint',
       value: 'COMPLAINT',
     },
+    SHIFT_SWAP: {
+      code: 'SHIFT_SWAP',
+      labelKey: 'enums.workflowEntityType.shiftSwap',
+      value: 'SHIFT_SWAP',
+    },
+    EXPENSE: { code: 'EXPENSE', labelKey: 'enums.workflowEntityType.expense', value: 'EXPENSE' },
   },
 
   WORKFLOW_APPROVER_RESOLVER: {

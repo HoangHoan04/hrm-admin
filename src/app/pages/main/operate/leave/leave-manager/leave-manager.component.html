@@ -61,6 +61,13 @@
             <strong>{{ 'leave.totalDays' | translate }}:</strong>
             {{ selected.totalDays }}
           </p>
+          @if (selected.session === 'HOURS') {
+            <p>
+              <strong>{{ 'leave.timeRange' | translate }}:</strong>
+              {{ getTimeRange(selected) }} ({{ selected.totalHours }}
+              {{ 'leave.hours' | translate }})
+            </p>
+          }
           <p>
             <strong>{{ 'leave.reason' | translate }}:</strong>
             {{ selected.reason || '-' }}
@@ -185,13 +192,39 @@
         </nz-form-control>
       </nz-form-item>
 
+      @if (isHourly) {
+        <nz-form-item>
+          <nz-form-label nzRequired>{{ 'leave.timeRange' | translate }}</nz-form-label>
+          <nz-form-control [nzExtra]="'leave.timeRangeHint' | translate">
+            <div style="display: flex; gap: 8px">
+              <nz-time-picker
+                formControlName="fromTime"
+                nzFormat="HH:mm"
+                [nzMinuteStep]="15"
+                [nzPlaceHolder]="'leave.fromTime' | translate"
+                style="flex: 1"
+              ></nz-time-picker>
+              <nz-time-picker
+                formControlName="toTime"
+                nzFormat="HH:mm"
+                [nzMinuteStep]="15"
+                [nzPlaceHolder]="'leave.toTime' | translate"
+                style="flex: 1"
+              ></nz-time-picker>
+            </div>
+          </nz-form-control>
+        </nz-form-item>
+      }
+
       <nz-form-item>
-        <nz-form-label>{{ 'leave.previewTotalDays' | translate }}</nz-form-label>
+        <nz-form-label>{{
+          (isHourly ? 'leave.previewTotalHours' : 'leave.previewTotalDays') | translate
+        }}</nz-form-label>
         <nz-form-control>
           <nz-spin [nzSpinning]="previewLoading">
             <input
               nz-input
-              [ngModel]="previewTotalDays ?? '-'"
+              [ngModel]="previewText"
               [ngModelOptions]="{ standalone: true }"
               disabled
             />

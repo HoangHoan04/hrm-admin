@@ -1,6 +1,8 @@
 import { PERMISSION_CODES } from '@/app/core/constants/common';
 import { enumData } from '@/app/core/constants/enums/enumData';
+import { parseDate, toDateOnlyOrNull } from '@/app/core/constants/helpers';
 import {
+  AllocateLeaveYearResult,
   DayOffAllocation,
   DayOffConfigSelectBoxDto,
   EmployeeSelectBoxDto,
@@ -42,6 +44,12 @@ export class LeaveAllocationManagerComponent implements OnInit {
   upsertForm: FormGroup;
   editingId: string | null = null;
 
+  yearVisible = false;
+  yearLoading = false;
+  yearValue = new Date().getFullYear();
+  yearConfigId: string | null = null;
+  yearResult: AllocateLeaveYearResult | null = null;
+
   employeeOptions: { label: string; value: string }[] = [];
   dayOffConfigOptions: { label: string; value: string }[] = [];
   private rawDayOffConfigs: DayOffConfigSelectBoxDto[] = [];
@@ -59,6 +67,14 @@ export class LeaveAllocationManagerComponent implements OnInit {
   toolbarActions: TableAction[] = [
     {
       ...CommonActions.create(() => this.openCreate()),
+      visible: () => this.permissionSvc.has(PERMISSION_CODES.OPERATE_LEAVE_ALLOCATION_CREATE),
+    },
+    {
+      key: 'allocate-year',
+      label: 'leaveAllocation.allocateYear',
+      icon: 'calendar',
+      severity: 'default',
+      onClick: () => this.openAllocateYear(),
       visible: () => this.permissionSvc.has(PERMISSION_CODES.OPERATE_LEAVE_ALLOCATION_CREATE),
     },
   ];
@@ -117,6 +133,9 @@ export class LeaveAllocationManagerComponent implements OnInit {
     { field: 'dayOffConfigName', header: 'leaveAllocation.configName', type: 'text' },
     { field: 'year', header: 'leaveAllocation.year', type: 'text', sortable: true },
     { field: 'allocatedDays', header: 'leaveAllocation.allocatedDays', type: 'text' },
+    { field: 'seniorityDays', header: 'leaveAllocation.seniorityDays', type: 'text' },
+    { field: 'carriedDays', header: 'leaveAllocation.carriedDays', type: 'text' },
+    { field: 'carryExpiresOn', header: 'leaveAllocation.carryExpiresOn', type: 'date' },
     { field: 'usedDays', header: 'leaveAllocation.usedDays', type: 'text' },
     { field: 'pendingDays', header: 'leaveAllocation.pendingDays', type: 'text' },
     { field: 'remainingDays', header: 'leaveAllocation.remainingDays', type: 'text' },
@@ -146,6 +165,8 @@ export class LeaveAllocationManagerComponent implements OnInit {
       dayOffConfigId: [null, Validators.required],
       year: [new Date().getFullYear(), [Validators.required, Validators.min(2000)]],
       allocatedDays: [0, [Validators.required, Validators.min(0)]],
+      carriedDays: [0, [Validators.min(0)]],
+      carryExpiresOn: [null],
       note: [null],
     });
 
@@ -273,6 +294,8 @@ export class LeaveAllocationManagerComponent implements OnInit {
       dayOffConfigId: null,
       year: new Date().getFullYear(),
       allocatedDays: 0,
+      carriedDays: 0,
+      carryExpiresOn: null,
       note: null,
     });
     this.upsertForm.get('employeeId')?.enable();
@@ -289,6 +312,8 @@ export class LeaveAllocationManagerComponent implements OnInit {
       dayOffConfigId: record.dayOffConfigId,
       year: record.year,
       allocatedDays: record.allocatedDays,
+      carriedDays: record.carriedDays ?? 0,
+      carryExpiresOn: parseDate(record.carryExpiresOn),
       note: record.note ?? null,
     });
     this.upsertForm.get('employeeId')?.disable();
@@ -315,10 +340,15 @@ export class LeaveAllocationManagerComponent implements OnInit {
       employeeId: value.employeeId,
       dayOffConfigId: value.dayOffConfigId,
       year: Number(value.year),
-      allocatedDays: Number(value.allocatedDays),
+      // Tạo mới để trống: máy chủ tự tính ngày mặc định, thâm niên và phép chuyển.
+      allocatedDays: this.editingId ? Number(value.allocatedDays) : null,
       note: (value.note || '').trim() || null,
     };
-    if (this.editingId) payload['id'] = this.editingId;
+    if (this.editingId) {
+      payload['id'] = this.editingId;
+      payload['carriedDays'] = Number(value.carriedDays ?? 0);
+      payload['carryExpiresOn'] = toDateOnlyOrNull(value.carryExpiresOn);
+    }
 
     this.apiService.post<string>(this.apiService.DAY_OFF_ALLOCATION.UPSERT, payload).subscribe({
       next: () => {
@@ -336,6 +366,46 @@ export class LeaveAllocationManagerComponent implements OnInit {
         this.cdr.markForCheck();
       },
     });
+  }
+
+  openAllocateYear(): void {
+    this.yearResult = null;
+    this.yearVisible = true;
+    this.cdr.markForCheck();
+  }
+
+  resetAllocateYear(): void {
+    this.yearResult = null;
+  }
+
+  runAllocateYear(dryRun: boolean): void {
+    this.yearLoading = true;
+    this.apiService
+      .post<AllocateLeaveYearResult>(this.apiService.DAY_OFF_ALLOCATION.ALLOCATE_YEAR, {
+        year: Number(this.yearValue),
+        dayOffConfigId: this.yearConfigId || null,
+        dryRun,
+      })
+      .subscribe({
+        next: (res) => {
+          this.yearLoading = false;
+          if (dryRun) {
+            this.yearResult = res;
+          } else {
+            this.message.success(
+              this.i18n.instant('leaveAllocation.allocateYearDone', { count: res.createdCount }),
+            );
+            this.yearVisible = false;
+            this.loadData();
+          }
+          this.cdr.markForCheck();
+        },
+        error: (err: any) => {
+          this.message.error(this.i18n.genericError(err.error));
+          this.yearLoading = false;
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   private syncFilterActionsLoading(): void {

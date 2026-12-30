@@ -1,0 +1,40 @@
+{
+  "shiftPlan": {
+    "d0": "T2",
+    "d1": "T3",
+    "d2": "T4",
+    "d3": "T5",
+    "d4": "T6",
+    "d5": "T7",
+    "d6": "CN",
+    "demandHint": "Khai số người cần cho từng ca trong tuần. Xếp ca tự động dựa vào bảng này.",
+    "addDemand": "Thêm nhu cầu",
+    "shift": "Ca",
+    "deleteConfirm": "Bỏ nhu cầu này? Lịch đã xếp không đổi.",
+    "range": "Từ ngày đến ngày",
+    "onlyRegistered": "Chỉ xếp người đã đăng ký ca",
+    "preview": "Xem trước",
+    "save": "Ghi vào lịch",
+    "saveConfirm": "Ghi các ca này vào lịch và báo cho nhân viên?",
+    "ruleHint": "Người có ca cố định hằng tuần không được xếp. Mỗi người nghỉ ít nhất 12 giờ giữa hai ca, làm tối đa 6 ngày và 48 giờ một tuần. Lịch đã có được giữ nguyên.",
+    "date": "Ngày",
+    "employee": "Nhân viên",
+    "registered": "Đã đăng ký",
+    "note": "Ghi chú",
+    "statusLabel": "Trạng thái",
+    "savedSummary": "Đã ghi {{count}} ca vào lịch, còn {{gaps}} ca thiếu người.",
+    "previewSummary": "Xếp được {{count}} ca, còn {{gaps}} ca thiếu người. Chưa ghi vào lịch.",
+    "run": "Xếp ca",
+    "demandTab": "Số người cần",
+    "registrationTab": "Ca đã đăng ký",
+    "registrationHint": "Ca nhân viên đăng ký từ hôm nay đến 30 ngày tới.",
+    "demandTitle": "Số người cần của ca",
+    "branch": "Chi nhánh",
+    "all": "Tất cả",
+    "department": "Phòng ban",
+    "status": {
+      "PENDING": "Chờ xếp",
+      "SCHEDULED": "Đã xếp"
+    }
+  }
+}

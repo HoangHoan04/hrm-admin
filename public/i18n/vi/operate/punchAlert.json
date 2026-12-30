@@ -1,0 +1,34 @@
+{
+  "punchAlert": {
+    "kind": {
+      "MOCKED_LOCATION": "Vị trí giả",
+      "SHARED_DEVICE": "Một điện thoại chấm nhiều người",
+      "IMPOSSIBLE_TRAVEL": "Di chuyển quá nhanh",
+      "REPEATED_COORDINATES": "Tọa độ lặp lại y hệt"
+    },
+    "status": {
+      "NEW": "Chưa xem",
+      "CONFIRMED": "Đúng gian lận",
+      "DISMISSED": "Bỏ qua"
+    },
+    "hint": "Đây là dấu hiệu để kiểm tra, chưa phải kết luận. Ví dụ người mượn điện thoại của đồng nghiệp vì hết pin cũng bị báo.",
+    "allStatus": "Mọi trạng thái",
+    "allKinds": "Mọi dấu hiệu",
+    "date": "Ngày công",
+    "employee": "Nhân viên",
+    "kindLabel": "Dấu hiệu",
+    "detail": "Chi tiết",
+    "statusLabel": "Trạng thái",
+    "view": "Xem lượt chấm",
+    "logsTitle": "Các lượt chấm trong ngày",
+    "at": "Lúc",
+    "direction": "Lượt",
+    "device": "Điện thoại",
+    "place": "Vị trí",
+    "note": "Ghi chú",
+    "confirm": "Đúng gian lận",
+    "dismiss": "Bỏ qua",
+    "in": "Vào ca",
+    "out": "Ra ca"
+  }
+}

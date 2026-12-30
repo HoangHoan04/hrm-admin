@@ -161,3 +161,32 @@ export interface PunchImportResult {
   skipped: number;
   errors: string[];
 }
+
+/** Đăng nhập bằng Core và các phân hệ khác của hệ sinh thái. */
+export interface CoreInfo {
+  enabled: boolean;
+  url?: string | null;
+  logoutUrl?: string | null;
+}
+
+export interface CoreApp {
+  code: string;
+  name: string;
+  icon?: string | null;
+  color?: string | null;
+  url: string;
+}
+
+/** Trường do công ty tự khai trên Core. */
+export interface CustomField {
+  code: string;
+  label: string;
+  type: string;
+  required: boolean;
+  options: { value: string; label?: string | null }[];
+  min?: number | null;
+  max?: number | null;
+  maxLength?: number | null;
+  help?: string | null;
+  section?: string | null;
+}

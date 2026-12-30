@@ -82,7 +82,9 @@
       "deactivateErrorEntity": "An error occurred while deactivating {{entity}}.",
       "loadCompanySelectFailed": "Unable to load company list for selection.",
       "loadCompanyListFailed": "Unable to load company list.",
-      "loadParentCompanyFailed": "Unable to load parent company list."
+      "loadParentCompanyFailed": "Unable to load parent company list.",
+      "saved": "Saved.",
+      "deleteSuccess": "Deleted."
     },
     "upload": {
       "selectFile": "Select file",
@@ -95,6 +97,10 @@
     "switch": {
       "on": "On",
       "off": "Off"
-    }
+    },
+    "customFields": "Additional information",
+    "required": "This field is required",
+    "remove": "Remove",
+    "view": "View"
   }
 }

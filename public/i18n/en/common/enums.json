@@ -252,7 +252,8 @@
     "leaveSession": {
       "full": "Full day",
       "am": "Morning",
-      "pm": "Afternoon"
+      "pm": "Afternoon",
+      "hours": "By hour"
     },
     "dataScope": {
       "all": "All",
@@ -315,6 +316,7 @@
     },
     "violationStatus": {
       "draft": "Draft",
+      "pending": "Pending approval",
       "confirmed": "Confirmed",
       "cancelled": "Cancelled"
     },
@@ -381,7 +383,9 @@
       "transfer": "Transfer",
       "discipline": "Discipline",
       "recruitmentRequest": "Recruitment request",
-      "complaint": "Attendance complaint"
+      "complaint": "Attendance complaint",
+      "shiftSwap": "Shift swap",
+      "expense": "Expense claim"
     },
     "workflowApproverResolver": {
       "manager": "Manager",
@@ -390,6 +394,18 @@
     },
     "workflowInstanceStatus": {
       "running": "Running",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "salaryInquiryStatus": {
+      "open": "Waiting for reply",
+      "answered": "Answered",
+      "resolved": "Resolved"
+    },
+    "leaveStatus": {
+      "new": "New",
+      "awaitingApproval": "Awaiting approval",
       "approved": "Approved",
       "rejected": "Rejected",
       "cancelled": "Cancelled"

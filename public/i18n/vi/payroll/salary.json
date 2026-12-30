@@ -67,7 +67,7 @@
     "previewSummary": "Tổng NV: {{total}} · Sẵn sàng: {{ready}} · Bỏ qua: {{skipped}}",
     "previewTotals": "Tổng Gross: {{gross}} · Tổng Net: {{net}}",
     "canCreate": "Có thể tạo",
-    "skipReason": "Lý do bỏ qua",
+    "skipReason": "Lý do bỏ qua / cảnh báo",
     "basicSalaryPaid": "Lương CB trả",
     "pitAmount": "Thuế TNCN",
     "overwriteDrafts": "Ghi đè bản nháp",
@@ -80,7 +80,60 @@
     "runSuccess": "Chạy lương thành công: {{created}} tạo/cập nhật, {{skipped}} bỏ qua",
     "finalizeSuccess": "Đã chốt {{count}} phiếu lương",
     "previewEmpty": "Không có dữ liệu xem trước",
-    "printPayslipFailed": "Không mở được phiếu lương",
-    "yearMonthRequired": "Vui lòng chọn năm và tháng!"
+    "printPayslipFailed": "Không tải được phiếu lương",
+    "yearMonthRequired": "Vui lòng chọn năm và tháng!",
+    "reviewPeriod": "Rà soát kỳ lương",
+    "sendPayslips": "Gửi phiếu lương qua email",
+    "sendPayslipsSuccess": "Đã xếp hàng gửi {{queued}} phiếu, {{alreadySent}} phiếu đã gửi từ trước",
+    "sendPayslipsMissingEmail": "{{count}} người chưa có email: {{names}}",
+    "downloadPayslip": "Tải phiếu lương PDF",
+    "emailPayslip": "Gửi qua email",
+    "emailPayslipConfirmContent": "Gửi phiếu lương PDF tới email của {{name}}?",
+    "emailPayslipAgainContent": "Phiếu này đã gửi cho {{name}} rồi. Gửi lại?",
+    "emailPayslipSuccess": "Đã xếp hàng gửi phiếu lương",
+    "emailPayslipMissing": "Nhân viên chưa có địa chỉ email",
+    "payslipEmailedAt": "Đã gửi email lúc",
+    "review": {
+      "title": "Rà soát kỳ lương {{month}}/{{year}}",
+      "summary": "Có {{errors}} lỗi cần sửa và {{warnings}} điểm cần xem lại trước khi chốt.",
+      "clean": "Không thấy điểm bất thường nào trong kỳ này.",
+      "total": "Tổng hợp",
+      "difference": "Chênh lệch",
+      "issues": "Cần xem lại",
+      "severity": "Mức độ",
+      "issue": "Nội dung",
+      "byEmployee": "So với kỳ trước theo từng người",
+      "threshold": "Cảnh báo khi thực lĩnh lệch từ",
+      "recheck": "Rà lại",
+      "changes": "Khoản thay đổi",
+      "ignoreIssues": "Tôi đã xem các lỗi và vẫn muốn chốt",
+      "severities": {
+        "ERROR": "Lỗi",
+        "WARNING": "Cần xem"
+      },
+      "totals": {
+        "employees": "Số nhân viên",
+        "gross": "Tổng thu nhập",
+        "overtime": "Tiền làm thêm",
+        "insurance": "Bảo hiểm người lao động đóng",
+        "pit": "Thuế TNCN",
+        "deduction": "Tổng khấu trừ",
+        "net": "Thực lĩnh"
+      }
+    },
+    "inquiry": {
+      "entityName": "Thắc mắc lương",
+      "item": "Khoản thắc mắc",
+      "wholePayslip": "Cả phiếu lương",
+      "lastMessageAt": "Trao đổi gần nhất",
+      "open": "Xem và trả lời",
+      "detailTitle": "Thắc mắc về phiếu lương",
+      "reply": "Trả lời",
+      "replyPlaceholder": "Nhập câu trả lời cho nhân viên...",
+      "resolve": "Đánh dấu đã xong"
+    },
+    "approve": "Duyệt",
+    "cancel": "Hủy",
+    "markPaid": "Đánh dấu đã trả"
   }
 }

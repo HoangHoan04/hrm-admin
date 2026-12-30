@@ -1,0 +1,53 @@
+{
+  "expense": {
+    "status": {
+      "DRAFT": "Draft",
+      "SUBMITTED": "Waiting for approval",
+      "APPROVED": "Approved, to be paid",
+      "PAID": "Paid",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "category": {
+      "TRANSPORT": "Transport",
+      "HOTEL": "Hotel",
+      "MEAL": "Meals",
+      "PER_DIEM": "Per diem",
+      "CLIENT": "Client entertainment",
+      "OTHER": "Other"
+    },
+    "paidDirect": "Paid separately",
+    "withSalary": "With salary of",
+    "allStatus": "All statuses",
+    "search": "Search by code or subject",
+    "code": "Code",
+    "employee": "Employee",
+    "titleLabel": "Subject",
+    "total": "Requested",
+    "approved": "Approved",
+    "payment": "Payment",
+    "statusLabel": "Status",
+    "view": "View",
+    "limitHint": "Claims above the limit can still be sent; the approver sees a warning. A limit for a position overrides the general one.",
+    "addLimit": "Add limit",
+    "categoryLabel": "Category",
+    "position": "Position",
+    "maxPerDay": "Maximum per day",
+    "deleteConfirm": "Remove this limit?",
+    "allPositions": "All positions",
+    "spentOn": "Date",
+    "amount": "Amount",
+    "invoice": "Invoice",
+    "openInvoice": "Open file",
+    "approveAmount": "Approved amount",
+    "note": "Note, required to reject",
+    "approve": "Approve",
+    "reject": "Reject",
+    "payHint": "This will be paid with salary. If it was already paid in cash or by transfer, press the button below and payroll will skip it.",
+    "pay": "Paid separately already",
+    "payConfirm": "Mark as paid separately?",
+    "claims": "Claims",
+    "limitTab": "Limits",
+    "limitTitle": "Spending limit"
+  }
+}

@@ -26,6 +26,7 @@ import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
+import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzPopoverModule } from 'ng-zorro-antd/popover';
 import { NzProgressModule } from 'ng-zorro-antd/progress';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
@@ -52,8 +53,11 @@ import {
   SelectVietnameseFilterDirective,
 } from './directives/select-search.directive';
 
+import { CustomFieldsComponent } from './components/custom-fields/custom-fields.component';
+
 @NgModule({
   declarations: [
+    CustomFieldsComponent,
     FilterCustomComponent,
     TableCustomComponent,
     ActionLogComponent,
@@ -91,6 +95,7 @@ import {
     NzTableModule,
     NzModalModule,
     NzPopoverModule,
+    NzPopconfirmModule,
     NzFormModule,
     NzGridModule,
     NzDatePickerModule,
@@ -109,6 +114,7 @@ import {
     NzRadioModule,
   ],
   exports: [
+    CustomFieldsComponent,
     FilterCustomComponent,
     TableCustomComponent,
     ActionLogComponent,
@@ -144,6 +150,7 @@ import {
     NzTableModule,
     NzModalModule,
     NzPopoverModule,
+    NzPopconfirmModule,
     NzFormModule,
     NzGridModule,
     NzDatePickerModule,

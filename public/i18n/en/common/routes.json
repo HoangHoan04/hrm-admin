@@ -233,6 +233,21 @@
     "zaloConfig": "Zalo OA",
     "punchImport": "Punch CSV import",
     "payrollExports": "Payroll exports",
-    "integrationsOutbox": "Delivery log"
+    "integrationsOutbox": "Delivery log",
+    "payrollInquiry": "Salary questions",
+    "processManager": "Onboarding and offboarding",
+    "econtractConfig": "E-contract signing",
+    "detailDayOffConfig": "Day off details",
+    "detailLeaveRequest": "Leave request details",
+    "detailPublicHoliday": "Holiday details",
+    "detailShift": "Shift details",
+    "detailTimekeepingStandard": "Timekeeping standard details",
+    "workScheduleDetail": "Work schedule details",
+    "payrollPiecework": "Piecework and commission",
+    "payrollFormula": "Salary formulas",
+    "shiftPlan": "Auto-scheduling",
+    "shiftSwap": "Shift swaps",
+    "punchAlert": "Suspicious punches",
+    "payrollExpense": "Expenses"
   }
 }

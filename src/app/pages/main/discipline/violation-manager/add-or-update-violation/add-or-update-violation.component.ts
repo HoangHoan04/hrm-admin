@@ -54,7 +54,7 @@ export class AddOrUpdateViolationComponent implements OnInit {
       description: [''],
       decision: [''],
       penaltyType: ['WARNING', [Validators.required]],
-      status: ['DRAFT', [Validators.required]],
+      status: [{ value: 'DRAFT', disabled: true }],
       note: [''],
     });
     this.id = this.route.snapshot.paramMap.get('id');

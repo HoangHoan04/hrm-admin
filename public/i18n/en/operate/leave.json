@@ -42,7 +42,15 @@
     "approverNotePlaceholder": "Enter note (optional)...",
     "rejectNotePlaceholder": "Enter rejection reason...",
     "rejectNoteRequired": "Rejection reason is required",
-    "validationDateRange": "Please select leave date range"
+    "validationDateRange": "Please select leave date range",
+    "timeRange": "Leave time",
+    "timeRangeHint": "Pick a single day above. Break time is not counted",
+    "fromTime": "From",
+    "toTime": "To",
+    "hours": "hours",
+    "previewTotalHours": "Hours (preview)",
+    "validationTimeRange": "Please select the start and end time",
+    "validationHourlyOneDay": "Hourly leave must be within one day"
   },
   "leaveAllocation": {
     "entityName": "Leave Allocation",
@@ -63,7 +71,22 @@
     "filterYear": "Enter year...",
     "createTitle": "Allocate leave days",
     "editTitle": "Update leave allocation",
-    "edit": "Edit allocation"
+    "edit": "Edit allocation",
+    "seniorityDays": "Seniority days",
+    "carriedDays": "Carried over",
+    "carryExpiresOn": "Carry-over expiry",
+    "carryExpiresOnHint": "Leave empty to allow the whole year",
+    "autoDaysHint": "Calculated from the leave type, seniority and last year’s balance",
+    "allocateYear": "Allocate the year",
+    "allocateYearHint": "Preview first, then allocate. Existing balances are kept.",
+    "allocateYearSummary": "{{created}} balances will be created, {{kept}} kept.",
+    "allocateYearDone": "Created {{count}} balances.",
+    "allocateYearRun": "Allocate",
+    "preview": "Preview",
+    "allConfigs": "All leave types with a balance",
+    "baseDays": "Base days",
+    "totalDays": "Total",
+    "kept": "Exists, kept"
   },
   "leaveCalendar": {
     "hint": "Company leave calendar (read-only). Click a leave event for details.",
@@ -116,6 +139,9 @@
     "company": "Company",
     "exportCsv": "Export CSV",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "seniorityDays": "Seniority days",
+    "carriedDays": "Carried over",
+    "carryExpiresOn": "Carry-over expiry"
   }
 }

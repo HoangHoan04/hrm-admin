@@ -22,6 +22,9 @@ export class LoginComponent implements OnInit {
   ssoProviders: { key: SsoProvider; name: string; icon: string }[] = [];
   ssoLoading: SsoProvider | null = null;
 
+  coreEnabled = false;
+  coreLoading = false;
+
   // 2FA state
   requiresTwoFactor = false;
   twoFactorCode = '';
@@ -45,6 +48,10 @@ export class LoginComponent implements OnInit {
     }
 
     this.loadSsoProviders();
+    this.auth.getCoreInfo().subscribe({
+      next: (info) => (this.coreEnabled = !!info?.enabled),
+      error: () => {},
+    });
 
     const savedFlag = localStorage.getItem(this.STORAGE_REMEMBER_FLAG);
     if (savedFlag !== null) {
@@ -72,6 +79,11 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  signInWithCore(): void {
+    this.coreLoading = true;
+    this.auth.startCoreLogin();
+  }
+
   signInWith(provider: SsoProvider): void {
     this.errorMessage = null;
     this.ssoLoading = provider;
@@ -95,7 +107,8 @@ export class LoginComponent implements OnInit {
     this.errorMessage = null;
 
     if (!this.username.trim()) {
-      this.errorMessage = this.translate.instant('auth.fillAllFields') || 'Vui lòng nhập tên đăng nhập.';
+      this.errorMessage =
+        this.translate.instant('auth.fillAllFields') || 'Vui lòng nhập tên đăng nhập.';
       return;
     }
 
@@ -105,60 +118,68 @@ export class LoginComponent implements OnInit {
     }
 
     if (this.requiresTwoFactor && (!this.twoFactorCode || this.twoFactorCode.trim().length !== 6)) {
-      this.errorMessage = this.translate.instant('auth.twoFactorCodeRequired') || 'Vui lòng nhập mã xác thực 6 chữ số.';
+      this.errorMessage =
+        this.translate.instant('auth.twoFactorCodeRequired') ||
+        'Vui lòng nhập mã xác thực 6 chữ số.';
       return;
     }
 
     this.loading = true;
 
-    this.auth.login(
-      this.username.trim(),
-      this.password,
-      this.requiresTwoFactor ? this.twoFactorCode.trim() : undefined,
-    ).subscribe({
-      next: (res: any) => {
-        this.loading = false;
+    this.auth
+      .login(
+        this.username.trim(),
+        this.password,
+        this.requiresTwoFactor ? this.twoFactorCode.trim() : undefined,
+      )
+      .subscribe({
+        next: (res: any) => {
+          this.loading = false;
 
-        if (res?.requiresTwoFactor) {
-          this.requiresTwoFactor = true;
-          this.errorMessage = null;
-          return;
-        }
+          if (res?.requiresTwoFactor) {
+            this.requiresTwoFactor = true;
+            this.errorMessage = null;
+            return;
+          }
 
-        // Handle Remember Me
-        if (this.rememberMe) {
-          localStorage.setItem(this.STORAGE_REMEMBER_KEY, this.username.trim());
-          localStorage.setItem(this.STORAGE_REMEMBER_FLAG, 'true');
-        } else {
-          localStorage.removeItem(this.STORAGE_REMEMBER_KEY);
-          localStorage.setItem(this.STORAGE_REMEMBER_FLAG, 'false');
-        }
+          // Handle Remember Me
+          if (this.rememberMe) {
+            localStorage.setItem(this.STORAGE_REMEMBER_KEY, this.username.trim());
+            localStorage.setItem(this.STORAGE_REMEMBER_FLAG, 'true');
+          } else {
+            localStorage.removeItem(this.STORAGE_REMEMBER_KEY);
+            localStorage.setItem(this.STORAGE_REMEMBER_FLAG, 'false');
+          }
 
-        if (res?.mustChangePassword) {
-          this.router.navigateByUrl('/auth/change-password');
-        } else {
-          this.router.navigateByUrl('/');
-        }
-      },
-      error: (err) => {
-        this.loading = false;
-        if (err?.error?.message) {
-          this.errorMessage = err.error.message;
-        } else if (typeof err?.error === 'string') {
-          this.errorMessage = err.error;
-        } else if (err?.status === 0) {
-          this.errorMessage = 'Không thể kết nối đến máy chủ API (HRMApi). Vui lòng kiểm tra backend đang chạy.';
-        } else if (err?.status === 401) {
-          this.errorMessage = 'Tên đăng nhập hoặc mật khẩu không chính xác.';
-        } else if (err?.status === 403) {
-          this.errorMessage = 'Tài khoản của bạn đã bị vô hiệu hóa hoặc không có quyền truy cập.';
-        } else if (err?.status === 423) {
-          this.errorMessage = err?.error?.message || 'Tài khoản tạm thời bị khóa do nhiều lần đăng nhập thất bại.';
-        } else {
-          this.errorMessage = this.translate.instant('auth.requestFailed') || 'Đăng nhập không thành công. Vui lòng thử lại.';
-        }
-      },
-    });
+          if (res?.mustChangePassword) {
+            this.router.navigateByUrl('/auth/change-password');
+          } else {
+            this.router.navigateByUrl('/');
+          }
+        },
+        error: (err) => {
+          this.loading = false;
+          if (err?.error?.message) {
+            this.errorMessage = err.error.message;
+          } else if (typeof err?.error === 'string') {
+            this.errorMessage = err.error;
+          } else if (err?.status === 0) {
+            this.errorMessage =
+              'Không thể kết nối đến máy chủ API (HRMApi). Vui lòng kiểm tra backend đang chạy.';
+          } else if (err?.status === 401) {
+            this.errorMessage = 'Tên đăng nhập hoặc mật khẩu không chính xác.';
+          } else if (err?.status === 403) {
+            this.errorMessage = 'Tài khoản của bạn đã bị vô hiệu hóa hoặc không có quyền truy cập.';
+          } else if (err?.status === 423) {
+            this.errorMessage =
+              err?.error?.message || 'Tài khoản tạm thời bị khóa do nhiều lần đăng nhập thất bại.';
+          } else {
+            this.errorMessage =
+              this.translate.instant('auth.requestFailed') ||
+              'Đăng nhập không thành công. Vui lòng thử lại.';
+          }
+        },
+      });
   }
 
   cancelTwoFactor(): void {

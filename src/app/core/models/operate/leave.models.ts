@@ -13,6 +13,9 @@ export interface RegisterDayOff extends BaseDto {
   toDate: string;
   session?: string;
   totalDays: number;
+  fromTime?: string | null;
+  toTime?: string | null;
+  totalHours?: number | null;
   reason?: string;
   attachmentUrl?: string | null;
   status: string;
@@ -27,6 +30,7 @@ export interface RegisterDayOff extends BaseDto {
 
 export interface PreviewLeaveDays {
   totalDays: number;
+  totalHours?: number | null;
   saturdayPolicy?: string;
   session?: string;
   fromDate?: string;
@@ -42,10 +46,32 @@ export interface DayOffAllocation {
   employeeCode?: string;
   year: number;
   allocatedDays: number;
+  seniorityDays?: number;
+  carriedDays?: number;
+  carryExpiresOn?: string | null;
   usedDays: number;
   remainingDays: number;
   pendingDays: number;
   note?: string | null;
+}
+
+export interface AllocateLeaveYearItem {
+  employeeCode: string;
+  employeeName: string;
+  dayOffConfigName: string;
+  baseDays: number;
+  seniorityDays: number;
+  carriedDays: number;
+  carryExpiresOn?: string | null;
+  totalDays: number;
+  kept: boolean;
+}
+
+export interface AllocateLeaveYearResult {
+  year: number;
+  createdCount: number;
+  keptCount: number;
+  items: AllocateLeaveYearItem[];
 }
 
 export interface LeaveCalendarEvent {
@@ -82,6 +108,9 @@ export interface LeaveBalanceReport {
   departmentName?: string;
   year: number;
   allocatedDays: number;
+  seniorityDays?: number;
+  carriedDays?: number;
+  carryExpiresOn?: string | null;
   usedDays: number;
   remainingDays: number;
   pendingDays: number;

@@ -1,0 +1,315 @@
+<nz-card>
+  <nz-tabs>
+    <nz-tab [nzTitle]="'piecework.work' | translate">
+      <div
+        style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px"
+      >
+        <div style="width: 140px">
+          <nz-date-picker
+            style="width: 100%"
+            nzFormat="MM/yyyy"
+            nzMode="month"
+            [(ngModel)]="month"
+            (ngModelChange)="search()"
+            [nzAllowClear]="false"
+          ></nz-date-picker>
+        </div>
+        <div style="width: 260px">
+          <nz-select
+            style="width: 100%"
+            nzShowSearch
+            [(ngModel)]="employeeId"
+            nzAllowClear
+            [nzPlaceHolder]="'piecework.employee' | translate"
+            (ngModelChange)="search()"
+          >
+            @for (x of employees; track x.id) {
+              <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+            }
+          </nz-select>
+        </div>
+        @if (canManage) {
+          <button nz-button nzType="primary" (click)="openPaste('work')" style="margin-left: auto">
+            {{ 'piecework.addWork' | translate }}
+          </button>
+        }
+      </div>
+      <nz-table
+        #workTable
+        nzSize="middle"
+        [nzData]="work"
+        [nzLoading]="loading"
+        [nzFrontPagination]="false"
+        [nzTotal]="workTotal"
+        [nzPageSize]="pageSize"
+        [(nzPageIndex)]="workPage"
+        (nzPageIndexChange)="reloadWork()"
+        [nzScroll]="{ x: '800px' }"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'piecework.date' | translate }}</th>
+            <th>{{ 'piecework.employee' | translate }}</th>
+            <th>{{ 'piecework.product' | translate }}</th>
+            <th nzAlign="right">{{ 'piecework.quantity' | translate }}</th>
+            <th nzAlign="right">{{ 'piecework.unitPrice' | translate }}</th>
+            <th nzAlign="right">{{ 'piecework.amount' | translate }}</th>
+            <th nzRight nzWidth="170px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of workTable.data; track row.id) {
+            <tr>
+              <td>{{ row.workDate | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ row.employeeCode }} - {{ row.employeeName }}</td>
+              <td>{{ row.rateCode }} - {{ row.rateName }}</td>
+              <td nzAlign="right">{{ row.quantity | number: '1.0-2' }} {{ row.unit }}</td>
+              <td nzAlign="right">{{ row.unitPrice | number: '1.0-0' }}</td>
+              <td nzAlign="right">{{ row.amount | number: '1.0-0' }}</td>
+              <td nzRight style="white-space: nowrap">
+                @if (canManage) {
+                  <button
+                    nz-button
+                    nzType="link"
+                    nzDanger
+                    nz-popconfirm
+                    [nzPopconfirmTitle]="'piecework.deleteConfirm' | translate"
+                    (nzOnConfirm)="removeWork(row)"
+                  >
+                    {{ 'common.actions.delete' | translate }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-tab>
+    <nz-tab [nzTitle]="'piecework.commissions' | translate">
+      <div
+        style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px"
+      >
+        <div style="width: 140px">
+          <nz-date-picker
+            style="width: 100%"
+            nzFormat="MM/yyyy"
+            nzMode="month"
+            [(ngModel)]="month"
+            (ngModelChange)="search()"
+            [nzAllowClear]="false"
+          ></nz-date-picker>
+        </div>
+        <div style="width: 260px">
+          <nz-select
+            style="width: 100%"
+            nzShowSearch
+            [(ngModel)]="employeeId"
+            nzAllowClear
+            [nzPlaceHolder]="'piecework.employee' | translate"
+            (ngModelChange)="search()"
+          >
+            @for (x of employees; track x.id) {
+              <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+            }
+          </nz-select>
+        </div>
+        @if (canManage) {
+          <button
+            nz-button
+            nzType="primary"
+            (click)="openPaste('commission')"
+            style="margin-left: auto"
+          >
+            {{ 'piecework.addCommission' | translate }}
+          </button>
+        }
+      </div>
+      <p>{{ 'piecework.commissionHint' | translate }}</p>
+      <nz-table
+        #commissionTable
+        nzSize="middle"
+        [nzData]="commissions"
+        [nzLoading]="loading"
+        [nzFrontPagination]="false"
+        [nzTotal]="commissionTotal"
+        [nzPageSize]="pageSize"
+        [(nzPageIndex)]="commissionPage"
+        (nzPageIndexChange)="reloadCommissions()"
+        [nzScroll]="{ x: '800px' }"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'piecework.employee' | translate }}</th>
+            <th>{{ 'piecework.source' | translate }}</th>
+            <th>{{ 'piecework.reference' | translate }}</th>
+            <th nzAlign="right">{{ 'piecework.revenue' | translate }}</th>
+            <th nzAlign="right">{{ 'piecework.commission' | translate }}</th>
+            <th>{{ 'piecework.note' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of commissionTable.data; track row.id) {
+            <tr>
+              <td>{{ row.employeeCode }} - {{ row.employeeName }}</td>
+              <td>{{ row.source === 'MANUAL' ? ('piecework.manual' | translate) : row.source }}</td>
+              <td>{{ row.reference }}</td>
+              <td nzAlign="right">{{ row.baseAmount | number: '1.0-0' }}</td>
+              <td nzAlign="right">{{ row.amount | number: '1.0-0' }}</td>
+              <td>{{ row.note }}</td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-tab>
+    <nz-tab [nzTitle]="'piecework.rates' | translate">
+      @if (canManage) {
+        <button nz-button nzType="primary" (click)="addRate()" style="margin-bottom: 16px">
+          {{ 'piecework.addRate' | translate }}
+        </button>
+      }
+      <nz-table
+        #rateTable
+        nzSize="middle"
+        [nzData]="rates"
+        [nzLoading]="loading"
+        [nzPageSize]="20"
+        [nzScroll]="{ x: '640px' }"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'piecework.code' | translate }}</th>
+            <th>{{ 'piecework.name' | translate }}</th>
+            <th>{{ 'piecework.unit' | translate }}</th>
+            <th nzAlign="right">{{ 'piecework.unitPrice' | translate }}</th>
+            <th>{{ 'piecework.active' | translate }}</th>
+            <th nzRight nzWidth="170px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rateTable.data; track row.id) {
+            <tr>
+              <td>{{ row.code }}</td>
+              <td>{{ row.name }}</td>
+              <td>{{ row.unit }}</td>
+              <td nzAlign="right">{{ row.unitPrice | number: '1.0-0' }}</td>
+              <td>{{ (row.isActive ? 'common.yes' : 'common.no') | translate }}</td>
+              <td nzRight style="white-space: nowrap">
+                @if (canManage) {
+                  <button nz-button nzType="link" (click)="editRate(row)">
+                    {{ 'common.actions.update' | translate }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-tab>
+  </nz-tabs>
+</nz-card>
+
+<nz-modal
+  [nzVisible]="!!rate"
+  nzWidth="640px"
+  [nzTitle]="'piecework.rateTitle' | translate"
+  [nzOkText]="'common.actions.save' | translate"
+  [nzOkLoading]="saving"
+  [nzOkDisabled]="!rate?.code || !rate?.name || !rate?.unitPrice"
+  (nzOnCancel)="rate = null"
+  (nzOnOk)="saveRate()"
+>
+  <ng-container *nzModalContent>
+    @if (rate) {
+      <div nz-form nzLayout="vertical">
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzXs="24" nzMd="8">
+            <nz-form-item>
+              <nz-form-label nzRequired>{{ 'piecework.code' | translate }}</nz-form-label>
+              <nz-form-control>
+                <input nz-input [(ngModel)]="rate.code" maxlength="40" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="16">
+            <nz-form-item>
+              <nz-form-label nzRequired>{{ 'piecework.name' | translate }}</nz-form-label>
+              <nz-form-control>
+                <input nz-input [(ngModel)]="rate.name" maxlength="200" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzXs="24" nzMd="8">
+            <nz-form-item>
+              <nz-form-label>{{ 'piecework.unit' | translate }}</nz-form-label>
+              <nz-form-control>
+                <input nz-input [(ngModel)]="rate.unit" maxlength="30" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="16">
+            <nz-form-item>
+              <nz-form-label nzRequired>{{ 'piecework.unitPrice' | translate }}</nz-form-label>
+              <nz-form-control [nzExtra]="'piecework.priceHint' | translate">
+                <nz-input-number
+                  style="width: 100%"
+                  [(ngModel)]="rate.unitPrice"
+                  [nzMin]="0"
+                ></nz-input-number>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <label nz-checkbox [(ngModel)]="rate.isActive">{{ 'piecework.active' | translate }}</label>
+      </div>
+    }
+  </ng-container>
+</nz-modal>
+
+<nz-modal
+  [nzVisible]="!!pasteKind"
+  nzWidth="760px"
+  [nzTitle]="(pasteKind === 'work' ? 'piecework.addWork' : 'piecework.addCommission') | translate"
+  [nzOkText]="'common.actions.save' | translate"
+  [nzOkLoading]="saving"
+  [nzOkDisabled]="!pasted.trim()"
+  (nzOnCancel)="pasteKind = null"
+  (nzOnOk)="submitPaste()"
+>
+  <ng-container *nzModalContent>
+    @if (pasteKind) {
+      <div nz-form nzLayout="vertical">
+        @if (pasteKind === 'work') {
+          <p>{{ 'piecework.workPaste' | translate }}</p>
+          <textarea
+            nz-input
+            rows="10"
+            [(ngModel)]="pasted"
+            style="font-family: monospace; white-space: pre"
+            placeholder="NV001	03/08/2026	SP01	120"
+          ></textarea>
+          @if (pasted.trim()) {
+            <p style="margin-top: 8px">
+              {{ 'piecework.lines' | translate }}: {{ parsed().length }}
+            </p>
+          }
+        } @else {
+          <p>{{ 'piecework.commissionPaste' | translate }}</p>
+          <textarea
+            nz-input
+            rows="10"
+            [(ngModel)]="pasted"
+            style="font-family: monospace; white-space: pre"
+            placeholder="NV001	100000000	3000000	Đơn tháng 8"
+          ></textarea>
+          @if (pasted.trim()) {
+            <p style="margin-top: 8px">
+              {{ 'piecework.lines' | translate }}: {{ parsed().length }}
+            </p>
+          }
+        }
+      </div>
+    }
+  </ng-container>
+</nz-modal>

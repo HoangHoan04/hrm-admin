@@ -15,6 +15,33 @@ export class ApiService {
   get AUTH() {
     return this.endpoints.AUTH;
   }
+  get CORE() {
+    return this.endpoints.CORE;
+  }
+  get E_CONTRACT() {
+    return this.endpoints.E_CONTRACT;
+  }
+  get EMPLOYEE_PROCESS() {
+    return this.endpoints.EMPLOYEE_PROCESS;
+  }
+  get SALARY_FORMULA() {
+    return this.endpoints.SALARY_FORMULA;
+  }
+  get PIECEWORK() {
+    return this.endpoints.PIECEWORK;
+  }
+  get SHIFT_PLAN() {
+    return this.endpoints.SHIFT_PLAN;
+  }
+  get SHIFT_SWAP() {
+    return this.endpoints.SHIFT_SWAP;
+  }
+  get PUNCH_ALERT() {
+    return this.endpoints.PUNCH_ALERT;
+  }
+  get EXPENSE() {
+    return this.endpoints.EXPENSE;
+  }
   get ADMINISTRATIVE() {
     return this.endpoints.ADMINISTRATIVE;
   }
@@ -92,6 +119,9 @@ export class ApiService {
   }
   get SALARY() {
     return this.endpoints.SALARY;
+  }
+  get SALARY_INQUIRY() {
+    return this.endpoints.SALARY_INQUIRY;
   }
   get SALARY_CONFIG() {
     return this.endpoints.SALARY_CONFIG;
@@ -268,6 +298,11 @@ export class ApiService {
 
   getText(url: string): Observable<string> {
     return this.http.get(url, { responseType: 'text' });
+  }
+
+  /** Gửi kèm cookie của HrmApi, chỉ dùng cho bước đổi vé đăng nhập bằng Core. */
+  postWithCookie<T>(url: string, body: any): Observable<T> {
+    return this.http.post<T>(url, body, { withCredentials: true });
   }
 
   post<T>(url: string, body: any): Observable<T> {

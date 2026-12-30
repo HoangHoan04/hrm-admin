@@ -113,6 +113,7 @@ export interface Employee extends BaseDto {
   taxCode?: string;
   socialInsuranceNumber?: string;
   healthInsuranceNumber?: string;
+  customData?: Record<string, any> | null;
   level?: string;
   workingMode?: string;
   contractType?: string;

@@ -108,9 +108,24 @@
       </div>
     </form>
 
-    @if (ssoProviders.length) {
+    @if (ssoProviders.length || coreEnabled) {
       <div class="sso-section">
         <nz-divider nzPlain [nzText]="'auth.orContinueWith' | translate"></nz-divider>
+        @if (coreEnabled) {
+          <button
+            nz-button
+            nzSize="large"
+            nzBlock
+            type="button"
+            class="core-button"
+            [nzLoading]="coreLoading"
+            [disabled]="loading"
+            (click)="signInWithCore()"
+          >
+            <span nz-icon nzType="cluster"></span>
+            <span>{{ 'auth.signInWithCore' | translate }}</span>
+          </button>
+        }
         <div class="sso-buttons">
           @for (p of ssoProviders; track p.key) {
             <button
@@ -254,7 +269,13 @@
         </div>
 
         <div class="modal-actions">
-          <button nz-button nzType="primary" nzBlock (click)="closeSupportModal()" class="modal-close-btn">
+          <button
+            nz-button
+            nzType="primary"
+            nzBlock
+            (click)="closeSupportModal()"
+            class="modal-close-btn"
+          >
             {{ 'auth.modalClose' | translate }}
           </button>
         </div>

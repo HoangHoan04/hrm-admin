@@ -1,0 +1,155 @@
+<nz-drawer
+  [nzVisible]="!!period"
+  [nzTitle]="
+    'salary.review.title' | translate: { month: period?.month ?? '', year: period?.year ?? '' }
+  "
+  [nzWidth]="1040"
+  [nzFooter]="canFinalize ? footer : undefined"
+  (nzOnClose)="closed.emit()"
+>
+  <ng-container *nzDrawerContent>
+    <nz-spin [nzSpinning]="loading">
+      @if (review) {
+        <nz-alert
+          [nzType]="review.errorCount ? 'error' : review.warningCount ? 'warning' : 'success'"
+          nzShowIcon
+          [nzMessage]="
+            (review.errorCount || review.warningCount
+              ? 'salary.review.summary'
+              : 'salary.review.clean'
+            ) | translate: { errors: review.errorCount, warnings: review.warningCount }
+          "
+          style="margin-bottom: 16px"
+        ></nz-alert>
+
+        <nz-table
+          [nzData]="totalRows"
+          [nzShowPagination]="false"
+          nzSize="small"
+          nzBordered
+          [nzFrontPagination]="false"
+        >
+          <thead>
+            <tr>
+              <th>{{ 'salary.review.total' | translate }}</th>
+              <th nzAlign="right">{{ review.previous.periodCode }}</th>
+              <th nzAlign="right">{{ review.current.periodCode }}</th>
+              <th nzAlign="right">{{ 'salary.review.difference' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of totalRows; track row.key) {
+              <tr>
+                <td>{{ 'salary.review.totals.' + row.key | translate }}</td>
+                <td nzAlign="right">{{ review.previous[row.key] | number }}</td>
+                <td nzAlign="right">{{ review.current[row.key] | number }}</td>
+                <td nzAlign="right">
+                  {{ review.current[row.key] - review.previous[row.key] | number }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </nz-table>
+
+        <nz-tabs style="margin-top: 16px">
+          <nz-tab
+            [nzTitle]="('salary.review.issues' | translate) + ' (' + review.issues.length + ')'"
+          >
+            <nz-table #issues [nzData]="review.issues" nzSize="small" [nzPageSize]="20">
+              <thead>
+                <tr>
+                  <th nzWidth="110px">{{ 'salary.review.severity' | translate }}</th>
+                  <th nzWidth="260px">{{ 'salary.employeeName' | translate }}</th>
+                  <th>{{ 'salary.review.issue' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (issue of issues.data; track $index) {
+                  <tr>
+                    <td>
+                      <nz-tag [nzColor]="issue.severity === 'ERROR' ? 'red' : 'orange'">
+                        {{ 'salary.review.severities.' + issue.severity | translate }}
+                      </nz-tag>
+                    </td>
+                    <td>{{ employeeLabel(issue) }}</td>
+                    <td>{{ issue.message }}</td>
+                  </tr>
+                }
+              </tbody>
+            </nz-table>
+          </nz-tab>
+          <nz-tab [nzTitle]="'salary.review.byEmployee' | translate">
+            <div style="margin-bottom: 12px">
+              {{ 'salary.review.threshold' | translate }}
+              <nz-input-number
+                [(ngModel)]="thresholdPercent"
+                [nzMin]="1"
+                [nzMax]="1000"
+              ></nz-input-number>
+              %
+              <button nz-button (click)="load()">{{ 'salary.review.recheck' | translate }}</button>
+            </div>
+            <nz-table #employees [nzData]="review.employees" nzSize="small" [nzPageSize]="20">
+              <thead>
+                <tr>
+                  <th>{{ 'salary.employeeName' | translate }}</th>
+                  <th nzAlign="right">{{ review.previous.periodCode }}</th>
+                  <th nzAlign="right">{{ review.current.periodCode }}</th>
+                  <th nzAlign="right">{{ 'salary.review.difference' | translate }}</th>
+                  <th>{{ 'salary.review.changes' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of employees.data; track item.employeeId) {
+                  <tr>
+                    <td>{{ employeeLabel(item) }}</td>
+                    <td nzAlign="right">
+                      {{ item.previousNet === null ? '-' : (item.previousNet | number) }}
+                    </td>
+                    <td nzAlign="right">
+                      {{ item.currentNet === null ? '-' : (item.currentNet | number) }}
+                    </td>
+                    <td nzAlign="right">
+                      {{ item.difference | number }}
+                      @if (item.differencePercent !== null) {
+                        <div>{{ item.differencePercent | number: '1.0-1' }}%</div>
+                      }
+                    </td>
+                    <td>
+                      @for (change of item.changes; track $index) {
+                        <div>
+                          {{ change.itemName }}: {{ change.previous | number }} →
+                          {{ change.current | number }}
+                        </div>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </nz-table>
+          </nz-tab>
+        </nz-tabs>
+      }
+    </nz-spin>
+  </ng-container>
+</nz-drawer>
+
+<ng-template #footer>
+  <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px">
+    @if (review?.errorCount) {
+      <label nz-checkbox [(ngModel)]="ignoreIssues">
+        {{ 'salary.review.ignoreIssues' | translate }}
+      </label>
+    }
+    <button nz-button (click)="closed.emit()">{{ 'common.actions.cancel' | translate }}</button>
+    <button
+      nz-button
+      nzType="primary"
+      [nzLoading]="submitting"
+      [disabled]="loading || !review || (review.errorCount > 0 && !ignoreIssues)"
+      (click)="finalize()"
+    >
+      {{ 'salary.finalizePeriod' | translate }}
+    </button>
+  </div>
+</ng-template>

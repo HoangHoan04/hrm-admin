@@ -22,6 +22,7 @@
     "twoFactorDisable": "Disable two-factor authentication",
     "twoFactorEnabledMsg": "Two-factor authentication enabled.",
     "twoFactorDisabledMsg": "Two-factor authentication disabled.",
-    "sessions": "Sessions"
+    "sessions": "Sessions",
+    "apps": "Other apps"
   }
 }

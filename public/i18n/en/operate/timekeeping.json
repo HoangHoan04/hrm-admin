@@ -48,6 +48,12 @@
     "absentDays": "Absent",
     "incompleteDays": "Incomplete",
     "totalOtMinutes": "Total OT (min)",
-    "totalNightMinutes": "Total night (min)"
+    "totalNightMinutes": "Total night (min)",
+    "paidDays": "Paid days",
+    "paidLeaveDays": "Paid leave",
+    "unpaidLeaveDays": "Unpaid leave",
+    "holidayDays": "Paid holidays",
+    "otDayOffMinutes": "Day-off OT minutes",
+    "otHolidayMinutes": "Holiday OT minutes"
   }
 }

@@ -54,7 +54,7 @@
     "selectPosition": "Select position...",
     "terminate": "Terminate",
     "renew": "Renew",
-    "createReview": "Create renewal review",
+    "createReview": "Create review",
     "addTitle": "Add contract",
     "editTitle": "Update contract",
     "detailTitle": "Contract detail",
@@ -74,6 +74,36 @@
     "historyTitle": "Contract history",
     "noHistory": "No contract history",
     "unlimited": "Indefinite",
-    "loadContractTypeSelectFailed": "Failed to load contract types"
+    "loadContractTypeSelectFailed": "Failed to load contract types",
+    "esign": {
+      "title": "E-signing",
+      "nationalId": "National contract ID",
+      "pdf": "Download PDF",
+      "send": "Send for e-signing",
+      "refresh": "Refresh result",
+      "open": "Open signing page",
+      "record": "Record contract ID",
+      "recordHint": "Use this when both sides signed on the provider's own site. The ID has one letter A, B or C and 12 digits, issued by the national e-contract platform.",
+      "fileUrl": "Signed file URL",
+      "status": {
+        "SENT": "Sent, waiting",
+        "PARTIAL": "Partly signed",
+        "SIGNED": "Signed",
+        "DECLINED": "Declined",
+        "EXPIRED": "Expired",
+        "FAILED": "Failed"
+      }
+    },
+    "econtract": {
+      "title": "E-contract provider",
+      "hint": "Contracts are signed at a licensed e-contract provider. HRM sends the file, receives the result and keeps the contract ID. See docs/econtract.md for the API.",
+      "name": "Provider name",
+      "apiUrl": "API URL",
+      "apiKey": "API key",
+      "webhookSecret": "Webhook secret",
+      "webhookUrl": "Webhook URL",
+      "isActive": "Active"
+    },
+    "sign": "Record signature"
   }
 }

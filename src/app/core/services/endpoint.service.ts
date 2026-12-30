@@ -30,6 +30,14 @@ export class EndpointService {
     SESSIONS_REVOKE: `${this.authApiUrl}/auth/sessions`,
   };
 
+  CORE = {
+    INFO: `${this.authApiUrl}/auth/core/info`,
+    START: `${this.authApiUrl}/auth/core/start`,
+    TICKET: `${this.authApiUrl}/auth/core/ticket`,
+    APPS: `${this.baseUrl}/core-link/apps`,
+    CUSTOM_FIELDS: `${this.baseUrl}/core-link/custom-fields`,
+  };
+
   ADMINISTRATIVE = {
     PROVINCES: `${this.authApiUrl}/administrative/provinces`,
     PROVINCE_DETAIL: (code: string) => `${this.authApiUrl}/administrative/provinces/${code}`,
@@ -295,6 +303,7 @@ export class EndpointService {
     PAGINATION: `${this.baseUrl}/day-off-allocation/pagination`,
     UPSERT: `${this.baseUrl}/day-off-allocation/upsert`,
     BALANCE_REPORT: `${this.baseUrl}/day-off-allocation/balance-report`,
+    ALLOCATE_YEAR: `${this.baseUrl}/day-off-allocation/allocate-year`,
   };
 
   CONTRACT_TYPE = {
@@ -360,10 +369,19 @@ export class EndpointService {
     PREVIEW_RUN: `${this.baseUrl}/salary/preview-run`,
     RUN: `${this.baseUrl}/salary/run`,
     FINALIZE_PERIOD: `${this.baseUrl}/salary/finalize-period`,
-    PAYSLIP_HTML: `${this.baseUrl}/salary/payslip-html`,
+    REVIEW_PERIOD: `${this.baseUrl}/salary/review-period`,
+    PAYSLIP_PDF: `${this.baseUrl}/salary/payslip-pdf`,
+    SEND_PAYSLIPS: `${this.baseUrl}/salary/send-payslips`,
     EXPORT_BANK_FILE: `${this.baseUrl}/salary/export-bank-file`,
     EXPORT_BHXH: `${this.baseUrl}/salary/export-bhxh`,
     EXPORT_ACCOUNTING: `${this.baseUrl}/salary/export-accounting`,
+  };
+
+  SALARY_INQUIRY = {
+    PAGINATION: `${this.baseUrl}/salary-inquiry/pagination`,
+    DETAIL: `${this.baseUrl}/salary-inquiry/detail`,
+    REPLY: `${this.baseUrl}/salary-inquiry/reply`,
+    RESOLVE: `${this.baseUrl}/salary-inquiry/resolve`,
   };
 
   SALARY_CONFIG = {
@@ -768,6 +786,74 @@ export class EndpointService {
     UPLOAD_SINGLE_S3: `${this.baseUrl}/upload-file/upload-single-s3`,
     UPLOAD_MULTI_S3: `${this.baseUrl}/upload-file/upload-multi-s3`,
     DOWNLOAD_IMAGES_ZIP: `${this.baseUrl}/upload-file/download-images-zip`,
+  };
+
+  E_CONTRACT = {
+    CONFIG: `${this.baseUrl}/e-contract/config`,
+    SAVE_CONFIG: `${this.baseUrl}/e-contract/save-config`,
+    TEMPLATE_FIELDS: `${this.baseUrl}/e-contract/template-fields`,
+    PDF: `${this.baseUrl}/e-contract/pdf`,
+    SEND: `${this.baseUrl}/e-contract/send`,
+    REFRESH: `${this.baseUrl}/e-contract/refresh`,
+    RECORD: `${this.baseUrl}/e-contract/record`,
+    WEBHOOK: `${this.baseUrl}/e-contract/webhook`,
+  };
+
+  EMPLOYEE_PROCESS = {
+    TEMPLATES: `${this.baseUrl}/employee-process/templates`,
+    SAVE_TEMPLATE: `${this.baseUrl}/employee-process/save-template`,
+    DELETE_TEMPLATE: `${this.baseUrl}/employee-process/delete-template`,
+    PAGINATION: `${this.baseUrl}/employee-process/pagination`,
+    DETAIL: `${this.baseUrl}/employee-process/detail`,
+    START: `${this.baseUrl}/employee-process/start`,
+    CANCEL: `${this.baseUrl}/employee-process/cancel`,
+    MY_TASKS: `${this.baseUrl}/employee-process/my-tasks`,
+    COMPLETE_TASK: `${this.baseUrl}/employee-process/complete-task`,
+  };
+
+  SALARY_FORMULA = {
+    LIST: `${this.baseUrl}/salary-formula/list`,
+    VARIABLES: `${this.baseUrl}/salary-formula/variables`,
+    SAVE: `${this.baseUrl}/salary-formula/save`,
+    TRY: `${this.baseUrl}/salary-formula/try`,
+    DELETE: `${this.baseUrl}/salary-formula/delete`,
+  };
+
+  PIECEWORK = {
+    RATES: `${this.baseUrl}/piecework/rates`,
+    SAVE_RATE: `${this.baseUrl}/piecework/save-rate`,
+    PAGINATION: `${this.baseUrl}/piecework/pagination`,
+    ADD: `${this.baseUrl}/piecework/add`,
+    DELETE: `${this.baseUrl}/piecework/delete`,
+    COMMISSIONS: `${this.baseUrl}/piecework/commissions`,
+    IMPORT_COMMISSIONS: `${this.baseUrl}/piecework/import-commissions`,
+  };
+
+  SHIFT_PLAN = {
+    DEMANDS: `${this.baseUrl}/shift-plan/demands`,
+    SAVE_DEMAND: `${this.baseUrl}/shift-plan/save-demand`,
+    RUN: `${this.baseUrl}/shift-plan/run`,
+    REGISTRATIONS: `${this.baseUrl}/shift-plan/registrations`,
+  };
+
+  SHIFT_SWAP = {
+    PAGINATION: `${this.baseUrl}/shift-swap/pagination`,
+    REVIEW: `${this.baseUrl}/shift-swap/review`,
+  };
+
+  PUNCH_ALERT = {
+    PAGINATION: `${this.baseUrl}/punch-alert/pagination`,
+    LOGS: `${this.baseUrl}/punch-alert/logs`,
+    REVIEW: `${this.baseUrl}/punch-alert/review`,
+  };
+
+  EXPENSE = {
+    PAGINATION: `${this.baseUrl}/expense/pagination`,
+    DETAIL: `${this.baseUrl}/expense/detail`,
+    REVIEW: `${this.baseUrl}/expense/review`,
+    PAY: `${this.baseUrl}/expense/pay`,
+    LIMITS: `${this.baseUrl}/expense/limits`,
+    SAVE_LIMIT: `${this.baseUrl}/expense/save-limit`,
   };
 
   NOTIFICATION = {

@@ -1,0 +1,23 @@
+{
+  "shiftSwap": {
+    "status": {
+      "WAITING_PEER": "Waiting for colleague",
+      "SUBMITTED": "Waiting for approval",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "allStatus": "All statuses",
+    "code": "Code",
+    "employee": "Requester",
+    "peer": "Colleague",
+    "cover": "Covers the shift",
+    "reason": "Reason",
+    "statusLabel": "Status",
+    "approve": "Approve",
+    "approveConfirm": "Approve? Both schedules change right away.",
+    "reject": "Reject",
+    "rejectTitle": "Reject shift swap",
+    "rejectReason": "Reason for rejection"
+  }
+}

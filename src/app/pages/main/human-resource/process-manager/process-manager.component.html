@@ -1,0 +1,354 @@
+<nz-card>
+  <nz-tabs>
+    <nz-tab [nzTitle]="'process.running' | translate">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px">
+        <nz-select
+          style="width: 180px"
+          nzAllowClear
+          [nzPlaceHolder]="'process.kindLabel' | translate"
+          [(ngModel)]="kind"
+          (ngModelChange)="search()"
+        >
+          @for (k of kinds; track k) {
+            <nz-option [nzValue]="k" [nzLabel]="'process.kind.' + k | translate"></nz-option>
+          }
+        </nz-select>
+        <nz-select
+          style="width: 180px"
+          nzAllowClear
+          [nzPlaceHolder]="'process.statusLabel' | translate"
+          [(ngModel)]="status"
+          (ngModelChange)="search()"
+        >
+          @for (s of statuses; track s) {
+            <nz-option [nzValue]="s" [nzLabel]="'process.status.' + s | translate"></nz-option>
+          }
+        </nz-select>
+        @if (canManage) {
+          <button
+            nz-button
+            nzType="primary"
+            style="margin-left: auto"
+            (click)="startVisible = true"
+          >
+            {{ 'process.start' | translate }}
+          </button>
+        }
+      </div>
+      <nz-table
+        #table
+        nzSize="middle"
+        [nzData]="rows"
+        [nzLoading]="loading"
+        [nzFrontPagination]="false"
+        [nzTotal]="total"
+        [nzPageSize]="pageSize"
+        [(nzPageIndex)]="pageIndex"
+        (nzPageIndexChange)="reload()"
+        [nzScroll]="{ x: '720px' }"
+      >
+        <thead>
+          <tr>
+            <th>{{ 'process.employee' | translate }}</th>
+            <th>{{ 'process.kindLabel' | translate }}</th>
+            <th>{{ 'process.anchorDate' | translate }}</th>
+            <th>{{ 'process.progress' | translate }}</th>
+            <th>{{ 'process.statusLabel' | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of table.data; track row.id) {
+            <tr>
+              <td>{{ row.employeeCode }} - {{ row.employeeName }}</td>
+              <td>{{ 'process.kind.' + row.kind | translate }}</td>
+              <td>{{ row.anchorDate | date: 'dd/MM/yyyy' }}</td>
+              <td>
+                {{ row.done }}/{{ row.total }}
+                @if (row.overdue && row.status === 'OPEN') {
+                  <nz-tag nzColor="error">{{
+                    'process.overdueCount' | translate: { count: row.overdue }
+                  }}</nz-tag>
+                }
+              </td>
+              <td>{{ 'process.status.' + row.status | translate }}</td>
+              <td>
+                <button nz-button nzType="link" (click)="open(row.id)">
+                  {{ 'process.view' | translate }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-tab>
+
+    <nz-tab [nzTitle]="'process.templates' | translate">
+      @if (canManage) {
+        <button nz-button nzType="primary" style="margin-bottom: 16px" (click)="addTemplate()">
+          {{ 'process.addTemplate' | translate }}
+        </button>
+      }
+      <p>{{ 'process.templateHint' | translate }}</p>
+      <nz-table #tpl nzSize="middle" [nzData]="templates" [nzScroll]="{ x: '640px' }">
+        <thead>
+          <tr>
+            <th>{{ 'process.templateName' | translate }}</th>
+            <th>{{ 'process.kindLabel' | translate }}</th>
+            <th>{{ 'process.position' | translate }}</th>
+            <th>{{ 'process.itemCount' | translate }}</th>
+            <th>{{ 'process.isActive' | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of tpl.data; track t.id) {
+            <tr>
+              <td>{{ t.name }}</td>
+              <td>{{ 'process.kind.' + t.kind | translate }}</td>
+              <td>{{ t.positionName || ('process.allPositions' | translate) }}</td>
+              <td>{{ t.items.length }}</td>
+              <td>{{ (t.isActive ? 'common.yes' : 'common.no') | translate }}</td>
+              <td>
+                @if (canManage) {
+                  <button nz-button nzType="link" (click)="editTemplate(t)">
+                    {{ 'process.edit' | translate }}
+                  </button>
+                  <button
+                    nz-button
+                    nzType="link"
+                    nzDanger
+                    nz-popconfirm
+                    [nzPopconfirmTitle]="'process.deleteConfirm' | translate"
+                    (nzOnConfirm)="deleteTemplate(t)"
+                  >
+                    {{ 'process.delete' | translate }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </nz-tab>
+  </nz-tabs>
+</nz-card>
+
+<nz-drawer
+  [nzVisible]="!!selected"
+  [nzWidth]="640"
+  [nzTitle]="
+    selected
+      ? ('process.kind.' + selected.kind | translate) + ': ' + (selected.employeeName || '')
+      : ''
+  "
+  (nzOnClose)="selected = null"
+>
+  <ng-container *nzDrawerContent>
+    @if (selected) {
+      <p>{{ 'process.anchorDate' | translate }}: {{ selected.anchorDate | date: 'dd/MM/yyyy' }}</p>
+      @if (selected.openAssets?.length) {
+        <nz-alert
+          nzType="warning"
+          nzShowIcon
+          style="margin-bottom: 12px"
+          [nzMessage]="'process.openAssets' | translate"
+          [nzDescription]="selected.openAssets!.join(', ')"
+        ></nz-alert>
+      }
+      @for (t of selected.tasks; track t.id) {
+        <div
+          style="
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color, #f0f0f0);
+          "
+        >
+          <label
+            nz-checkbox
+            [nzChecked]="!!t.doneAt"
+            [nzDisabled]="
+              !canManage || saving || selected.status === 'CANCELLED' || t.action === 'LOCK_ACCOUNT'
+            "
+            (nzCheckedChange)="toggle(t, $event)"
+            [attr.aria-label]="t.title"
+          ></label>
+          <div style="flex: 1; min-width: 0">
+            <div [style.text-decoration]="t.doneAt ? 'line-through' : 'none'">{{ t.title }}</div>
+            @if (t.description) {
+              <div style="opacity: 0.7">{{ t.description }}</div>
+            }
+            <div style="font-size: 12px; opacity: 0.7">
+              {{ t.assigneeName || ('process.assignee.' + t.assignee | translate) }} ·
+              {{ 'process.due' | translate }} {{ t.dueDate | date: 'dd/MM/yyyy' }}
+              @if (t.isOverdue) {
+                <nz-tag nzColor="error">{{ 'process.overdue' | translate }}</nz-tag>
+              }
+            </div>
+            @if (t.note) {
+              <div style="font-size: 12px">{{ t.note }}</div>
+            }
+          </div>
+        </div>
+      }
+      @if (canManage && selected.status === 'OPEN') {
+        <button
+          nz-button
+          nzDanger
+          style="margin-top: 16px"
+          nz-popconfirm
+          [nzPopconfirmTitle]="'process.cancelConfirm' | translate"
+          (nzOnConfirm)="cancel()"
+        >
+          {{ 'process.cancelProcess' | translate }}
+        </button>
+      }
+    }
+  </ng-container>
+</nz-drawer>
+
+<nz-modal
+  [(nzVisible)]="startVisible"
+  [nzTitle]="'process.start' | translate"
+  [nzOkLoading]="saving"
+  [nzOkDisabled]="!start.employeeId"
+  (nzOnCancel)="startVisible = false"
+  (nzOnOk)="submitStart()"
+>
+  <div nz-form nzLayout="vertical" *nzModalContent>
+    <nz-form-item>
+      <nz-form-label nzRequired>{{ 'process.employee' | translate }}</nz-form-label>
+      <nz-form-control>
+        <nz-select nzShowSearch [(ngModel)]="start.employeeId">
+          @for (e of employees; track e.id) {
+            <nz-option [nzValue]="e.id" [nzLabel]="e.name"></nz-option>
+          }
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>{{ 'process.kindLabel' | translate }}</nz-form-label>
+      <nz-form-control>
+        <nz-select [(ngModel)]="start.kind">
+          @for (k of kinds; track k) {
+            <nz-option [nzValue]="k" [nzLabel]="'process.kind.' + k | translate"></nz-option>
+          }
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>{{ 'process.anchorDate' | translate }}</nz-form-label>
+      <nz-form-control [nzExtra]="'process.dateHint' | translate">
+        <nz-date-picker nzFormat="dd/MM/yyyy" [(ngModel)]="start.date"></nz-date-picker>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+</nz-modal>
+
+<nz-modal
+  [nzVisible]="!!editing"
+  nzWidth="900px"
+  [nzTitle]="'process.templateTitle' | translate"
+  [nzOkLoading]="saving"
+  (nzOnCancel)="editing = null"
+  (nzOnOk)="saveTemplate()"
+>
+  <ng-container *nzModalContent>
+    @if (editing) {
+      <div nz-row nz-form nzLayout="vertical" [nzGutter]="16">
+        <div nz-col nzXs="24" nzMd="10">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'process.templateName' | translate }}</nz-form-label>
+            <nz-form-control><input nz-input [(ngModel)]="editing.name" /></nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="6">
+          <nz-form-item>
+            <nz-form-label>{{ 'process.kindLabel' | translate }}</nz-form-label>
+            <nz-form-control>
+              <nz-select [(ngModel)]="editing.kind">
+                @for (k of kinds; track k) {
+                  <nz-option [nzValue]="k" [nzLabel]="'process.kind.' + k | translate"></nz-option>
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzXs="24" nzMd="8">
+          <nz-form-item>
+            <nz-form-label>{{ 'process.position' | translate }}</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                nzAllowClear
+                nzShowSearch
+                [nzPlaceHolder]="'process.allPositions' | translate"
+                [(ngModel)]="editing.positionMasterId"
+              >
+                @for (p of positions; track p.id) {
+                  <nz-option [nzValue]="p.id" [nzLabel]="p.name"></nz-option>
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <label nz-checkbox [(ngModel)]="editing.isActive">{{ 'process.isActive' | translate }}</label>
+
+      <h4 style="margin: 16px 0 4px">{{ 'process.items' | translate }}</h4>
+      <p style="opacity: 0.7">{{ 'process.offsetHint' | translate }}</p>
+      @for (item of editing.items; track item; let i = $index) {
+        <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap">
+          <input
+            nz-input
+            style="flex: 1 1 260px"
+            maxlength="250"
+            [placeholder]="'process.itemTitle' | translate"
+            [(ngModel)]="item.title"
+          />
+          <nz-select style="width: 150px" [(ngModel)]="item.assignee">
+            @for (a of assignees; track a) {
+              <nz-option [nzValue]="a" [nzLabel]="'process.assignee.' + a | translate"></nz-option>
+            }
+          </nz-select>
+          @if (item.assignee === 'PERSON') {
+            <nz-select nzShowSearch style="width: 200px" [(ngModel)]="item.assigneeEmployeeId">
+              @for (e of employees; track e.id) {
+                <nz-option [nzValue]="e.id" [nzLabel]="e.name"></nz-option>
+              }
+            </nz-select>
+          }
+          <nz-input-number
+            style="width: 90px"
+            [nzMin]="-365"
+            [nzMax]="365"
+            [(ngModel)]="item.dueOffsetDays"
+            [attr.aria-label]="'process.offset' | translate"
+          ></nz-input-number>
+          <button
+            nz-button
+            nzType="text"
+            [disabled]="i === 0"
+            (click)="moveItem(i, -1)"
+            [attr.aria-label]="'process.moveUp' | translate"
+          >
+            <span nz-icon nzType="arrow-up"></span>
+          </button>
+          <button
+            nz-button
+            nzType="text"
+            nzDanger
+            [disabled]="editing.items.length === 1"
+            (click)="removeItem(i)"
+            [attr.aria-label]="'process.delete' | translate"
+          >
+            <span nz-icon nzType="delete"></span>
+          </button>
+        </div>
+      }
+      <button nz-button nzType="dashed" nzBlock (click)="addItem()">
+        {{ 'process.addItem' | translate }}
+      </button>
+    }
+  </ng-container>
+</nz-modal>

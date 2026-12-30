@@ -82,7 +82,9 @@
       "deactivateErrorEntity": "Có lỗi xảy ra khi ngưng hoạt động {{entity}}.",
       "loadCompanySelectFailed": "Không thể tải danh sách công ty để chọn.",
       "loadCompanyListFailed": "Không thể tải danh sách công ty.",
-      "loadParentCompanyFailed": "Không thể tải danh sách công ty mẹ."
+      "loadParentCompanyFailed": "Không thể tải danh sách công ty mẹ.",
+      "saved": "Đã lưu.",
+      "deleteSuccess": "Đã xóa."
     },
     "upload": {
       "selectFile": "Chọn file",
@@ -95,6 +97,10 @@
     "switch": {
       "on": "Bật",
       "off": "Tắt"
-    }
+    },
+    "customFields": "Thông tin bổ sung",
+    "required": "Vui lòng nhập trường này",
+    "remove": "Gỡ",
+    "view": "Xem"
   }
 }

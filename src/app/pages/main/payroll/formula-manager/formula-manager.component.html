@@ -1,0 +1,237 @@
+<nz-card>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px">
+    <p style="margin: 0; flex: 1 1 320px">{{ 'formula.hint' | translate }}</p>
+    @if (canEdit) {
+      <button nz-button nzType="primary" (click)="add()">
+        {{ 'formula.add' | translate }}
+      </button>
+    }
+  </div>
+  <nz-table
+    #table
+    nzSize="middle"
+    [nzData]="rows"
+    [nzLoading]="loading"
+    [nzPageSize]="20"
+    [nzScroll]="{ x: '800px' }"
+  >
+    <thead>
+      <tr>
+        <th>{{ 'formula.order' | translate }}</th>
+        <th>{{ 'formula.code' | translate }}</th>
+        <th>{{ 'formula.name' | translate }}</th>
+        <th>{{ 'formula.itemType' | translate }}</th>
+        <th>{{ 'formula.expression' | translate }}</th>
+        <th>{{ 'formula.config' | translate }}</th>
+        <th>{{ 'formula.active' | translate }}</th>
+        <th nzRight nzWidth="170px"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of table.data; track row.id) {
+        <tr>
+          <td>{{ row.displayOrder }}</td>
+          <td>{{ row.code }}</td>
+          <td>{{ row.name }}</td>
+          <td>{{ 'formula.type.' + row.itemType | translate }}</td>
+          <td>
+            <code>{{ row.expression }}</code>
+          </td>
+          <td>{{ row.salaryConfigName || ('formula.allConfigs' | translate) }}</td>
+          <td>{{ (row.isActive ? 'common.yes' : 'common.no') | translate }}</td>
+          <td nzRight style="white-space: nowrap">
+            @if (canEdit) {
+              <button nz-button nzType="link" (click)="edit(row)">
+                {{ 'common.actions.update' | translate }}
+              </button>
+              <button
+                nz-button
+                nzType="link"
+                nzDanger
+                nz-popconfirm
+                [nzPopconfirmTitle]="'formula.deleteConfirm' | translate"
+                (nzOnConfirm)="remove(row)"
+              >
+                {{ 'common.actions.delete' | translate }}
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</nz-card>
+
+<nz-modal
+  [nzVisible]="!!editing"
+  nzWidth="820px"
+  [nzTitle]="'formula.title' | translate"
+  [nzOkText]="'common.actions.save' | translate"
+  [nzOkLoading]="saving"
+  [nzOkDisabled]="!editing?.code || !editing?.name || !editing?.expression"
+  (nzOnCancel)="editing = null"
+  (nzOnOk)="submit()"
+>
+  <ng-container *nzModalContent>
+    @if (editing) {
+      <div nz-form nzLayout="vertical">
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzXs="24" nzMd="8">
+            <nz-form-item>
+              <nz-form-label nzRequired>{{ 'formula.code' | translate }}</nz-form-label>
+              <nz-form-control [nzExtra]="'formula.codeHint' | translate">
+                <input nz-input [(ngModel)]="editing.code" maxlength="40" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="10">
+            <nz-form-item>
+              <nz-form-label nzRequired>{{ 'formula.name' | translate }}</nz-form-label>
+              <nz-form-control>
+                <input nz-input [(ngModel)]="editing.name" maxlength="200" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="6">
+            <nz-form-item>
+              <nz-form-label>{{ 'formula.itemType' | translate }}</nz-form-label>
+              <nz-form-control>
+                <nz-select style="width: 100%" nzShowSearch [(ngModel)]="editing.itemType">
+                  @for (x of types; track x) {
+                    <nz-option
+                      [nzValue]="x"
+                      [nzLabel]="'formula.type.' + x | translate"
+                    ></nz-option>
+                  }
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <nz-form-item>
+          <nz-form-label nzRequired>{{ 'formula.expression' | translate }}</nz-form-label>
+          <nz-form-control [nzExtra]="'formula.expressionHint' | translate">
+            <textarea
+              nz-input
+              rows="4"
+              [(ngModel)]="editing.expression"
+              style="font-family: monospace"
+              maxlength="2000"
+            ></textarea>
+          </nz-form-control>
+        </nz-form-item>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 16px">
+          @for (v of variables; track v.code) {
+            <nz-tag
+              style="cursor: pointer; margin: 0"
+              nz-tooltip
+              [nzTooltipTitle]="v.name"
+              (click)="insert(v.code)"
+              >{{ v.code }}</nz-tag
+            >
+          }
+        </div>
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzXs="24" nzMd="12">
+            <nz-form-item>
+              <nz-form-label>{{ 'formula.config' | translate }}</nz-form-label>
+              <nz-form-control>
+                <nz-select
+                  style="width: 100%"
+                  nzShowSearch
+                  [(ngModel)]="editing.salaryConfigId"
+                  nzAllowClear
+                  [nzPlaceHolder]="'formula.allConfigs' | translate"
+                >
+                  @for (x of configs; track x.id) {
+                    <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+                  }
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzXs="24" nzMd="12">
+            <nz-form-item>
+              <nz-form-label>{{ 'formula.order' | translate }}</nz-form-label>
+              <nz-form-control [nzExtra]="'formula.orderHint' | translate">
+                <nz-input-number
+                  style="width: 100%"
+                  [(ngModel)]="editing.displayOrder"
+                  [nzMin]="0"
+                  [nzMax]="999"
+                ></nz-input-number>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div
+          style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px"
+        >
+          <label nz-checkbox [(ngModel)]="editing.isTaxable">{{
+            'formula.taxable' | translate
+          }}</label>
+          <label nz-checkbox [(ngModel)]="editing.isActive">{{
+            'formula.active' | translate
+          }}</label>
+        </div>
+        <nz-divider style="margin: 8px 0 16px"></nz-divider>
+        <h4>{{ 'formula.try' | translate }}</h4>
+        <div
+          style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px"
+        >
+          <div style="flex: 1 1 240px">
+            <nz-select
+              style="width: 100%"
+              nzShowSearch
+              [(ngModel)]="tryEmployeeId"
+              [nzPlaceHolder]="'formula.employee' | translate"
+            >
+              @for (x of employees; track x.id) {
+                <nz-option [nzValue]="x.id" [nzLabel]="x.name"></nz-option>
+              }
+            </nz-select>
+          </div>
+          <div style="width: 140px">
+            <nz-date-picker
+              style="width: 100%"
+              nzFormat="MM/yyyy"
+              nzMode="month"
+              [(ngModel)]="tryMonth"
+            ></nz-date-picker>
+          </div>
+          <button
+            nz-button
+            nzType="default"
+            (click)="tryFormula()"
+            [disabled]="!tryEmployeeId || !tryMonth || saving"
+          >
+            {{ 'formula.try' | translate }}
+          </button>
+        </div>
+        @if (tried) {
+          <nz-alert
+            nzType="info"
+            nzShowIcon
+            [nzMessage]="triedTitle"
+            [nzDescription]="triedDetail"
+          ></nz-alert>
+          <ng-template #triedTitle
+            >{{ editing.name || editing.code }}: {{ tried.value | number: '1.0-0' }} đ</ng-template
+          >
+          <ng-template #triedDetail>
+            <div>
+              {{ 'formula.net' | translate }}: {{ tried.netBefore | number: '1.0-0' }} đ →
+              {{ tried.netAfter | number: '1.0-0' }} đ
+            </div>
+            @for (v of tried.variables; track v.code) {
+              <div>{{ v.name }}: {{ v.value | number: '1.0-2' }}</div>
+            }
+            @for (w of tried.warnings; track w) {
+              <div>{{ w }}</div>
+            }
+          </ng-template>
+        }
+      </div>
+    }
+  </ng-container>
+</nz-modal>

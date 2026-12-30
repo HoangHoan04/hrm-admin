@@ -22,6 +22,7 @@
     "codeRequired": "Vui lòng nhập mã chuẩn!",
     "nameRequired": "Vui lòng nhập tên chuẩn!",
     "codePlaceholder": "Ví dụ: TKS-01",
-    "namePlaceholder": "Ví dụ: Chuẩn văn phòng"
+    "namePlaceholder": "Ví dụ: Chuẩn văn phòng",
+    "blockMockedLocation": "Từ chối chấm công khi điện thoại dùng vị trí giả"
   }
 }

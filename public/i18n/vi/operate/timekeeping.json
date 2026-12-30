@@ -48,6 +48,12 @@
     "absentDays": "Vắng",
     "incompleteDays": "Chưa đủ",
     "totalOtMinutes": "Tổng phút OT",
-    "totalNightMinutes": "Tổng phút đêm"
+    "totalNightMinutes": "Tổng phút đêm",
+    "paidDays": "Ngày hưởng lương",
+    "paidLeaveDays": "Nghỉ có lương",
+    "unpaidLeaveDays": "Nghỉ không lương",
+    "holidayDays": "Ngày lễ hưởng lương",
+    "otDayOffMinutes": "Phút tăng ca ngày nghỉ",
+    "otHolidayMinutes": "Phút tăng ca ngày lễ"
   }
 }

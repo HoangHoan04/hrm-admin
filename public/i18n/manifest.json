@@ -48,5 +48,12 @@
   "system/role.json",
   "system/settings.json",
   "training/training.json",
-  "workflow/workflow.json"
+  "workflow/workflow.json",
+  "human-resource/process.json",
+  "payroll/formula.json",
+  "payroll/piecework.json",
+  "operate/shiftPlan.json",
+  "operate/shiftSwap.json",
+  "operate/punchAlert.json",
+  "payroll/expense.json"
 ]

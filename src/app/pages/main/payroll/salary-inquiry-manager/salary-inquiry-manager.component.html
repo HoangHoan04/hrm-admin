@@ -1,0 +1,98 @@
+<app-filter-custom
+  [id]="'salary-inquiry-filter'"
+  [fields]="filterFields"
+  [filters]="filters"
+  [config]="filterConfig"
+  [filterActions]="filterActions"
+  [loading]="loading"
+  (filtersChange)="onFiltersChange($event)"
+></app-filter-custom>
+
+<app-table-custom
+  [id]="'salary-inquiry-table'"
+  [data]="data"
+  [columns]="columns"
+  [loading]="loading"
+  [showIndexList]="true"
+  [stripedRows]="true"
+  [rowActions]="rowActions"
+  [pagination]="pagination"
+  (pageChange)="onPageChange($event)"
+  (refresh)="loadData()"
+></app-table-custom>
+
+<nz-drawer
+  [nzVisible]="!!selected"
+  [nzWidth]="600"
+  [nzTitle]="'salary.inquiry.detailTitle' | translate"
+  [nzFooter]="canReply ? footer : undefined"
+  (nzOnClose)="close()"
+>
+  <ng-container *nzDrawerContent>
+    @if (selected) {
+      <nz-descriptions nzBordered nzSize="small" [nzColumn]="1">
+        <nz-descriptions-item [nzTitle]="'salary.employeeName' | translate">
+          {{ employeeLabel(selected) }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.period' | translate">
+          {{ selected.periodCode }}
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.inquiry.item' | translate">
+          @if (selected.itemName) {
+            {{ selected.itemName }}: {{ selected.itemAmount | number }}
+          } @else {
+            {{ 'salary.inquiry.wholePayslip' | translate }}
+          }
+        </nz-descriptions-item>
+        <nz-descriptions-item [nzTitle]="'salary.status' | translate">
+          {{ statusLabel(selected.status) }}
+        </nz-descriptions-item>
+      </nz-descriptions>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+        @for (item of selected.messages; track item.id) {
+          <div
+            style="
+              max-width: 85%;
+              padding: 8px 12px;
+              border: 1px solid var(--border-color, #d9d9d9);
+              border-radius: 8px;
+            "
+            [style.align-self]="item.fromEmployee ? 'flex-start' : 'flex-end'"
+          >
+            <div style="font-size: 12px; opacity: 0.7">
+              {{ item.senderName }} · {{ item.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
+            <div style="white-space: pre-wrap; overflow-wrap: anywhere">{{ item.content }}</div>
+          </div>
+        }
+      </div>
+    }
+  </ng-container>
+</nz-drawer>
+
+<ng-template #footer>
+  <textarea
+    nz-input
+    [(ngModel)]="reply"
+    rows="3"
+    maxlength="2000"
+    [placeholder]="'salary.inquiry.replyPlaceholder' | translate"
+  ></textarea>
+  <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px">
+    @if (selected && selected.status !== RESOLVED) {
+      <button nz-button [disabled]="submitting" (click)="resolve()">
+        {{ 'salary.inquiry.resolve' | translate }}
+      </button>
+    }
+    <button
+      nz-button
+      nzType="primary"
+      [nzLoading]="submitting"
+      [disabled]="!reply.trim()"
+      (click)="sendReply()"
+    >
+      {{ 'salary.inquiry.reply' | translate }}
+    </button>
+  </div>
+</ng-template>

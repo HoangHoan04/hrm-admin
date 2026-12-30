@@ -1,0 +1,23 @@
+{
+  "shiftSwap": {
+    "status": {
+      "WAITING_PEER": "Chờ đồng nghiệp",
+      "SUBMITTED": "Chờ duyệt",
+      "APPROVED": "Đã duyệt",
+      "REJECTED": "Từ chối",
+      "CANCELLED": "Đã hủy"
+    },
+    "allStatus": "Mọi trạng thái",
+    "code": "Mã đơn",
+    "employee": "Người xin đổi",
+    "peer": "Đồng nghiệp",
+    "cover": "Làm thay",
+    "reason": "Lý do",
+    "statusLabel": "Trạng thái",
+    "approve": "Duyệt",
+    "approveConfirm": "Duyệt đơn này? Lịch của hai người sẽ đổi ngay.",
+    "reject": "Từ chối",
+    "rejectTitle": "Từ chối đơn đổi ca",
+    "rejectReason": "Lý do từ chối"
+  }
+}

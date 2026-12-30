@@ -1,0 +1,27 @@
+{
+  "formula": {
+    "code": "Code",
+    "codeHint": "Reuse an existing item code to replace that item.",
+    "name": "Item name",
+    "itemType": "Type",
+    "expression": "Formula",
+    "expressionHint": "Example: IF(NGAY_DI_MUON = 0, 500000, 0). Use a dot for decimals; round to thousands: ROUND(x, -3).",
+    "config": "Payroll configuration",
+    "allConfigs": "All configurations",
+    "order": "Calculation order",
+    "orderHint": "Later formulas can use earlier results by code.",
+    "taxable": "Subject to personal income tax",
+    "active": "Active",
+    "try": "Try it",
+    "employee": "Employee",
+    "net": "Net pay",
+    "hint": "Pay items you define, calculated in payroll runs. Try each one on a real employee before turning it on.",
+    "add": "Add formula",
+    "deleteConfirm": "Delete this formula? Existing payslips do not change.",
+    "title": "Salary formula",
+    "type": {
+      "INCOME": "Income",
+      "DEDUCTION": "Deduction"
+    }
+  }
+}

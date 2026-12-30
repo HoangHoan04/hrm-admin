@@ -12,6 +12,28 @@
   <div class="navbar-right">
     <app-search-box></app-search-box>
     <app-navbar-notification></app-navbar-notification>
+    @if (apps.length) {
+      <button
+        class="navbar-action"
+        nz-icon
+        nzType="appstore"
+        nzTheme="outline"
+        nz-dropdown
+        nzTrigger="click"
+        [nzDropdownMenu]="appMenu"
+        [attr.aria-label]="'navbar.apps' | translate"
+      ></button>
+      <nz-dropdown-menu #appMenu="nzDropdownMenu">
+        <ul nz-menu>
+          <li nz-menu-item disabled>{{ 'navbar.apps' | translate }}</li>
+          @for (app of apps; track app.code) {
+            <li nz-menu-item>
+              <a [href]="app.url" target="_blank" rel="noopener">{{ app.name }}</a>
+            </li>
+          }
+        </ul>
+      </nz-dropdown-menu>
+    }
     <app-change-language></app-change-language>
     <app-toggle-theme></app-toggle-theme>
     <app-fullscreen></app-fullscreen>
@@ -41,7 +63,9 @@
           <span nz-icon nzType="safety-certificate" nzTheme="outline"></span>
           {{ 'navbar.twoFactor' | translate }}
           @if (twoFactorEnabled) {
-            <nz-tag nzColor="success" style="margin-left: 6px">{{ 'navbar.twoFactorOn' | translate }}</nz-tag>
+            <nz-tag nzColor="success" style="margin-left: 6px">{{
+              'navbar.twoFactorOn' | translate
+            }}</nz-tag>
           }
         </li>
         <li nz-menu-item (click)="sessionsVisible = true">
@@ -157,10 +181,20 @@
         <p style="text-align: center; margin-bottom: 4px">
           <small>{{ 'navbar.twoFactorManualKey' | translate }}</small>
         </p>
-        <p style="text-align: center; font-family: monospace; word-break: break-all; user-select: all">
+        <p
+          style="
+            text-align: center;
+            font-family: monospace;
+            word-break: break-all;
+            user-select: all;
+          "
+        >
           {{ twoFactorSetup.secret }}
         </p>
-        <form (ngSubmit)="confirmEnableTwoFactor()" style="display: flex; flex-direction: column; gap: 12px">
+        <form
+          (ngSubmit)="confirmEnableTwoFactor()"
+          style="display: flex; flex-direction: column; gap: 12px"
+        >
           <input
             nz-input
             name="twoFactorCode"
@@ -178,7 +212,10 @@
     } @else {
       <!-- Đang bật: tắt cần mật khẩu + mã -->
       <p>{{ 'navbar.twoFactorDisableIntro' | translate }}</p>
-      <form (ngSubmit)="confirmDisableTwoFactor()" style="display: flex; flex-direction: column; gap: 12px">
+      <form
+        (ngSubmit)="confirmDisableTwoFactor()"
+        style="display: flex; flex-direction: column; gap: 12px"
+      >
         <input
           nz-input
           type="password"
