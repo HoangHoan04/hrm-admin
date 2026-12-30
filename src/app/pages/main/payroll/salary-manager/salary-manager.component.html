@@ -145,7 +145,12 @@
                   {{ item.employeeCode ? item.employeeCode + ' - ' : '' }}{{ item.employeeName }}
                 </td>
                 <td>{{ item.canCreate ? '✓' : '—' }}</td>
-                <td>{{ item.skipReason || '-' }}</td>
+                <td>
+                  {{ item.skipReason || (item.warnings?.length ? '' : '-') }}
+                  @for (warning of item.warnings || []; track warning) {
+                    <div style="color: var(--warning-hover)">{{ warning }}</div>
+                  }
+                </td>
                 <td>{{ item.basicSalaryPaid | number }}</td>
                 <td>{{ item.grossSalary | number }}</td>
                 <td>{{ item.totalDeduction | number }}</td>

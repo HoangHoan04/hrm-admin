@@ -67,7 +67,7 @@
     "previewSummary": "Tổng NV: {{total}} · Sẵn sàng: {{ready}} · Bỏ qua: {{skipped}}",
     "previewTotals": "Tổng Gross: {{gross}} · Tổng Net: {{net}}",
     "canCreate": "Có thể tạo",
-    "skipReason": "Lý do bỏ qua",
+    "skipReason": "Lý do bỏ qua / cảnh báo",
     "basicSalaryPaid": "Lương CB trả",
     "pitAmount": "Thuế TNCN",
     "overwriteDrafts": "Ghi đè bản nháp",

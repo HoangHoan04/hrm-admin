@@ -64,6 +64,7 @@ export interface PayrollPreviewItem {
   employeeName?: string | null;
   canCreate: boolean;
   skipReason?: string | null;
+  warnings?: string[];
   basicSalaryFull: number;
   basicSalaryPaid: number;
   standardWorkingDays?: number | null;

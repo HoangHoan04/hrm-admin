@@ -64,6 +64,7 @@ export class BranchDetailComponent implements OnInit {
     { key: 'managerPhone', label: 'organization.branch.managerPhone' },
     { key: 'type', label: 'organization.branch.type' },
     { key: 'groupSalary', label: 'organization.branch.groupSalary' },
+    { key: 'minimumWageRegion', label: 'organization.branch.minimumWageRegion' },
     { key: 'country', label: 'organization.branch.country' },
     { key: 'city', label: 'organization.branch.city' },
     { key: 'ward', label: 'organization.branch.ward' },

@@ -286,6 +286,22 @@
             </nz-form-control>
           </nz-form-item>
         </div>
+        <div nz-col nzXs="24" nzMd="8">
+          <nz-form-item>
+            <nz-form-label>{{ 'organization.branch.minimumWageRegion' | translate }}</nz-form-label>
+            <nz-form-control [nzExtra]="'organization.branch.minimumWageRegionHint' | translate">
+              <nz-select
+                formControlName="minimumWageRegion"
+                [nzPlaceHolder]="'organization.branch.minimumWageRegionPlaceholder' | translate"
+              >
+                <nz-option [nzValue]="1" nzLabel="I"></nz-option>
+                <nz-option [nzValue]="2" nzLabel="II"></nz-option>
+                <nz-option [nzValue]="3" nzLabel="III"></nz-option>
+                <nz-option [nzValue]="4" nzLabel="IV"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
       </div>
 
       <nz-form-item>

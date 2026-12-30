@@ -67,7 +67,7 @@
     "previewSummary": "Employees: {{total}} · Ready: {{ready}} · Skipped: {{skipped}}",
     "previewTotals": "Total Gross: {{gross}} · Total Net: {{net}}",
     "canCreate": "Can Create",
-    "skipReason": "Skip Reason",
+    "skipReason": "Skip reason / warnings",
     "basicSalaryPaid": "Basic Paid",
     "pitAmount": "PIT",
     "overwriteDrafts": "Overwrite drafts",

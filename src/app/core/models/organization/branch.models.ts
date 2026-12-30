@@ -33,6 +33,7 @@ export interface Branch extends BaseDto {
   isUsingHrm?: boolean;
   displayOrder?: number;
   groupSalary?: string;
+  minimumWageRegion?: number | null;
   timeKeepingStandardId?: string | null;
   maxEmployeeCapacity?: number | null;
   timeZone?: string;
