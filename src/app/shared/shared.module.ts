@@ -52,8 +52,11 @@ import {
   SelectVietnameseFilterDirective,
 } from './directives/select-search.directive';
 
+import { CustomFieldsComponent } from './components/custom-fields/custom-fields.component';
+
 @NgModule({
   declarations: [
+    CustomFieldsComponent,
     FilterCustomComponent,
     TableCustomComponent,
     ActionLogComponent,
@@ -109,6 +112,7 @@ import {
     NzRadioModule,
   ],
   exports: [
+    CustomFieldsComponent,
     FilterCustomComponent,
     TableCustomComponent,
     ActionLogComponent,

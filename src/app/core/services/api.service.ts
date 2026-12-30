@@ -15,6 +15,9 @@ export class ApiService {
   get AUTH() {
     return this.endpoints.AUTH;
   }
+  get CORE() {
+    return this.endpoints.CORE;
+  }
   get ADMINISTRATIVE() {
     return this.endpoints.ADMINISTRATIVE;
   }
@@ -271,6 +274,11 @@ export class ApiService {
 
   getText(url: string): Observable<string> {
     return this.http.get(url, { responseType: 'text' });
+  }
+
+  /** Gửi kèm cookie của HrmApi, chỉ dùng cho bước đổi vé đăng nhập bằng Core. */
+  postWithCookie<T>(url: string, body: any): Observable<T> {
+    return this.http.post<T>(url, body, { withCredentials: true });
   }
 
   post<T>(url: string, body: any): Observable<T> {

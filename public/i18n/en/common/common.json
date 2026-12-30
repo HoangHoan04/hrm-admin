@@ -95,6 +95,8 @@
     "switch": {
       "on": "On",
       "off": "Off"
-    }
+    },
+    "customFields": "Additional information",
+    "required": "This field is required"
   }
 }

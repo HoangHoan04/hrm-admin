@@ -1,7 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { AuthSession, SsoProvider, SsoStart, SsoStatus, TwoFactorSetup } from '../models/system/settings.models';
+import {
+  AuthSession,
+  CoreApp,
+  CoreInfo,
+  SsoProvider,
+  SsoStart,
+  SsoStatus,
+  TwoFactorSetup,
+} from '../models/system/settings.models';
 import { ApiService } from './api.service';
 import { PermissionService } from './permission.service';
 
@@ -88,6 +96,25 @@ export class AuthService {
       .pipe(tap((res) => this.applyLoginResponse(res)));
   }
 
+  getCoreInfo(): Observable<CoreInfo> {
+    return this.apiService.get<CoreInfo>(this.apiService.CORE.INFO);
+  }
+
+  /** Rời trang sang Core; HrmApi nhận kết quả rồi trả về /auth/core. */
+  startCoreLogin(): void {
+    window.location.assign(this.apiService.CORE.START);
+  }
+
+  redeemCoreTicket(ticket: string): Observable<any> {
+    return this.apiService
+      .postWithCookie<any>(this.apiService.CORE.TICKET, { ticket, platform: 'WEB' })
+      .pipe(tap((res) => this.applyLoginResponse(res)));
+  }
+
+  getCoreApps(): Observable<CoreApp[]> {
+    return this.apiService.get<CoreApp[]>(this.apiService.CORE.APPS);
+  }
+
   setupTwoFactor(): Observable<TwoFactorSetup> {
     return this.apiService.post<TwoFactorSetup>(this.apiService.AUTH.TWO_FA_SETUP, {});
   }
@@ -141,7 +168,7 @@ export class AuthService {
             if (user.role) sessionStorage.setItem(this.KEY_ROLE, user.role);
             if (user.id) sessionStorage.setItem(this.KEY_USER_ID, user.id);
 
-            const roles = user.role ? [user.role] : (Array.isArray(res.roles) ? res.roles : []);
+            const roles = user.role ? [user.role] : Array.isArray(res.roles) ? res.roles : [];
             this.permissionService.setAuthContext({
               roles,
               permissions: Array.isArray(res.permissions) ? res.permissions : [],
@@ -184,7 +211,7 @@ export class AuthService {
         if (user.role) sessionStorage.setItem(this.KEY_ROLE, user.role);
         if (user.id) sessionStorage.setItem(this.KEY_USER_ID, user.id);
 
-        const roles = user.role ? [user.role] : (Array.isArray(user.roles) ? user.roles : []);
+        const roles = user.role ? [user.role] : Array.isArray(user.roles) ? user.roles : [];
         this.permissionService.setAuthContext({
           roles,
           permissions: Array.isArray(user.permissions) ? user.permissions : [],
@@ -212,7 +239,7 @@ export class AuthService {
       if (userRole) sessionStorage.setItem(this.KEY_ROLE, userRole);
       if (userId) sessionStorage.setItem(this.KEY_USER_ID, userId);
 
-      const roles = userRole ? [userRole] : (Array.isArray(res.roles) ? res.roles : []);
+      const roles = userRole ? [userRole] : Array.isArray(res.roles) ? res.roles : [];
       this.permissionService.setAuthContext({
         roles,
         permissions: Array.isArray(res.permissions) ? res.permissions : [],

@@ -1,11 +1,12 @@
 import { enumData } from '@/app/core/constants/enums/enumData';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { Subject, takeUntil } from 'rxjs';
 import { ROUTES_CONFIG } from '../../../../../core/constants/common/routes.config';
 import { CandidateHirePrefill, Employee } from '../../../../../core/models';
+import { CustomFieldsComponent } from '../../../../../shared/components/custom-fields/custom-fields.component';
 import { ApiService } from '../../../../../core/services/api.service';
 import { I18nMessageService } from '../../../../../core/services/i18n-message.service';
 
@@ -26,6 +27,9 @@ export class AddOrUpdateEmployeeComponent implements OnInit, OnDestroy {
   employeeLevelOptions = Object.values(enumData.EMPLOYEE_LEVEL);
   workingModeOptions = Object.values(enumData.WORKING_MODE);
   workStatusOptions = Object.values(enumData.WORK_STATUS);
+
+  @ViewChild(CustomFieldsComponent) customFields?: CustomFieldsComponent;
+  customData: Record<string, any> = {};
 
   companies: any[] = [];
   branches: any[] = [];
@@ -297,6 +301,7 @@ export class AddOrUpdateEmployeeComponent implements OnInit, OnDestroy {
           directManagerId: employee.directManagerId ?? null,
         });
 
+        this.customData = { ...(employee.customData || {}) };
         this.managerOptions = (this.managerOptions || []).filter((e) => e.id !== employee.id);
 
         if (employee.companyId) {
@@ -386,7 +391,8 @@ export class AddOrUpdateEmployeeComponent implements OnInit, OnDestroy {
       this.validateForm.patchValue({ fullName: this.computeFullName() }, { emitEvent: false });
     }
 
-    if (this.validateForm.invalid) {
+    const customValid = this.customFields?.valid ?? true;
+    if (this.validateForm.invalid || !customValid) {
       Object.values(this.validateForm.controls).forEach((control) => {
         if (control.invalid) {
           control.markAsDirty();
@@ -400,6 +406,7 @@ export class AddOrUpdateEmployeeComponent implements OnInit, OnDestroy {
     const raw = this.validateForm.getRawValue();
     const payload = {
       ...raw,
+      customData: this.customFields?.collect() ?? null,
       status: raw.status || enumData.WORK_STATUS.WORKING.value,
       fullName: (raw.fullName || '').trim() || this.computeFullName(),
       dayOfBirth: raw.dayOfBirth ? new Date(raw.dayOfBirth).toISOString() : null,

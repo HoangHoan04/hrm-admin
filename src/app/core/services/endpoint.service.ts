@@ -30,6 +30,14 @@ export class EndpointService {
     SESSIONS_REVOKE: `${this.authApiUrl}/auth/sessions`,
   };
 
+  CORE = {
+    INFO: `${this.authApiUrl}/auth/core/info`,
+    START: `${this.authApiUrl}/auth/core/start`,
+    TICKET: `${this.authApiUrl}/auth/core/ticket`,
+    APPS: `${this.baseUrl}/core-link/apps`,
+    CUSTOM_FIELDS: `${this.baseUrl}/core-link/custom-fields`,
+  };
+
   ADMINISTRATIVE = {
     PROVINCES: `${this.authApiUrl}/administrative/provinces`,
     PROVINCE_DETAIL: (code: string) => `${this.authApiUrl}/administrative/provinces/${code}`,

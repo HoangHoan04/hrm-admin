@@ -95,6 +95,8 @@
     "switch": {
       "on": "Bật",
       "off": "Tắt"
-    }
+    },
+    "customFields": "Thông tin bổ sung",
+    "required": "Vui lòng nhập trường này"
   }
 }

@@ -10,6 +10,7 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { LayoutWidgetsModule } from '../../layout/admin-layout/layout-widgets.module';
 import { AuthLayoutComponent } from '../../layout/auth-layout/auth-layout.component';
 import { ChangePasswordComponent } from './change-password/change-password.component';
+import { CoreCallbackComponent } from './core-callback/core-callback.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { LoginComponent } from './login/login.component';
 import { SsoCallbackComponent } from './sso-callback/sso-callback.component';
@@ -22,6 +23,7 @@ const routes: Routes = [
       { path: '', redirectTo: 'login', pathMatch: 'full' },
       { path: 'login', component: LoginComponent },
       { path: 'sso/:provider/callback', component: SsoCallbackComponent },
+      { path: 'core', component: CoreCallbackComponent },
       { path: 'forgot-password', component: ForgotPasswordComponent },
       { path: 'reset-password', component: ForgotPasswordComponent },
       { path: 'change-password', component: ChangePasswordComponent },
@@ -33,6 +35,7 @@ const routes: Routes = [
   declarations: [
     LoginComponent,
     SsoCallbackComponent,
+    CoreCallbackComponent,
     ForgotPasswordComponent,
     AuthLayoutComponent,
     ChangePasswordComponent,

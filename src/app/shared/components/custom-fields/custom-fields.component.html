@@ -1,0 +1,103 @@
+@if (fields.length) {
+  @if (!readonly) {
+    <nz-divider></nz-divider>
+    <h3 class="section-title">{{ 'common.customFields' | translate }}</h3>
+  }
+  <div nz-row [nzGutter]="[24, readonly ? 16 : 0]" [style.marginTop.px]="readonly ? 16 : 0">
+    @for (f of fields; track f.code) {
+      <div nz-col [nzXs]="24" [nzSm]="readonly ? 12 : 24" [nzMd]="f.type === 'textarea' ? 24 : 8">
+        @if (readonly) {
+          <div class="detail-field" style="display: flex; flex-direction: column; gap: 4px">
+            <span class="field-label" style="font-size: 13px">{{ f.label }}</span>
+            <span class="field-value">
+              @if (f.type === 'bool' && !isEmpty(f)) {
+                {{ (values[f.code] ? 'common.yes' : 'common.no') | translate }}
+              } @else {
+                {{ display(f) }}
+              }
+            </span>
+          </div>
+        } @else {
+          <nz-form-item>
+            <nz-form-label [nzRequired]="f.required" [nzTooltipTitle]="f.help || undefined">{{
+              f.label
+            }}</nz-form-label>
+            <nz-form-control
+              [nzValidateStatus]="submitted && missing(f) ? 'error' : ''"
+              [nzExtra]="submitted && missing(f) ? ('common.required' | translate) : ''"
+            >
+              @switch (f.type) {
+                @case ('textarea') {
+                  <textarea
+                    nz-input
+                    rows="2"
+                    [(ngModel)]="values[f.code]"
+                    [ngModelOptions]="{ standalone: true }"
+                    [attr.maxlength]="f.maxLength"
+                  ></textarea>
+                }
+                @case ('bool') {
+                  <nz-switch
+                    [(ngModel)]="values[f.code]"
+                    [ngModelOptions]="{ standalone: true }"
+                  ></nz-switch>
+                }
+                @case ('date') {
+                  <nz-date-picker
+                    style="width: 100%"
+                    nzFormat="dd/MM/yyyy"
+                    [ngModel]="values[f.code]"
+                    (ngModelChange)="setDate(f.code, $event)"
+                    [ngModelOptions]="{ standalone: true }"
+                  ></nz-date-picker>
+                }
+                @case ('select') {
+                  <nz-select
+                    nzAllowClear
+                    nzShowSearch
+                    [(ngModel)]="values[f.code]"
+                    [ngModelOptions]="{ standalone: true }"
+                  >
+                    @for (o of f.options; track o.value) {
+                      <nz-option [nzValue]="o.value" [nzLabel]="o.label || o.value"></nz-option>
+                    }
+                  </nz-select>
+                }
+                @case ('multiselect') {
+                  <nz-select
+                    nzMode="multiple"
+                    [(ngModel)]="values[f.code]"
+                    [ngModelOptions]="{ standalone: true }"
+                  >
+                    @for (o of f.options; track o.value) {
+                      <nz-option [nzValue]="o.value" [nzLabel]="o.label || o.value"></nz-option>
+                    }
+                  </nz-select>
+                }
+                @default {
+                  @if (f.type === 'number' || f.type === 'money') {
+                    <nz-input-number
+                      style="width: 100%"
+                      [nzMin]="f.min ?? -999999999999"
+                      [nzMax]="f.max ?? 999999999999999"
+                      [(ngModel)]="values[f.code]"
+                      [ngModelOptions]="{ standalone: true }"
+                    ></nz-input-number>
+                  } @else {
+                    <input
+                      nz-input
+                      [type]="f.type === 'email' ? 'email' : f.type === 'phone' ? 'tel' : 'text'"
+                      [(ngModel)]="values[f.code]"
+                      [ngModelOptions]="{ standalone: true }"
+                      [attr.maxlength]="f.maxLength"
+                    />
+                  }
+                }
+              }
+            </nz-form-control>
+          </nz-form-item>
+        }
+      </div>
+    }
+  </div>
+}
