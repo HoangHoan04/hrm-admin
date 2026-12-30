@@ -1,6 +1,6 @@
 import { PERMISSION_CODES } from '@/app/core/constants/common';
 import { enumData } from '@/app/core/constants/enums/enumData';
-import { toDateOnly } from '@/app/core/constants/helpers';
+import { formatTime, toDateOnly } from '@/app/core/constants/helpers';
 import {
   BranchSelectBoxDto,
   DayOffConfigSelectBoxDto,
@@ -50,6 +50,7 @@ export class LeaveManagerComponent implements OnInit {
   submitting = false;
   previewLoading = false;
   previewTotalDays: number | null = null;
+  previewTotalHours: number | null = null;
 
   drawerVisible = false;
   drawerLoading = false;
@@ -210,6 +211,8 @@ export class LeaveManagerComponent implements OnInit {
       dayOffConfigId: [null, Validators.required],
       dateRange: [null, Validators.required],
       session: [enumData.LEAVE_SESSION.FULL.value, Validators.required],
+      fromTime: [null],
+      toTime: [null],
       reason: [null, Validators.required],
       attachmentUrl: [null],
     });
@@ -218,6 +221,8 @@ export class LeaveManagerComponent implements OnInit {
   ngOnInit(): void {
     this.createForm.get('dateRange')?.valueChanges.subscribe(() => this.previewDays());
     this.createForm.get('session')?.valueChanges.subscribe(() => this.previewDays());
+    this.createForm.get('fromTime')?.valueChanges.subscribe(() => this.previewDays());
+    this.createForm.get('toTime')?.valueChanges.subscribe(() => this.previewDays());
     this.createForm.get('employeeId')?.valueChanges.subscribe(() => this.previewDays());
     this.loadSelectBoxes();
     this.loadData();
@@ -278,7 +283,14 @@ export class LeaveManagerComponent implements OnInit {
       .post<PagedResult<RegisterDayOff>>(this.apiService.REGISTER_DAY_OFF.PAGINATION, payload)
       .subscribe({
         next: (res) => {
-          this.data = res.items;
+          this.data = res.items.map((item) => ({
+            ...item,
+            statusLabel: this.getDayOffStatusLabel(item.status),
+            sessionLabel:
+              item.session === enumData.LEAVE_SESSION.HOURS.value
+                ? this.getTimeRange(item)
+                : this.getLeaveSessionLabel(item.session),
+          }));
           this.pagination.total = res.totalCount;
           this.loading = false;
           this.syncFilterActionsLoading();
@@ -359,6 +371,8 @@ export class LeaveManagerComponent implements OnInit {
       dayOffConfigId: null,
       dateRange: null,
       session: enumData.LEAVE_SESSION.FULL.value,
+      fromTime: null,
+      toTime: null,
       reason: null,
       attachmentUrl: null,
     });
@@ -370,11 +384,34 @@ export class LeaveManagerComponent implements OnInit {
     this.previewTotalDays = null;
   }
 
+  get isHourly(): boolean {
+    return this.createForm.get('session')?.value === enumData.LEAVE_SESSION.HOURS.value;
+  }
+
+  get previewText(): string | number {
+    return (this.isHourly ? this.previewTotalHours : this.previewTotalDays) ?? '-';
+  }
+
+  getTimeRange(item: RegisterDayOff): string {
+    return `${(item.fromTime || '').slice(0, 5)} - ${(item.toTime || '').slice(0, 5)}`;
+  }
+
+  private toApiTime(value: Date | null): string | null {
+    return value ? `${formatTime(value)}:00` : null;
+  }
+
   previewDays(): void {
     if (!this.createVisible) return;
+    this.previewTotalHours = null;
     const value = this.createForm.getRawValue();
     const range = value.dateRange as Date[] | null;
     if (!range?.length || range.length < 2 || !range[0] || !range[1]) {
+      this.previewTotalDays = null;
+      this.cdr.markForCheck();
+      return;
+    }
+    // Giờ nghỉ tính theo ca của từng người nên phải biết nhân viên và đủ hai mốc giờ.
+    if (this.isHourly && (!value.employeeId || !value.fromTime || !value.toTime)) {
       this.previewTotalDays = null;
       this.cdr.markForCheck();
       return;
@@ -387,10 +424,13 @@ export class LeaveManagerComponent implements OnInit {
         fromDate: toDateOnly(range[0]),
         toDate: toDateOnly(range[1]),
         session: value.session || enumData.LEAVE_SESSION.FULL.value,
+        fromTime: this.isHourly ? this.toApiTime(value.fromTime) : null,
+        toTime: this.isHourly ? this.toApiTime(value.toTime) : null,
       })
       .subscribe({
         next: (res) => {
           this.previewTotalDays = res.totalDays;
+          this.previewTotalHours = res.totalHours ?? null;
           this.previewLoading = false;
           this.cdr.markForCheck();
         },
@@ -414,6 +454,17 @@ export class LeaveManagerComponent implements OnInit {
       return;
     }
 
+    if (this.isHourly) {
+      if (!value.fromTime || !value.toTime) {
+        this.message.error(this.i18n.instant('leave.validationTimeRange'));
+        return;
+      }
+      if (toDateOnly(range[0]) !== toDateOnly(range[1])) {
+        this.message.error(this.i18n.instant('leave.validationHourlyOneDay'));
+        return;
+      }
+    }
+
     this.submitting = true;
     const payload = {
       employeeId: value.employeeId,
@@ -421,6 +472,8 @@ export class LeaveManagerComponent implements OnInit {
       fromDate: toDateOnly(range[0]),
       toDate: toDateOnly(range[1]),
       session: value.session || enumData.LEAVE_SESSION.FULL.value,
+      fromTime: this.isHourly ? this.toApiTime(value.fromTime) : null,
+      toTime: this.isHourly ? this.toApiTime(value.toTime) : null,
       reason: (value.reason || '').trim() || null,
       attachmentUrl: (value.attachmentUrl || '').trim() || null,
     };

@@ -42,7 +42,15 @@
     "approverNotePlaceholder": "Nhập ghi chú (nếu có)...",
     "rejectNotePlaceholder": "Nhập lý do từ chối...",
     "rejectNoteRequired": "Vui lòng nhập lý do từ chối",
-    "validationDateRange": "Vui lòng chọn khoảng ngày nghỉ"
+    "validationDateRange": "Vui lòng chọn khoảng ngày nghỉ",
+    "timeRange": "Khung giờ nghỉ",
+    "timeRangeHint": "Chọn cùng một ngày ở ô khoảng ngày. Giờ nghỉ giữa ca không bị tính",
+    "fromTime": "Từ giờ",
+    "toTime": "Đến giờ",
+    "hours": "giờ",
+    "previewTotalHours": "Số giờ (xem trước)",
+    "validationTimeRange": "Vui lòng chọn giờ bắt đầu và giờ kết thúc",
+    "validationHourlyOneDay": "Nghỉ theo giờ chỉ trong một ngày"
   },
   "leaveAllocation": {
     "entityName": "Quỹ phép",
@@ -63,7 +71,22 @@
     "filterYear": "Nhập năm...",
     "createTitle": "Cấp quỹ phép",
     "editTitle": "Cập nhật quỹ phép",
-    "edit": "Sửa quỹ phép"
+    "edit": "Sửa quỹ phép",
+    "seniorityDays": "Phép thâm niên",
+    "carriedDays": "Phép chuyển sang",
+    "carryExpiresOn": "Hạn phép chuyển",
+    "carryExpiresOnHint": "Để trống nếu dùng được cả năm",
+    "autoDaysHint": "Hệ thống tự tính theo loại nghỉ, thâm niên và phép dư năm trước",
+    "allocateYear": "Cấp phép cả năm",
+    "allocateYearHint": "Xem trước danh sách rồi mới cấp. Người đã có quỹ phép của năm được giữ nguyên.",
+    "allocateYearSummary": "Sẽ cấp mới {{created}} quỹ phép, giữ nguyên {{kept}}.",
+    "allocateYearDone": "Đã cấp {{count}} quỹ phép.",
+    "allocateYearRun": "Cấp phép",
+    "preview": "Xem trước",
+    "allConfigs": "Tất cả loại nghỉ có trừ quỹ phép",
+    "baseDays": "Phép cơ bản",
+    "totalDays": "Tổng",
+    "kept": "Đã có, giữ nguyên"
   },
   "leaveCalendar": {
     "hint": "Lịch nghỉ phép công ty (chỉ xem). Nhấp vào đơn nghỉ để xem chi tiết.",
@@ -116,6 +139,9 @@
     "company": "Công ty",
     "exportCsv": "Xuất CSV",
     "yes": "Có",
-    "no": "Không"
+    "no": "Không",
+    "seniorityDays": "Phép thâm niên",
+    "carriedDays": "Phép chuyển sang",
+    "carryExpiresOn": "Hạn phép chuyển"
   }
 }

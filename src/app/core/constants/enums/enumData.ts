@@ -853,6 +853,11 @@ export const enumData = {
       labelKey: 'enums.leaveSession.pm',
       value: 'PM',
     },
+    HOURS: {
+      code: 'HOURS',
+      labelKey: 'enums.leaveSession.hours',
+      value: 'HOURS',
+    },
   },
 
   LEAVE_STATUS: {
@@ -1162,6 +1167,12 @@ export const enumData = {
       labelKey: 'enums.violationStatus.draft',
       value: 'DRAFT',
       color: '#8c8c8c',
+    },
+    PENDING: {
+      code: 'PENDING',
+      labelKey: 'enums.violationStatus.pending',
+      value: 'PENDING',
+      color: '#faad14',
     },
     CONFIRMED: {
       code: 'CONFIRMED',

@@ -133,7 +133,9 @@ export class ViolationManagerComponent implements OnInit {
         icon: 'edit',
         tooltip: 'common.actions.update',
         severity: 'info',
-        visible: () => this.permissionSvc.has(PERMISSION_CODES.DISCIPLINE_VIOLATION_UPDATE),
+        visible: (r) =>
+          this.isEditable(r) &&
+          this.permissionSvc.has(PERMISSION_CODES.DISCIPLINE_VIOLATION_UPDATE),
         onClick: (r) => this.openEdit(r),
       },
       {
@@ -156,6 +158,7 @@ export class ViolationManagerComponent implements OnInit {
         severity: 'warning',
         visible: (r) =>
           (r.status === enumData.VIOLATION_STATUS.DRAFT.value ||
+            r.status === enumData.VIOLATION_STATUS.PENDING.value ||
             r.status === enumData.VIOLATION_STATUS.CONFIRMED.value) &&
           this.permissionSvc.hasAny(
             PERMISSION_CODES.DISCIPLINE_VIOLATION_APPROVE,
@@ -168,11 +171,20 @@ export class ViolationManagerComponent implements OnInit {
         icon: 'delete',
         tooltip: 'common.actions.delete',
         severity: 'danger',
-        visible: () => this.permissionSvc.has(PERMISSION_CODES.DISCIPLINE_VIOLATION_DELETE),
+        visible: (r) =>
+          this.isEditable(r) &&
+          this.permissionSvc.has(PERMISSION_CODES.DISCIPLINE_VIOLATION_DELETE),
         onClick: (r) => this.delete(r),
       },
     ];
     this.loadData();
+  }
+
+  private isEditable(item: Violation): boolean {
+    return (
+      item.status !== enumData.VIOLATION_STATUS.PENDING.value &&
+      item.status !== enumData.VIOLATION_STATUS.CONFIRMED.value
+    );
   }
 
   loadData(): void {

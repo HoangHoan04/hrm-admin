@@ -295,6 +295,7 @@ export class EndpointService {
     PAGINATION: `${this.baseUrl}/day-off-allocation/pagination`,
     UPSERT: `${this.baseUrl}/day-off-allocation/upsert`,
     BALANCE_REPORT: `${this.baseUrl}/day-off-allocation/balance-report`,
+    ALLOCATE_YEAR: `${this.baseUrl}/day-off-allocation/allocate-year`,
   };
 
   CONTRACT_TYPE = {

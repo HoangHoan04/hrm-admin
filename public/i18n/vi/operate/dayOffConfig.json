@@ -29,6 +29,21 @@
     "codeRequired": "Vui lòng nhập mã loại nghỉ!",
     "nameRequired": "Vui lòng nhập tên loại nghỉ!",
     "codePlaceholder": "Ví dụ: NP-01",
-    "namePlaceholder": "Ví dụ: Nghỉ phép năm"
+    "namePlaceholder": "Ví dụ: Nghỉ phép năm",
+    "yearlyRules": "Nghỉ theo giờ và cấp phép hằng năm",
+    "allowHourly": "Cho nghỉ theo giờ",
+    "allowHourlyHint": "Nhân viên chọn được giờ bắt đầu và kết thúc trong ca",
+    "autoAllocate": "Tự cấp phép đầu năm",
+    "autoAllocateHint": "Hệ thống tự cấp cho người chưa có quỹ phép của năm",
+    "prorateFirstYear": "Năm đầu tính theo tháng làm việc",
+    "prorateFirstYearHint": "Người vào giữa năm được cấp theo số tháng còn lại",
+    "seniorityStepYears": "Số năm được thêm 1 ngày phép",
+    "seniorityStepYearsHint": "Luật quy định đủ 5 năm thêm 1 ngày. Nhập 0 để tắt",
+    "carryOverMaxDays": "Số ngày phép dư được chuyển",
+    "carryOverMaxDaysHint": "Nhập 0 nếu không chuyển phép dư sang năm sau",
+    "carryOverExpiryMonth": "Phép chuyển dùng đến hết tháng",
+    "carryOverExpiryMonthHint": "Để trống nếu dùng được cả năm",
+    "carryOverWholeYear": "Cả năm",
+    "monthLabel": "Tháng {{month}}"
   }
 }

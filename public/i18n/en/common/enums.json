@@ -252,7 +252,8 @@
     "leaveSession": {
       "full": "Full day",
       "am": "Morning",
-      "pm": "Afternoon"
+      "pm": "Afternoon",
+      "hours": "By hour"
     },
     "dataScope": {
       "all": "All",
@@ -315,6 +316,7 @@
     },
     "violationStatus": {
       "draft": "Draft",
+      "pending": "Pending approval",
       "confirmed": "Confirmed",
       "cancelled": "Cancelled"
     },

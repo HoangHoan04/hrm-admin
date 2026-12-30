@@ -247,7 +247,8 @@
     "leaveSession": {
       "full": "Cả ngày",
       "am": "Buổi sáng",
-      "pm": "Buổi chiều"
+      "pm": "Buổi chiều",
+      "hours": "Theo giờ"
     },
     "dataScope": {
       "all": "Toàn hệ thống",
@@ -310,6 +311,7 @@
     },
     "violationStatus": {
       "draft": "Nháp",
+      "pending": "Chờ duyệt",
       "confirmed": "Đã xác nhận",
       "cancelled": "Đã hủy"
     },

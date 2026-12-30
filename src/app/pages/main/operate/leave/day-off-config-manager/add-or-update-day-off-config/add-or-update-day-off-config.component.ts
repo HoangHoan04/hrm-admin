@@ -19,6 +19,7 @@ export class AddOrUpdateDayOffConfigComponent implements OnInit {
   submitting = false;
   validateForm!: FormGroup;
   companies: CompanySelectBoxDto[] = [];
+  readonly months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   constructor(
     private readonly fb: FormBuilder,
@@ -55,6 +56,12 @@ export class AddOrUpdateDayOffConfigComponent implements OnInit {
       requireAttachment: [false],
       maxDaysPerRequest: [null],
       minNoticeDays: [0, [Validators.min(0)]],
+      allowHourly: [true],
+      autoAllocate: [false],
+      seniorityStepYears: [0, [Validators.min(0)]],
+      prorateFirstYear: [true],
+      carryOverMaxDays: [0, [Validators.min(0)]],
+      carryOverExpiryMonth: [null],
       isActive: [true],
     });
   }
@@ -81,6 +88,12 @@ export class AddOrUpdateDayOffConfigComponent implements OnInit {
           requireAttachment: item.requireAttachment ?? false,
           maxDaysPerRequest: item.maxDaysPerRequest ?? null,
           minNoticeDays: item.minNoticeDays ?? 0,
+          allowHourly: item.allowHourly ?? true,
+          autoAllocate: item.autoAllocate ?? false,
+          seniorityStepYears: item.seniorityStepYears ?? 0,
+          prorateFirstYear: item.prorateFirstYear ?? true,
+          carryOverMaxDays: item.carryOverMaxDays ?? 0,
+          carryOverExpiryMonth: item.carryOverExpiryMonth ?? null,
           isActive: item.isActive ?? true,
         });
         this.loading = false;
@@ -122,6 +135,13 @@ export class AddOrUpdateDayOffConfigComponent implements OnInit {
       requireAttachment: value.requireAttachment,
       maxDaysPerRequest: value.maxDaysPerRequest ?? null,
       minNoticeDays: value.minNoticeDays ?? 0,
+      allowHourly: value.allowHourly,
+      autoAllocate: value.autoAllocate,
+      seniorityStepYears: value.seniorityStepYears ?? 0,
+      prorateFirstYear: value.prorateFirstYear,
+      carryOverMaxDays: value.carryOverMaxDays ?? 0,
+      // 0 nghĩa là phép chuyển sang dùng được cả năm.
+      carryOverExpiryMonth: value.carryOverExpiryMonth ?? 0,
       isActive: value.isActive,
     };
     const endpoint = this.isEdit

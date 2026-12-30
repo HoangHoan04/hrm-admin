@@ -75,7 +75,7 @@
 
       <nz-form-item>
         <nz-form-label nzRequired>{{ 'leaveAllocation.allocatedDays' | translate }}</nz-form-label>
-        <nz-form-control [nzExtra]="!editingId ? 'Số ngày cấp tự động áp dụng theo số ngày thiết lập trong cấu hình loại nghỉ' : ''">
+        <nz-form-control [nzExtra]="editingId ? '' : ('leaveAllocation.autoDaysHint' | translate)">
           <nz-input-number
             formControlName="allocatedDays"
             [nzMin]="0"
@@ -84,6 +84,30 @@
           ></nz-input-number>
         </nz-form-control>
       </nz-form-item>
+
+      @if (editingId) {
+        <nz-form-item>
+          <nz-form-label>{{ 'leaveAllocation.carriedDays' | translate }}</nz-form-label>
+          <nz-form-control>
+            <nz-input-number
+              formControlName="carriedDays"
+              [nzMin]="0"
+              [nzStep]="0.5"
+              style="width: 100%"
+            ></nz-input-number>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label>{{ 'leaveAllocation.carryExpiresOn' | translate }}</nz-form-label>
+          <nz-form-control [nzExtra]="'leaveAllocation.carryExpiresOnHint' | translate">
+            <nz-date-picker
+              formControlName="carryExpiresOn"
+              nzFormat="dd/MM/yyyy"
+              style="width: 100%"
+            ></nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+      }
 
       <nz-form-item>
         <nz-form-label>{{ 'leaveAllocation.note' | translate }}</nz-form-label>
@@ -110,3 +134,82 @@
     </div>
   </ng-template>
 </nz-drawer>
+
+<nz-modal
+  [(nzVisible)]="yearVisible"
+  [nzTitle]="'leaveAllocation.allocateYear' | translate"
+  [nzWidth]="860"
+  [nzFooter]="yearFooter"
+  (nzOnCancel)="yearVisible = false"
+>
+  <ng-container *nzModalContent>
+    <p>{{ 'leaveAllocation.allocateYearHint' | translate }}</p>
+    <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap">
+      <nz-input-number
+        [(ngModel)]="yearValue"
+        [nzMin]="2000"
+        [nzMax]="2100"
+        (ngModelChange)="resetAllocateYear()"
+      ></nz-input-number>
+      <nz-select
+        [(ngModel)]="yearConfigId"
+        nzAllowClear
+        [nzPlaceHolder]="'leaveAllocation.allConfigs' | translate"
+        (ngModelChange)="resetAllocateYear()"
+        style="flex: 1; min-width: 240px"
+      >
+        @for (opt of dayOffConfigOptions; track opt.value) {
+          <nz-option [nzValue]="opt.value" [nzLabel]="opt.label"></nz-option>
+        }
+      </nz-select>
+    </div>
+    @if (yearResult; as result) {
+      <p>
+        {{
+          'leaveAllocation.allocateYearSummary'
+            | translate: { created: result.createdCount, kept: result.keptCount }
+        }}
+      </p>
+      <nz-table #yearTable [nzData]="result.items" nzSize="small" [nzPageSize]="10">
+        <thead>
+          <tr>
+            <th>{{ 'leaveAllocation.employee' | translate }}</th>
+            <th>{{ 'leaveAllocation.configName' | translate }}</th>
+            <th>{{ 'leaveAllocation.baseDays' | translate }}</th>
+            <th>{{ 'leaveAllocation.seniorityDays' | translate }}</th>
+            <th>{{ 'leaveAllocation.carriedDays' | translate }}</th>
+            <th>{{ 'leaveAllocation.totalDays' | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of yearTable.data; track $index) {
+            <tr>
+              <td>{{ row.employeeCode }} - {{ row.employeeName }}</td>
+              <td>{{ row.dayOffConfigName }}</td>
+              <td>{{ row.baseDays }}</td>
+              <td>{{ row.seniorityDays }}</td>
+              <td>{{ row.carriedDays }}</td>
+              <td>{{ row.totalDays }}</td>
+              <td>{{ row.kept ? ('leaveAllocation.kept' | translate) : '' }}</td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    }
+  </ng-container>
+  <ng-template #yearFooter>
+    <button nz-button (click)="runAllocateYear(true)" [nzLoading]="yearLoading">
+      {{ 'leaveAllocation.preview' | translate }}
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="runAllocateYear(false)"
+      [disabled]="!yearResult?.createdCount"
+      [nzLoading]="yearLoading"
+    >
+      {{ 'leaveAllocation.allocateYearRun' | translate }}
+    </button>
+  </ng-template>
+</nz-modal>

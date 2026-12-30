@@ -12,6 +12,12 @@ export interface DayOffConfig extends BaseDto {
   requireAttachment?: boolean;
   maxDaysPerRequest?: number | null;
   minNoticeDays?: number;
+  allowHourly?: boolean;
+  autoAllocate?: boolean;
+  seniorityStepYears?: number;
+  prorateFirstYear?: boolean;
+  carryOverMaxDays?: number;
+  carryOverExpiryMonth?: number | null;
   isActive: boolean;
 }
 
